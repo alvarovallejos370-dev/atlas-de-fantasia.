@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas de Fantasía</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111318;color:#e0d6c3;font-family:Georgia,serif}
+button{cursor:pointer;font-family:Georgia,serif}
+
+/* ENCABEZADO */
+.encabezado{min-height:110px;padding:18px 30px;display:flex;align-items:center;justify-content:space-between;gap:25px;background:#191d24;border-bottom:1px solid #a58a54}
+.marca{display:flex;align-items:center;gap:15px}
+.simbolo{color:#c5a66b;font-size:42px}
+h1{font-size:28px;letter-spacing:3px}
+.encabezado p{margin-top:8px;color:#a99b80;font-size:13px}
+.menu-superior{display:flex;flex-wrap:wrap;gap:8px;padding:8px;background:#111318;border:1px solid #65583e;border-radius:6px}
+.menu-superior button{background:transparent;border:1px solid transparent;color:#c9b995;padding:12px 16px;transition:.25s}
+.menu-superior button:hover{background:#29251e;border-color:#a58a54;color:#e6c77f}
+
+/* ESTRUCTURA */
+.contenedor{display:flex;min-height:calc(100vh - 110px)}
+.panel{width:230px;flex-shrink:0;padding:25px 18px;background:linear-gradient(180deg,#1c2028,#12151b);border-right:1px solid #9b804e}
+.panel h2{margin-bottom:25px;padding-bottom:14px;color:#d0b477;font-size:19px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid #65583e}
+.panel nav{display:flex;flex-direction:column;gap:9px}
+.panel button{text-align:left;padding:13px 12px;background:transparent;border:1px solid transparent;color:#bdb19b;transition:.2s}
+.panel button:hover,.panel button.activo{background:#29251e;border-color:#806b43;color:#e6c77f;padding-left:18px}
+
+/* ÁREA PRINCIPAL */
+.mapa{flex:1;min-width:0;padding:20px;background:#0b0d11;position:relative}
+.mapa h2{margin-bottom:15px;color:#c5a66b;text-align:center}
+
+/* MAPA */
+.controles-zoom{display:flex;justify-content:center;gap:10px;margin-bottom:15px}
+.controles-zoom button{padding:8px 14px;background:#242a34;color:#e0d6c3;border:1px solid #806b43}
+.zona-exploracion{width:100%;height:650px;border:2px solid #65583e;background:#151820;position:relative;overflow:hidden}
+.zona-exploracion.ampliado{position:fixed;top:120px;left:20px;width:calc(100vw - 40px);height:calc(100vh - 140px);z-index:1000;background:#151820;border:2px solid #b99a55}
+.mapa-movible{width:1800px;height:1200px;position:absolute;top:0;left:0;background-color:#c5ad7e;background-image:radial-gradient(ellipse at center,transparent 30%,rgba(65,43,20,.35) 100%),repeating-linear-gradient(35deg,rgba(90,65,35,.04) 0px,rgba(90,65,35,.04) 2px,transparent 2px,transparent 6px);border:5px solid #80643c;cursor:grab}
+.isla{position:absolute;background:#8b9562;border:3px solid #716344;border-radius:45% 55% 60% 40% / 55% 40% 60% 45%}
+.isla-1{width:350px;height:230px;top:180px;left:250px;transform:rotate(-15deg)}
+.isla-2{width:260px;height:190px;top:500px;left:850px;transform:rotate(20deg)}
+.isla-3{width:180px;height:130px;top:250px;left:1250px;transform:rotate(-25deg)}
+
+/* SECCIONES */
+.vista{display:none;max-width:1100px;margin:auto;padding:15px}
+.vista.visible{display:block}
+.titulo-raza{text-align:center;padding:25px 10px;margin-bottom:25px;border-bottom:1px solid #806b43}
+.titulo-raza h2{font-size:32px;letter-spacing:4px;color:#d0b477}
+.titulo-raza p{color:#a99b80;margin-top:12px}
+.etiqueta{display:inline-block;margin-top:15px;padding:7px 14px;border:1px solid #806b43;color:#d0b477;font-size:12px;letter-spacing:1px}
+.bloque-raza{background:linear-gradient(145deg,#1b2029,#12151b);border:1px solid #514632;border-radius:5px;padding:25px;margin-bottom:20px}
+.bloque-raza h3{color:#d0b477;font-size:19px;margin-bottom:17px;padding-bottom:12px;border-bottom:1px solid #514632;letter-spacing:1px}
+.bloque-raza p{color:#c8c0af;line-height:1.8;margin-bottom:10px}
+.evoluciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.evolucion{padding:20px;background:#11151c;border:1px solid #65583e;border-radius:4px}
+.evolucion h4{color:#d0b477;margin-bottom:12px;font-size:17px}
+.evolucion p{font-size:14px}
+.lista-raza{padding-left:22px;color:#c8c0af;line-height:2}
+.habilidad{border-left:3px solid #a58a54;padding:18px;background:#151922}
+.habilidad h4{color:#e1c17b;font-size:18px;margin-bottom:12px}
+.nota-raza{color:#a99b80!important;font-style:italic}
+
+/* CATÁLOGO */
+.catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.tarjeta-raza{background:linear-gradient(145deg,#1b2029,#12151b);border:1px solid #65583e;padding:25px;border-radius:5px;transition:.25s;text-align:left;color:#e0d6c3}
+.tarjeta-raza:hover{border-color:#c5a66b;transform:translateY(-3px);background:#242a34}
+.tarjeta-raza h3{color:#d0b477;font-size:22px;margin-bottom:12px}
+.tarjeta-raza p{color:#aaa18f;line-height:1.6;margin-bottom:15px}
+.tarjeta-raza span{color:#c5a66b;font-size:12px;letter-spacing:1px}
+
+/* HABILIDADES */
+.rango{margin-bottom:22px;border:1px solid #514632;background:#141820;border-radius:4px;overflow:hidden}
+.rango h4{padding:15px 20px;background:#222832;color:#d0b477;letter-spacing:2px;font-size:17px}
+.habilidad-item{padding:16px 20px;border-top:1px solid #343a43}
+.habilidad-item strong{display:block;color:#e1c17b;margin-bottom:7px}
+.habilidad-item p{font-size:14px;line-height:1.6;color:#bdb5a6}
+
+/* BOTONES INTERNOS */
+.boton-volver{padding:10px 16px;margin-bottom:15px;background:#242a34;border:1px solid #806b43;color:#e0d6c3}
+.boton-volver:hover{background:#343b47;color:#e6c77f}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+.encabezado{flex-direction:column}
+.menu-superior{justify-content:center}
+.panel{width:170px;padding:15px}
+}
+@media(max-width:600px){
+.contenedor{flex-direction:column}
+.panel{width:100%;border-right:none;border-bottom:1px solid #9b804e}
+.panel nav{display:grid;grid-template-columns:repeat(2,1fr)}
+.mapa{padding:10px}
+.zona-exploracion{height:500px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="encabezado">
+    <div class="marca">
+        <span class="simbolo">✧</span>
+        <div>
+            <h1>ATLAS DE FANTASÍA</h1>
+            <p>Crónicas de un mundo desconocido</p>
+        </div>
+    </div>
+
+   
+<nav class="menu-superior">
+    <button id="btn-mapa" onclick="mostrarSeccion('mapa')">El mundo</button>
+    <button id="btn-continentes" onclick="mostrarSeccion('continentes')">Continentes</button>
+    <button id="btn-reinos" onclick="mostrarSeccion('reinos')">Reinos</button>
+    <button id="btn-ciudades" onclick="mostrarSeccion('ciudades')">Ciudades</button>
+    <button id="btn-catalogo" onclick="mostrarSeccion('catalogo')">Razas</button>
+    <button onclick="mostrarSeccion('bestiario')">Bestiario</button>
+</nav>
+
+</header>
+
+<div class="contenedor">
+
+<aside class="panel">
+    <h2>Exploración</h2>
+    <nav>
+        <button id="btn-mapa" class="activo" onclick="mostrarSeccion('mapa')">Mapa del mundo</button>
+        <button onclick="mostrarSeccion('mapa')">Reinos</button>
+        <button onclick="mostrarSeccion('mapa')">Ciudades</button>
+        <button id="btn-catalogo" onclick="mostrarSeccion('catalogo')">Razas</button>
+    </nav>
+</aside>
+
+<main class="mapa">
+
+<!-- MAPA -->
+<div id="vista-mapa" class="vista visible">
+    <h2>Mapa del mundo</h2>
+    <div class="controles-zoom">
+        <button onclick="cambiarZoom(0.2)">+</button>
+        <button onclick="cambiarZoom(-0.2)">−</button>
+        <button onclick="reiniciarMapa()">⟲</button>
+        <button onclick="alternarPantallaCompleta()">⛶ Ampliar mapa</button>
+    </div>
+
+    <div class="zona-exploracion" id="visor">
+        <div class="mapa-movible" id="mapa">
+            <div class="isla isla-1"></div>
+            <div class="isla isla-2"></div>
+            <div class="isla isla-3"></div>
+        </div>
+    </div>
+</div>
+
+<!-- CATÁLOGO -->
+<section id="vista-catalogo" class="vista">
+    <div class="titulo-raza">
+        <h2>CATÁLOGO DE RAZAS</h2>
+        <p>Registro de especies y linajes conocidos</p>
+        <span class="etiqueta">ARCHIVO RACIAL</span>
+    </div>
+
+    <div class="catalogo">
+
+        <button class="tarjeta-raza" onclick="mostrarSeccion('slime')">
+            <h3>01. Slime</h3>
+            <p>Especie amónica / fluida. Absorción, mimetismo y evolución progresiva.</p>
+            <span>VER FICHA →</span>
+        </button>
+
+        <button class="tarjeta-raza" onclick="mostrarSeccion('serpiente')">
+            <h3>02. Serpiente</h3>
+            <p>Estirpe reptiliana combinada con los rasgos ancestrales Shirohebi.</p>
+            <span>VER FICHA →</span>
+        </button>
+
+        <button class="tarjeta-raza" onclick="mostrarSeccion('cocodrilo')">
+            <h3>03. Cocodrilo</h3>
+            <p>Juggernauts acorazados. Resistencia, fuerza física y dominio anfibio.</p>
+            <span>VER FICHA →</span>
+        </button>
+
+        <button class="tarjeta-raza" onclick="mostrarSeccion('lagarto')">
+            <h3>04. Lagarto</h3>
+            <p>Acechadores ágiles. Velocidad, reflejos, escalamiento y camuflaje.</p>
+            <span>VER FICHA →</span>
+        </button>
+
+        <button class="tarjeta-raza" onclick="mostrarSeccion('arpia')">
+            <h3>05. Arpía</h3>
+            <p>Estirpe aviar. Dominio aéreo, corrientes de viento y movilidad extrema.</p>
+            <span>VER FICHA →</span>
+        </button>
+
+        <button class="tarjeta-raza" onclick="mostrarSeccion('gyojin')">
+            <h3>06. Gyojin</h3>
+            <p>Maestros de las mareas. Fuerza física, hidrodinámica y Karate Gyojin.</p>
+            <span>VER FICHA →</span>
+        </button>
+        <button class="tarjeta-raza" onclick="mostrarSeccion('demonio')">
+    <h3>07. Demonio</h3>
+    <p>Señores del Averno. Poder ocular absoluto, llamas negras inextinguibles y dominio del Ojo del Caos.</p>
+    <span>VER FICHA →</span>
+</button>
+<button class="tarjeta-raza" onclick="mostrarSeccion('angel')">
+    <h3>08. Ángel</h3>
+    <p>Celestiales y guardianes del Ojo de Nácar. Percepción absoluta, luz sagrada y Ocho Trigramas.</p>
+    <span>VER FICHA →</span>
+</button>
+<button class="tarjeta-raza" onclick="mostrarSeccion('dragonoid')">
+    <h3>09. Dragonoid</h3>
+    <p>Descendientes de los dragones. Escamas de adamantita, núcleo elemental y evolución ancestral.</p>
+    <span>VER FICHA →</span>
+</button>
+    </div>
+</section>
+
+<!-- SECCIÓN CONTINENTES -->
+<section id="vista-continentes" class="vista">
+
+    <button class="boton-volver" onclick="mostrarSeccion('mapa')">
+        ← Volver al mapa
+    </button>
+
+    <div class="titulo-raza">
+        <h2>CONTINENTES</h2>
+        <p>Los grandes territorios del mundo.</p>
+    </div>
+
+    <div class="catalogo">
+
+        <div class="tarjeta-raza">
+            <h3>Continente I</h3>
+            <p>Nombre: Por definir</p>
+            <p>Clima: Por definir</p>
+            <p>Geografía: Por definir</p>
+            <p>Reinos: Por definir</p>
+        </div>
+
+        <div class="tarjeta-raza">
+            <h3>Continente II</h3>
+            <p>Nombre: Por definir</p>
+            <p>Clima: Por definir</p>
+            <p>Geografía: Por definir</p>
+            <p>Reinos: Por definir</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SECCIÓN REINOS -->
+<section id="vista-reinos" class="vista">
+
+    <button class="boton-volver" onclick="mostrarSeccion('continentes')">
+        ← Volver a continentes
+    </button>
+
+    <div class="titulo-raza">
+        <h2>REINOS</h2>
+        <p>Las naciones y territorios de nuestro mundo.</p>
+    </div>
+
+    <div class="catalogo">
+
+        <div class="tarjeta-raza">
+            <h3>Reino I</h3>
+            <p>Continente: Por definir</p>
+            <p>Gobierno: Por definir</p>
+            <p>Capital: Por definir</p>
+            <p>Raza predominante: Por definir</p>
+            <p>Historia: Por definir</p>
+        </div>
+
+        <div class="tarjeta-raza">
+            <h3>Reino II</h3>
+            <p>Continente: Por definir</p>
+            <p>Gobierno: Por definir</p>
+            <p>Capital: Por definir</p>
+            <p>Raza predominante: Por definir</p>
+            <p>Historia: Por definir</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SECCIÓN CIUDADES -->
+<section id="vista-ciudades" class="vista">
+
+    <button class="boton-volver" onclick="mostrarSeccion('mapa')">
+        ← Volver al mapa
+    </button>
+
+    <div class="titulo-raza">
+        <h2>REGIONES Y ASENTAMIENTOS</h2>
+        <p>Registro geográfico de las tierras conocidas.</p>
+        <span class="etiqueta">ARCHIVO GEOGRÁFICO</span>
+    </div>
+
+    <div class="catalogo">
+
+        <!-- AKAI YUKI -->
+        <div class="tarjeta-raza">
+            <h3>01. Akai Yuki</h3>
+            <p><strong>Ubicación:</strong> Norte — Nieve roja.</p>
+            <hr>
+            <p>Kuroyuki no Miyako — Capital regional / Ciudad</p>
+            <p>Shirokaze no Sato — Ciudad</p>
+            <p>Kaminokaze — Ciudad</p>
+            <p>Saki no Kawa — Ciudad</p>
+            <p>Ishikura no Jo — Ciudad</p>
+            <p>Fuyujin no Toride — Ciudad / Ruinas parciales</p>
+            <p>Akeboshi — Ciudad</p>
+            <p>Kirisato — Aldea</p>
+            <p>Hayabusa no Mori — Aldea</p>
+        </div>
+
+        <!-- KAOSU -->
+        <div class="tarjeta-raza">
+            <h3>02. Kaosu</h3>
+            <p><strong>Ubicación:</strong> Noroeste.</p>
+            <hr>
+            <p>Onigashima no Minato — Ciudad / Capital regional</p>
+            <p>Kage no Michi — Ciudad</p>
+            <p>Tsuno no Yama — Ciudad</p>
+            <p>Kita no Saki — Ciudad</p>
+            <p>Yabureta Kabuto — Ciudad</p>
+            <p>Toki no Hate — Ciudad</p>
+            <p>Jehana no Sato — Ciudad</p>
+            <p>Toi no Hashi — Ciudad</p>
+            <p>Bannin no Toride — Ciudad fronteriza</p>
+        </div>
+
+        <!-- CHIJŌ NO SEITO -->
+        <div class="tarjeta-raza">
+            <h3>03. Chijō no Seito</h3>
+            <p><strong>Ubicación:</strong> Oeste.</p>
+            <hr>
+            <p>Ryūjin no Minato — Ciudad</p>
+            <p>Kurogane — Ciudad</p>
+            <p>Akatsuki no Iwa — Ciudad</p>
+            <p>Shima no Kage — Ciudad</p>
+            <p>Kaze no Yari — Ciudad</p>
+            <p>Tatsu no Hoshi — Ciudad</p>
+            <p>Elin no Sato — Ciudad</p>
+            <p>Hegathe no Yama — Ciudad</p>
+        </div>
+
+        <!-- MA NO TAIRIKU -->
+        <div class="tarjeta-raza">
+            <h3>04. Ma no Tairiku</h3>
+            <p><strong>Ubicación:</strong> Noreste.</p>
+            <p><strong>Descripción:</strong> Continente de los demonios.</p>
+            <hr>
+            <p>Alderuhn no Hai — Ciudad / Ruinas</p>
+            <p>Balmora no Kage — Ciudad capital</p>
+        </div>
+
+        <!-- CHŪŌ TAIRIKU -->
+        <div class="tarjeta-raza">
+            <h3>05. Chūō Tairiku</h3>
+            <p><strong>Ubicación:</strong> Centro.</p>
+            <hr>
+            <p>Kamigami no Shinen — Capital / Ciudad</p>
+            <p>Kanazuchi — Ciudad</p>
+            <p>Kiri no Toshi — Ciudad</p>
+            <p>Cheydin no Sato — Ciudad</p>
+            <p>Chorrol no Yama — Ciudad</p>
+            <p>Bravil no Kawa — Ciudad</p>
+            <p>Leyawiin no Minato — Ciudad</p>
+            <p>Kvatch no Hai — Ciudad / Ruinas parciales</p>
+            <p>Skingrad no Jo — Ciudad</p>
+        </div>
+
+        <!-- TAIYŌ NO KUNI -->
+        <div class="tarjeta-raza">
+            <h3>06. Taiyō no Kuni</h3>
+            <p><strong>Ubicación:</strong> Sur — País del Sol.</p>
+            <hr>
+            <p>Torval no Sato — Ciudad</p>
+            <p>Senchal no Minato — Ciudad / Puerto</p>
+            <p>Suna no Toshi — Ciudad</p>
+            <p>Kin no Mine — Ciudad</p>
+            <p>Kawa no Toride — Ciudad</p>
+            <p>Korinto — Ciudad</p>
+            <p>Rimmen no Sato — Ciudad</p>
+            <p>Shiroishi — Aldea</p>
+        </div>
+
+        <!-- RYŪ NO KASE -->
+        <div class="tarjeta-raza">
+            <h3>07. Ryū no Kase</h3>
+            <p><strong>Ubicación:</strong> Suroeste — Viento del Dragón.</p>
+            <hr>
+            <p>Idou no Miyako — Ciudad / Capital móvil</p>
+            <p>Mori no Ie — Ciudad</p>
+            <p>Midori no Kokoro — Ciudad</p>
+            <p>Silvenar no Sato — Ciudad</p>
+            <p>Arenthia no Mori — Ciudad</p>
+            <p>Minami no Saki — Aldea</p>
+            <p>Eien no Ne — Ciudad</p>
+        </div>
+
+        <!-- ENRUI CHŪSEKI-CHI -->
+        <div class="tarjeta-raza">
+            <h3>08. Enrui Chūseki-chi</h3>
+            <p><strong>Ubicación:</strong> Isla suroeste.</p>
+            <hr>
+            <p>Reikai no Sato — Capital / Ciudad</p>
+            <p>Hajime no Toride — Ciudad</p>
+            <p>Kumo no Yasuragi — Ciudad</p>
+            <p>Kagayaki no Sato — Ciudad</p>
+            <p>Lillandril no Umi — Ciudad</p>
+            <p>Yūyake — Aldea</p>
+            <p>Sora no Bannin — Ciudad</p>
+        </div>
+
+        <!-- KURAI MORI -->
+        <div class="tarjeta-raza">
+            <h3>09. Kurai Mori</h3>
+            <p><strong>Ubicación:</strong> Sureste — Bosque oscuro.</p>
+            <hr>
+            <p>Kuroarashi — Ciudad</p>
+            <p>Gideon no Numa — Ciudad</p>
+            <p>Kurobara — Ciudad</p>
+            <p>Archon no Sato — Ciudad</p>
+            <p>Toge no Mura — Ciudad</p>
+            <p>Tamashii no Yasuragi — Aldea</p>
+            <p>Arashi no Jo — Ciudad</p>
+        </div>
+
+        <!-- SEICHI -->
+        <div class="tarjeta-raza">
+            <h3>10. Seichi</h3>
+            <p><strong>Ubicación:</strong> Este sagrado.</p>
+            <hr>
+            <p>Nageki no Jo — Capital regional / Ciudad</p>
+            <p>Kurohikari — Ciudad / Ruina</p>
+            <p>Shi no Tera — Ciudad / Ruina</p>
+            <p>Namida no Mura — Lugar de combate / Ruina</p>
+            <p>Narsis no Sato — Lugar de combate / Ruina</p>
+            <p>Sadrith no Numa — Ciudad / Ruina</p>
+        </div>
+
+        <!-- SHINSEINA TOCHI -->
+        <div class="tarjeta-raza">
+            <h3>11. Shinseina Tochi</h3>
+            <p><strong>Ubicación:</strong> Por determinar.</p>
+            <hr>
+            <p>Kamigami no Haikyo — Ruina / Lugar sagrado / Portal interdimensional</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- FICHA SLIME -->
+<section id="vista-slime" class="vista">
+    <button class="boton-volver" onclick="mostrarSeccion('catalogo')">← Volver al catálogo</button>
+
+    <div class="titulo-raza">
+        <h2>RAZA: SLIME</h2>
+        <p>Especie amónica / fluida</p>
+        <span class="etiqueta">ABSORCIÓN · MIMETISMO · EVOLUCIÓN</span>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>01. Descripción general</h3>
+        <p>Los Slimes son criaturas de constitución gelatinosa y fluida que habitan comúnmente en cuevas, bosques y zonas húmedas.</p>
+        <p>En su estado inicial son organismos de bajo nivel, sin inteligencia compleja ni estructuras óseas. Sin embargo, poseen un potencial evolutivo extraordinario, condicionado por su capacidad de absorción y adaptación.</p>
+        <p>Esta variante no dispone de asistencia mental artificial. Su desarrollo, supervivencia y análisis de habilidades dependen exclusivamente de su instinto, astucia y capacidad para utilizar su habilidad única: Depredador.</p>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>02. Evolución racial</h3>
+        <div class="evoluciones">
+            <div class="evolucion">
+                <h4>Slime</h4>
+                <p><strong>Forma base</strong></p>
+                <p>Masa gelatinosa semitransparente, flexible y con resistencia pasiva frente a armas cortantes o punzantes.</p>
+            </div>
+            <div class="evolucion">
+                <h4>Slime Demon</h4>
+                <p><strong>Forma intermedia / Despertar</strong></p>
+                <p>Acumulación de magículas y evolución del núcleo. Cuerpo más oscuro y capacidad de canalizar maná destructivo.</p>
+            </div>
+            <div class="evolucion">
+                <h4>King Slime Demon</h4>
+                <p><strong>Forma suprema</strong></p>
+                <p>Puede expandirse a proporciones titánicas, adoptar formas humanoides y dominar las habilidades absorbidas.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>03. Anatomía y percepción</h3>
+        <p>Los Slimes carecen de anatomía biológica tradicional. No poseen ojos, nariz, papilas gustativas, aparato fonador convencional ni género biológico.</p>
+        <p>Su interacción con el entorno depende de la <strong>Percepción Mágica</strong>.</p>
+        <p>La comunicación se realiza mediante telepatía o vibraciones de maná.</p>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>04. Restricciones raciales</h3>
+        <ul class="lista-raza">
+            <li>No pueden utilizar técnicas tradicionales de espada o armas blancas.</li>
+            <li>No pueden practicar artes marciales físicas convencionales (Taijutsu).</li>
+            <li>No pueden utilizar magia de ilusión.</li>
+        </ul>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>05. Habilidad única</h3>
+        <div class="habilidad">
+            <h4>Depredador (捕食者)</h4>
+            <p>Permite absorber hasta un máximo de cuatro personas o seres inteligentes.</p>
+            <p>Tras un proceso de digestión y análisis, puede asimilar habilidades pasivas, capacidades y características físicas o mágicas.</p>
+        </div>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>06. Hábitat</h3>
+        <ul class="lista-raza">
+            <li>Cuevas.</li><li>Bosques.</li><li>Regiones húmedas.</li>
+        </ul>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>07. Potencial racial</h3>
+        <p>Su desarrollo depende de la absorción, adaptación y acumulación de energía mágica.</p>
+        <p class="nota-raza">Principio fundamental: cuanto mayor sea su capacidad de adaptación y evolución, mayor será su potencial.</p>
+    </div>
+</section>
+
+<!-- FICHA SERPIENTE -->
+<section id="vista-serpiente" class="vista">
+    <button class="boton-volver" onclick="mostrarSeccion('catalogo')">← Volver al catálogo</button>
+
+    <div class="titulo-raza">
+        <h2>RAZA: SERPIENTE</h2>
+        <p>Estirpe reptiliana / Subtipo Shirohebi</p>
+        <span class="etiqueta">FLEXIBILIDAD · MUDA · NATURALEZA OFIDIANA</span>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>01. Descripción general</h3>
+        <p>Los Serpientes son hombres reptiles de estirpe ofidiana combinados con los rasgos de la ancestral Shirohebi.</p>
+        <p>Son criaturas de naturaleza sigilosa, con una anatomía flexible y una gran capacidad de adaptación. Su filosofía racial se fundamenta en la flexibilidad extrema, la muda de piel, las toxinas orgánicas y la presión ofidiana.</p>
+        <p>Prescinden de las artes marciales físicas tradicionales y cuentan con habilidades propias de su linaje reptiliano.</p>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>02. Pasivas raciales</h3>
+        <div class="evoluciones">
+            <div class="evolucion"><h4>Flexibilidad Ofidia</h4><p>Sus huesos y articulaciones poseen una flexibilidad extraordinaria, permitiendo movimientos y contorsiones fuera de lo habitual.</p></div>
+            <div class="evolucion"><h4>Inmunidad al Veneno</h4><p>Su organismo está adaptado para resistir sustancias tóxicas y venenos naturales.</p></div>
+            <div class="evolucion"><h4>Visión Térmica</h4><p>Sus ojos pueden detectar firmas de calor corporal incluso en condiciones de oscuridad.</p></div>
+            <div class="evolucion"><h4>Regeneración Celular Básica</h4><p>Poseen una capacidad pasiva de recuperación de daños superficiales y fatiga muscular.</p></div>
+        </div>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>03. Debilidades específicas</h3>
+        <p><strong>Fragilidad Estructural:</strong> su estructura ósea flexible reduce ligeramente su resistencia ante impactos contundentes de gran magnitud.</p>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>04. Repertorio de habilidades</h3>
+        <p>Las habilidades de esta raza se organizan en cinco rangos de dominio.</p>
+        <p class="nota-raza">Los nombres y rangos corresponden al repertorio racial original.</p>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO D — Fundamentos de sigilo y naturaleza ofidiana</h4>
+        <div class="habilidad-item"><strong>Deslizamiento Silencioso (無音滑走, Muon Kassō)</strong><p>Desplazamiento sigiloso propio de la anatomía serpentina. [0 MN]</p></div>
+        <div class="habilidad-item"><strong>Mordisco Oculto (隠し牙, Kakushi Kiba)</strong><p>Técnica racial de ataque sorpresivo mediante sus colmillos. [0 MN]</p></div>
+        <div class="habilidad-item"><strong>Niebla Venenosa de la Boca (口内の毒霧, Kōnai no Dokukiri)</strong><p>Manifestación de una niebla tóxica de naturaleza orgánica y mágica. [-15 MN]</p></div>
+        <div class="habilidad-item"><strong>Contorsión de Muñeca (関節遊動, Kansetsu Yūdō)</strong><p>Uso de su flexibilidad para realizar movimientos articulares extraordinarios. [0 MN]</p></div>
+        <div class="habilidad-item"><strong>Olfato de Presa (獲物の嗅覚, Emono no Kyūkaku)</strong><p>Percepción de rastros y presencia de objetivos cercanos. [0 MN]</p></div>
+        <div class="habilidad-item"><strong>Látigo de Cola Flexible (柔軟尾の鞭, Jūnambō no Muchi)</strong><p>Utilización de la cola como extensión flexible de su cuerpo. [0 MN]</p></div>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO C — Constricción, muda y emboscadas</h4>
+        <div class="habilidad-item"><strong>Abrazo de la Boa Constrictor (大蛇の締め付け, Orochi no Shimetsuke)</strong><p>Técnica de constricción característica del linaje. [-15 MN]</p></div>
+        <div class="habilidad-item"><strong>Veneno de Letargo (倦怠の毒, Kentai no Doku)</strong><p>Habilidad tóxica de naturaleza mágica con efectos temporales dentro del sistema de combate. [-15 MN]</p></div>
+        <div class="habilidad-item"><strong>Muda de Piel Parcial (部分脱皮, Bubun Sappi)</strong><p>Recurso de escape mediante el desprendimiento de una capa exterior de piel. [-15 MN]</p></div>
+        <div class="habilidad-item"><strong>Manos de Serpientes Ocultas (袖内の蛇, Shōnai no Hebi)</strong><p>Manifestación de serpientes auxiliares para apoyo y control mágico. [-20 MN]</p></div>
+        <div class="habilidad-item"><strong>Constricción de Extremidad (四肢の絞め技, Shishi no Shimegi)</strong><p>Técnica de inmovilización ofidiana. [-15 MN]</p></div>
+        <div class="habilidad-item"><strong>Desplazamiento Ofidiano (オフィディアン移動, Ofidian Idō)</strong><p>Movimiento serpenteante que caracteriza la movilidad de la raza. [-15 MN]</p></div>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO B — Modificación corporal y sustitución por piel</h4>
+        <div class="habilidad-item"><strong>Modificación de Físico Suave (Nan no Kaizō)</strong><p>Alteración mágica de la forma y extensión corporal. [-15 MN]</p></div>
+        <div class="habilidad-item"><strong>Sustitución de Piel Ofidiana (蛇の抜け殻置換, Hebi no Nukegara Chikan)</strong><p>Técnica de sustitución que utiliza una muda como señuelo. [-25 MN]</p></div>
+        <div class="habilidad-item"><strong>Espiral de Presión de la Anaconda (アナコンダの螺旋圧力, Anakonda no Rasen Atsuryoku)</strong><p>Manifestación avanzada de la fuerza y constricción ofidiana. [-30 MN]</p></div>
+        <div class="habilidad-item"><strong>Colmillo Perforante de Maná (Maryoku Senkō-ga)</strong><p>Concentración de maná en los colmillos para superar protecciones mágicas. [-30 MN]</p></div>
+        <div class="habilidad-item"><strong>Hechizo de Autoridad de Serpientes (Jagei Jubaku)</strong><p>Invocación de grandes serpientes mediante energía mágica. [-30 MN]</p></div>
+        <div class="habilidad-item"><strong>Sudario de Escamas Negras (黒鱗の帷, Kokurin no Tobari)</strong><p>Manifestación de un campo oscuro de escamas mágicas. [-30 MN]</p></div>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO A — Muda total y dominio avanzado</h4>
+        <div class="habilidad-item"><strong>Colmillo de la Gorgona: Parálisis Sistémica (ゴルゴンノ牙, Gorugon no Kiba)</strong><p>Habilidad de categoría superior con efecto de parálisis mágica. [-55 MN]</p></div>
+        <div class="habilidad-item"><strong>Muda Total de Emergencia (緊急完全脱皮, Kinkyū Kanzen Sappi)</strong><p>Recurso de recuperación y sustitución mediante una muda completa. [-50 MN]</p></div>
+        <div class="habilidad-item"><strong>Constricción del Titán Serpentino (大蛇王の絞め技, Daija-ō no Shimegi)</strong><p>Manifestación de constricción de categoría A. [-60 MN]</p></div>
+        <div class="habilidad-item"><strong>Veneno Corrosivo de Colmillo Real (王牙の腐食毒, Ōga no Fushoku Doku)</strong><p>Habilidad tóxica de naturaleza corrosiva y mágica. [-60 MN]</p></div>
+        <div class="habilidad-item"><strong>Manos de Serpientes Salvajes (乱れ蛇の群れ, Midare Hebi no Mure)</strong><p>Manifestación de numerosas serpientes mediante invocación. [-55 MN]</p></div>
+        <div class="habilidad-item"><strong>Dominio de la Cripta de Escamas (鱗の地下室支配, Uroko no Chikashitsu Shihai)</strong><p>Creación de un área de control mágico de naturaleza escamosa. [-60 MN]</p></div>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO S — Kinjutsu, Yamata y Ouroboros</h4>
+        <div class="habilidad-item"><strong>Ocho Ramificaciones (Yamata no Jutsu)</strong><p>Transformación suprema en una colosal serpiente blanca de ocho cabezas. [-80 MN]</p></div>
+        <div class="habilidad-item"><strong>Ouroboros: Anillo de la Muerte Ineludible (ウロボロス：死の円環, Uroboros: Shi no Enkan)</strong><p>Manifestación máxima de la constricción ofidiana. [-130 MN]</p></div>
+        <div class="habilidad-item"><strong>Veneno del Dios Serpiente (蛇神の猛毒, Heigami no Mōdoku)</strong><p>Habilidad suprema de naturaleza tóxica y mágica. [-140 MN]</p></div>
+        <div class="habilidad-item"><strong>Apoteosis Ofidiana: El Monarca sin Huesos (オフィディアン・アポテオーシス, Ofidian Apoteōshisu)</strong><p>Estado de transformación que lleva la flexibilidad corporal a su máxima expresión. [-150 MN]</p></div>
+        <div class="habilidad-item"><strong>Colmillo del Juicio Final (終局の牙, Shūkyoku no Kiba)</strong><p>Manifestación definitiva del poder de los colmillos y el maná ofidiano. [-135 MN]</p></div>
+        <div class="habilidad-item"><strong>El Banquete del Ouroboros (ウロボロスの饗宴, Uroborosu no Kyōen)</strong><p>Técnica suprema de absorción y drenaje de energía mágica. [-150 MN]</p></div>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>05. Filosofía racial</h3>
+        <p>La estirpe Serpiente representa la adaptación, la flexibilidad y la supervivencia. Su naturaleza combina rasgos ancestrales con capacidades mágicas propias.</p>
+        <p class="nota-raza">Principio fundamental: adaptarse, mudar y continuar evolucionando.</p>
+    </div>
+</section>
+
+<!-- FICHA COCODRILO -->
+<section id="vista-cocodrilo" class="vista">
+    <button class="boton-volver" onclick="mostrarSeccion('catalogo')">← Volver al catálogo</button>
+
+    <div class="titulo-raza">
+        <h2>RAZA: COCODRILO</h2>
+        <p>Hombres Reptiles / Juggernauts Acorazados</p>
+        <span class="etiqueta">RESISTENCIA · FUERZA · DOMINIO ANFIBIO</span>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>01. Descripción general</h3>
+        <p>Los Cocodrilos son hombres reptiles de estirpe sauriana, conocidos como Juggernauts Acorazados. Son criaturas de fuerza física extraordinaria y poseen placas óseas naturales que forman un blindaje resistente.</p>
+        <p>Dominan tanto el terreno terrestre como el medio acuático. Su constitución está especialmente adaptada para soportar grandes presiones, mantener posiciones defensivas y aprovechar su enorme fuerza física.</p>
+        <p>Su filosofía racial se fundamenta en la resistencia impenetrable, la presión mandibular y la fuerza bruta.</p>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>02. Pasivas raciales</h3>
+        <div class="evoluciones">
+            <div class="evolucion"><h4>Blindaje Escamoso</h4><p>Poseen placas óseas naturales que reducen considerablemente el daño físico recibido.</p></div>
+            <div class="evolucion"><h4>Inmunidad al Veneno</h4><p>Su organismo presenta una adaptación excepcional frente a toxinas y venenos naturales.</p></div>
+            <div class="evolucion"><h4>Visión Térmica</h4><p>Son capaces de percibir firmas de calor incluso en condiciones ambientales adversas.</p></div>
+            <div class="evolucion"><h4>Resistencia Anfibia</h4><p>Pueden permanecer sumergidos durante períodos prolongados y desplazarse con soltura en agua y fango. Duración: 5 turnos.</p></div>
+        </div>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>03. Debilidades específicas</h3>
+        <div class="habilidad">
+            <h4>Movilidad Lineal</h4>
+            <p>Su gran masa corporal y su blindaje reducen su velocidad de giro y agilidad frente a razas más ligeras, como Serpientes o Lagartos.</p>
+            <p class="nota-raza">Penalización racial: -30% de agilidad.</p>
+        </div>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>04. Repertorio de habilidades</h3>
+        <p>Las habilidades de la estirpe Cocodrilo se dividen en cinco rangos de dominio, desde las técnicas fundamentales hasta las manifestaciones supremas de su linaje.</p>
+        <p class="nota-raza">Los costes de maná y las bonificaciones pertenecen al sistema de combate del mundo.</p>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO D — Fundamentos de Fuerza y Blindaje</h4>
+        <div class="habilidad-item"><strong>Carga del Caimán de Río (河川の突撃, Kasen no Totsugeki)</strong><p>Embestida frontal que aprovecha la fuerza y el peso corporal. [0 MN] [+15 Fuerza]</p></div>
+        <div class="habilidad-item"><strong>Mordisco de Presión Simple (単純プレス噛み付き, Tanjunj Puresu Kamitsuki)</strong><p>Habilidad racial basada en la potencia mandibular. [0 MN] [+15 Fuerza]</p></div>
+        <div class="habilidad-item"><strong>Blindaje de Placa Ósea (骨板の装甲, Kotsuban no Sōkō)</strong><p>Refuerzo defensivo de las placas naturales mediante tensión muscular y energía racial. [0 MN]</p></div>
+        <div class="habilidad-item"><strong>Coletazo de Carga (突撃の尾撃, Totsugeki no Ōgeki)</strong><p>Uso de la cola como extensión de su fuerza y defensa corporal. [0 MN] [+15 Fuerza]</p></div>
+        <div class="habilidad-item"><strong>Zarpazo de Tierra Firme (陸地の強爪, Rikuchi no Kyōzume)</strong><p>Manifestación de fuerza física concentrada en sus extremidades. [0 MN] [+15 Fuerza]</p></div>
+        <div class="habilidad-item"><strong>Inmersión Rápida en Fango (急須泥中潜水, Kyūsoku Deichū Sensui)</strong><p>Habilidad de ocultación y desplazamiento en ambientes acuáticos o fangosos. [0 MN]</p></div>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO C — Presión Mandibular y Anclaje Terrestre</h4>
+        <div class="habilidad-item"><strong>Mandíbula de Acero (鉄の顎, Tetsu no Ago)</strong><p>Refuerzo mágico de la potencia mandibular. [-15 MN] [+30 Fuerza]</p></div>
+        <div class="habilidad-item"><strong>Embestida del Estuario (河口の猛進, Kakō no Mōshin)</strong><p>Una carga de gran potencia que representa la fuerza del linaje. [-15 MN] [+30 Fuerza]</p></div>
+        <div class="habilidad-item"><strong>Placas Defensivas de Anclaje (アンカー装甲板, Ankā Sōkōban)</strong><p>Refuerzo de la estabilidad corporal y resistencia al desplazamiento. [-15 MN]</p></div>
+        <div class="habilidad-item"><strong>Zarpazo Triturador de Roca (岩砕きの爪, Iwadakuki no Tsume)</strong><p>Habilidad de fuerza concentrada con afinidad mineral. [-15 MN] [+30 Fuerza]</p></div>
+        <div class="habilidad-item"><strong>Coleo de Impacto Masivo (大質量尾撃, Daishitsuryō Ōgeki)</strong><p>Una manifestación avanzada de la fuerza de su pesada cola. [-15 MN] [+30 Fuerza]</p></div>
+        <div class="habilidad-item"><strong>Mordisco Anfibio Profundo (深水連続噛み付き, Shinsui Renzoku Kamitsuki)</strong><p>Habilidad mandibular especializada en entornos acuáticos. [-15 MN] [+30 Fuerza]</p></div>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO B — El Giro de la Muerte y Juggernaut</h4>
+        <div class="habilidad-item"><strong>Giro de la Muerte (デス・ロール, Desu Rōru)</strong><p>Técnica emblemática del linaje que representa el dominio de su fuerza y masa corporal. [-35 MN] [+50 Fuerza, +20 Velocidad]</p></div>
+        <div class="habilidad-item"><strong>Fosa del Estuario: Trampa de Fango (河口の檻：泥の罠, Kakō no Ori: Doro no Wana)</strong><p>Manifestación de terreno fangoso mediante energía mágica. [-30 MN] [+45 Fuerza]</p></div>
+        <div class="habilidad-item"><strong>Armadura de Placas del Titán (タイタンの装甲板, Taitan no Sōkōban)</strong><p>Incremento mágico de la densidad y capacidad defensiva de sus placas. [-30 MN]</p></div>
+        <div class="habilidad-item"><strong>Embestida de Fauces Abiertas (開口突撃, Kaikō Totsugeki)</strong><p>Manifestación avanzada de la fuerza y velocidad de la estirpe. [-30 MN] [+50 Fuerza, +20 Velocidad]</p></div>
+        <div class="habilidad-item"><strong>Presión de Cien Kilogramos (百キロの重圧, Hyaku Kiro no Jūatsu)</strong><p>Concentración de masa y energía para generar una presión extraordinaria. [-30 MN] [+55 Fuerza]</p></div>
+        <div class="habilidad-item"><strong>Zarpazo Sísmico de Estuario (河口の地鳴り爪, Kakō no Jinari-zume)</strong><p>Manifestación de energía terrestre que provoca una onda de impacto sobre el terreno. [-30 MN] [+50 Fuerza]</p></div>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO A — Fauces del Titán y Fortaleza</h4>
+        <div class="habilidad-item"><strong>Fauces del Titán de las Profundidades (深淵巨獣の顎, Shin'en Kyojū no Ago)</strong><p>Una de las expresiones más poderosas de la fuerza mandibular de la raza. [-60 MN] [+80 Fuerza]</p></div>
+        <div class="habilidad-item"><strong>Carga del Gigante Acorazado (装甲巨人の突撃, Sōkō Kyojin no Totsugeki)</strong><p>Embestida de categoría superior que combina masa, blindaje y velocidad. [-55 MN] [+75 Fuerza, +30 Velocidad]</p></div>
+        <div class="habilidad-item"><strong>Torbellino del Río Furia (怒涛の川の渦巻き, Dotō no Kawa no Uzumaki)</strong><p>Manifestación de un poderoso remolino mágico en entornos acuáticos o fangosos. [-60 MN] [+70 Fuerza, +40 Velocidad]</p></div>
+        <div class="habilidad-item"><strong>Escudo de Placas Óseas Absolutas (絶対骨板の盾, Zettai Kotsuban no Tate)</strong><p>Concentración defensiva de las placas naturales en una barrera de gran resistencia. [-50 MN] [+70 Reflejos]</p></div>
+        <div class="habilidad-item"><strong>Zarpazo Aplastante del Monarca de Lodo (泥王の圧殺爪, Doro-ō no Assatsu-zume)</strong><p>Habilidad de fuerza superior con afinidad mágica de tierra. [-60 MN] [+80 Fuerza]</p></div>
+        <div class="habilidad-item"><strong>Dominio del Caimán Apex (エイペックス・アリゲーター支配, Eipekkusu Arigētā Shihai)</strong><p>Expansión de un aura predatoria que impone presencia y presión mágica en su entorno. [-70 MN] [+75 Fuerza, +50 Reflejos]</p></div>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO S — Mandíbulas del Fin del Mundo y Fortaleza Absoluta</h4>
+        <div class="habilidad-item"><strong>Mandíbulas del Fin del Mundo (世界の終わりの顎, Sekai no Owari no Ago)</strong><p>La manifestación definitiva del poder mandibular de la estirpe Cocodrilo. [-140 MN] [+130 Fuerza]</p></div>
+        <div class="habilidad-item"><strong>Apoteosis del Cocodrilo Titán (タイタン・クロコダイル神化, Taitan Kurokodairu Shinka)</strong><p>Transformación suprema que incrementa enormemente su masa, tamaño y blindaje. [-150 MN] [+140 Fuerza, +100 Velocidad]</p></div>
+        <div class="habilidad-item"><strong>Giro de la Muerte Primordial (原宿デス・ロール, Genshuku Desu Rōru)</strong><p>Versión suprema de su técnica emblemática, potenciada por energía ancestral. [-135 MN] [+125 Fuerza, +80 Velocidad]</p></div>
+        <div class="habilidad-item"><strong>El Juicio del Estuario Abyssal (深淵河口の審判, Shin'en Kakō no Shinpan)</strong><p>Manifestación colosal de energía que transforma el entorno en un dominio de estuario. [-145 MN] [+135 Fuerza, +70 Velocidad]</p></div>
+        <div class="habilidad-item"><strong>Armadura de Escamas de Adamantita Saurián (アダマンタイト・サウリアン装甲, Adamantaito Saurian Sōkō)</strong><p>Elevación mágica del blindaje hasta alcanzar la dureza de la adamantita. Inmunidad a daños cortantes y punzantes durante 2 turnos. [-120 MN] [+120 Reflejos]</p></div>
+        <div class="habilidad-item"><strong>El Banquete de las Fauces Sagradas (聖なる顎の饗宴, Seinaru Ago no Kyōen)</strong><p>Habilidad suprema que absorbe energía física y la convierte en resistencia para el usuario. [-150 MN] [+140 Fuerza]</p></div>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>05. Filosofía racial</h3>
+        <p>La estirpe Cocodrilo representa la resistencia, la paciencia y la fuerza implacable. Sus individuos son auténticas fortalezas vivientes, capaces de dominar tanto la tierra como el agua.</p>
+        <p class="nota-raza">Principio fundamental: resistir, avanzar y prevalecer.</p>
+    </div>
+</section>
+
+<!-- FICHA LAGARTO -->
+<section id="vista-lagarto" class="vista">
+    <button class="boton-volver" onclick="mostrarSeccion('catalogo')">← Volver al catálogo</button>
+
+    <div class="titulo-raza">
+        <h2>RAZA: LAGARTO</h2>
+        <p>Hombres Reptiles / Acechadores Ágiles</p>
+        <span class="etiqueta">AGILIDAD · REFLEJOS · CAMUFLAJE</span>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>01. Descripción general</h3>
+        <p>Los Lagartos son hombres reptiles de estirpe sauriana, conocidos como Acechadores Ágiles. Su anatomía ligera y sus extremidades especializadas les permiten desplazarse con gran facilidad por superficies verticales, paredes y techos.</p>
+        <p>A diferencia de los Cocodrilos, que destacan por su resistencia y fuerza, los Lagartos desarrollan su potencial mediante la movilidad dinámica, los reflejos y la capacidad de adaptarse al entorno.</p>
+        <p>Su filosofía racial se fundamenta en la agilidad acrobática, la velocidad de reacción, el camuflaje y las emboscadas rápidas.</p>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>02. Pasivas raciales</h3>
+        <div class="evoluciones">
+            <div class="evolucion">
+                <h4>Trepar Paredes y Reflejos Felinos</h4>
+                <p>Sus garras especializadas y su anatomía ligera les permiten adherirse a superficies verticales y techos. También poseen una capacidad de reacción y esquiva superior.</p>
+            </div>
+            <div class="evolucion">
+                <h4>Autotomía</h4>
+                <p>Pueden desprender voluntariamente su cola, que continúa moviéndose durante un breve período y funciona como señuelo.</p>
+            </div>
+            <div class="evolucion">
+                <h4>Visión Periférica Avanzada</h4>
+                <p>Su campo visual les permite percibir movimientos y cambios en el entorno desde distintos ángulos.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>03. Debilidades específicas</h3>
+        <div class="habilidad">
+            <h4>Resistencia Física Reducida</h4>
+            <p>Su constitución ligera favorece la velocidad y la movilidad, pero ofrece una resistencia inferior frente a impactos contundentes en comparación con razas de gran blindaje, como los Cocodrilos.</p>
+            <p class="nota-raza">Principio de equilibrio racial: priorizan movilidad y evasión por encima de resistencia física.</p>
+        </div>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>04. Repertorio de habilidades</h3>
+        <p>Las habilidades de la estirpe Lagarto se organizan en cinco rangos de dominio. Su repertorio combina movilidad acrobática, percepción, camuflaje y técnicas de naturaleza sauriana.</p>
+        <p class="nota-raza">Los nombres, costes de maná y bonificaciones originales pueden incorporarse cuando se añadan los datos completos de la ficha.</p>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO D — Fundamentos de movilidad y reflejos</h4>
+        <div class="habilidad-item"><strong>Carrera Vertical</strong><p>Permite desplazarse por superficies verticales aprovechando sus garras y su anatomía especializada.</p></div>
+        <div class="habilidad-item"><strong>Salto Acrobático Impulso</strong><p>Utiliza la fuerza de sus extremidades para ejecutar saltos ágiles y cambios de dirección en el aire.</p></div>
+        <div class="habilidad-item"><strong>Zarpazo Rápido de Sombra</strong><p>Movimiento veloz de sus extremidades que aprovecha su capacidad natural de reacción.</p></div>
+        <div class="habilidad-item"><strong>Adhesión de Garras</strong><p>Refuerza temporalmente su capacidad de adherirse a distintas superficies.</p></div>
+        <div class="habilidad-item"><strong>Esquiva Lateral Relámpago</strong><p>Desplazamiento evasivo de corta distancia basado en sus reflejos.</p></div>
+        <div class="habilidad-item"><strong>Olfato de Superficie</strong><p>Permite reconocer rastros y cambios recientes en las superficies de su entorno.</p></div>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO C — Acrobacia y recursos de evasión</h4>
+        <div class="habilidad-item"><strong>Embestida desde el Techo</strong><p>Movimiento descendente que aprovecha su capacidad de adherirse a superficies elevadas.</p></div>
+        <div class="habilidad-item"><strong>Autotomía Defensiva</strong><p>Activa su capacidad racial de desprender la cola para generar una distracción temporal.</p></div>
+        <div class="habilidad-item"><strong>Zarpazo Doble de Velocidad</strong><p>Secuencia rápida de movimientos coordinados que aprovecha su agilidad natural.</p></div>
+        <div class="habilidad-item"><strong>Paso de Geko: Inmovilidad Absoluta</strong><p>Permite mantener una posición estable y silenciosa sobre una superficie, reduciendo su presencia perceptible.</p></div>
+        <div class="habilidad-item"><strong>Salto Rebotante de Paredes</strong><p>Utiliza superficies cercanas como puntos de apoyo para encadenar saltos y desplazamientos.</p></div>
+        <div class="habilidad-item"><strong>Corte de Garra Desgarradora</strong><p>Concentra su energía física en un movimiento preciso de sus garras.</p></div>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO B — Camuflaje y velocidad avanzada</h4>
+        <div class="habilidad-item"><strong>Camuflaje Óptico de Camaleón</strong><p>Modifica la apariencia de su piel para adaptarse visualmente al entorno.</p></div>
+        <div class="habilidad-item"><strong>Ráfaga de Zarpazos de Sombra</strong><p>Una sucesión de movimientos rápidos que combina velocidad y coordinación.</p></div>
+        <div class="habilidad-item"><strong>Salto del Depredador Aéreo</strong><p>Movimiento acrobático de gran alcance que permite cambiar rápidamente de posición.</p></div>
+        <div class="habilidad-item"><strong>Evasión Espectral de Piel de Lagarto</strong><p>Combina un desplazamiento veloz con una alteración visual momentánea de su silueta.</p></div>
+        <div class="habilidad-item"><strong>Colmillo Venenoso Parcial de Saurián</strong><p>Manifestación mágica de una propiedad tóxica propia de ciertos linajes saurianos.</p></div>
+        <div class="habilidad-item"><strong>Gira-Ruedas Acrobático</strong><p>Movimiento giratorio que aprovecha su flexibilidad y equilibrio para cambiar de dirección.</p></div>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO A — Dominio del camuflaje y la movilidad</h4>
+        <div class="habilidad-item"><strong>Asesinato del Depredador de las Sombras</strong><p>Técnica de categoría superior que combina sigilo, velocidad y una presencia difícil de percibir dentro del sistema de combate.</p></div>
+        <div class="habilidad-item"><strong>Tormenta de Cuchillas de Escamas</strong><p>Manifestación mágica de escamas que se desplazan como una corriente de energía cortante.</p></div>
+        <div class="habilidad-item"><strong>Mimetismo Absoluto de Entorno</strong><p>Camuflaje avanzado que adapta su apariencia a las características visuales del ambiente.</p></div>
+        <div class="habilidad-item"><strong>Zarpazo Dimensional del Lagarto Relámpago</strong><p>Movimiento de alta velocidad acompañado de una distorsión espacial de naturaleza mágica.</p></div>
+        <div class="habilidad-item"><strong>Paso Fantasmal de Saurián</strong><p>Técnica de desplazamiento que deja una imagen residual de su posición anterior.</p></div>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO S — Apoteosis del Depredador Alfa</h4>
+        <div class="habilidad-item"><strong>Apoteosis del Lagarto Relámpago</strong><p>Transformación suprema que lleva la velocidad, los reflejos y la movilidad sauriana a su máxima expresión.</p></div>
+        <div class="habilidad-item"><strong>El Desgarro del Vacío Saurián</strong><p>Manifestación definitiva de energía espacial concentrada en una técnica de movimiento.</p></div>
+        <div class="habilidad-item"><strong>Danza de las Mil Sombras de Lagarto</strong><p>Genera múltiples imágenes residuales mediante desplazamientos extraordinariamente veloces.</p></div>
+        <div class="habilidad-item"><strong>Colmillo y Garra del Juicio Final Saurián</strong><p>Combinación suprema de sus capacidades naturales y energía mágica ancestral.</p></div>
+        <div class="habilidad-item"><strong>Manto de Escamas Espectrales Absolutas</strong><p>Estado de camuflaje mágico avanzado que dificulta distinguir al usuario de su entorno.</p></div>
+        <div class="habilidad-item"><strong>El Banquete del Depredador Alfa</strong><p>Técnica suprema que representa la culminación del instinto depredador y la energía sauriana.</p></div>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>05. Filosofía racial</h3>
+        <p>La estirpe Lagarto representa la adaptación al entorno, la velocidad y la precisión. Sus individuos no dependen de la resistencia para imponerse, sino de su capacidad para moverse, reaccionar y aprovechar cada oportunidad.</p>
+        <p class="nota-raza">Principio fundamental: moverse, adaptarse y desaparecer antes de ser alcanzado.</p>
+    </div>
+</section>
+
+<!-- FICHA ARPÍA -->
+<section id="vista-arpia" class="vista">
+    <button class="boton-volver" onclick="mostrarSeccion('catalogo')">← Volver al catálogo</button>
+
+    <div class="titulo-raza">
+        <h2>RAZA: ARPÍA</h2>
+        <p>Especie Saurián / Estirpe Aviar: Vesania</p>
+        <span class="etiqueta">VUELO · VIENTO · PICADOS · DOMINIO AÉREO</span>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>01. Descripción general</h3>
+        <p>Las Arpías son hombres reptiles de subtipo Arpía, pertenecientes a una estirpe híbrida de naturaleza sauriana y aviar conocida como Vesania.</p>
+        <p>Su anatomía combina rasgos reptilianos con características propias de las grandes aves. Poseen alas emplumadas de gran tamaño y extremidades inferiores adaptadas para el agarre mediante garras prensiles naturales.</p>
+        <p>Su principal ventaja es el dominio del espacio aéreo. Pueden planear, ascender, aprovechar corrientes de viento y realizar desplazamientos aéreos de gran velocidad.</p>
+        <p>Su filosofía racial se fundamenta en la movilidad aérea absoluta, los picados, las corrientes y la presión de altura.</p>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>02. Pasivas raciales</h3>
+        <div class="evoluciones">
+            <div class="evolucion">
+                <h4>Dominio del Viento y Vuelo Nativo</h4>
+                <p>Sus alas permiten planear, ascender y maniobrar con naturalidad. Su anatomía también genera pequeñas turbulencias defensivas durante el vuelo.</p>
+            </div>
+            <div class="evolucion">
+                <h4>Garras de Presión Aviar</h4>
+                <p>Sus extremidades inferiores poseen garras prensiles naturales, firmes y adaptadas para sujetarse durante el vuelo.</p>
+            </div>
+            <div class="evolucion">
+                <h4>Visión de Halcón</h4>
+                <p>Poseen una visión telescópica excepcional que permite enfocar objetivos y reconocer movimientos a grandes distancias.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>03. Debilidades específicas</h3>
+        <div class="habilidad">
+            <h4>Fragilidad Terrestre</h4>
+            <p>Su estructura ósea ligera y adaptada al vuelo ofrece menor resistencia frente a impactos contundentes y situaciones de agarre cuando se encuentran en tierra.</p>
+            <p class="nota-raza">Principio de equilibrio racial: su mayor potencial se manifiesta en el aire, mientras que su movilidad y resistencia disminuyen en tierra.</p>
+        </div>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>04. Repertorio de habilidades</h3>
+        <p>Las habilidades de la estirpe Arpía se organizan en cinco rangos. Su repertorio combina vuelo, percepción aérea, corrientes de viento, desplazamientos y manifestaciones mágicas de gran escala.</p>
+        <p class="nota-raza">MN representa el coste de maná. Las bonificaciones indican los atributos potenciados por cada habilidad.</p>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO D — Fundamentos de Vuelo y Ráfagas Menores</h4>
+
+        <div class="habilidad-item">
+            <strong>Planeo Silencioso (無音滑空, Muon Kakkō)</strong>
+            <p>Permite desplazarse por el aire de manera silenciosa, aprovechando las corrientes naturales. [0 MN] Alcance: personal, 0 m. [+15 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ráfaga de Alas Inicial (羽ばたきの風, Habataki no Kaze)</strong>
+            <p>Genera una corriente de aire frontal mediante el movimiento de sus alas. [0 MN] Alcance: cono frontal de hasta 3 m. [+15 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Zarpazo en Picado Ligero (轻い急降下爪, Karui Kyūkōka Tsume)</strong>
+            <p>Combina el desplazamiento descendente con la velocidad natural de sus garras. [0 MN] Alcance: cuerpo a cuerpo, 0–1 m, mediante picado. [+15 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Visión Aérea Telescópica (空中望遠視覚, Kūkō Bōen Shikaku)</strong>
+            <p>Amplifica su capacidad visual y permite observar detalles a grandes distancias. [0 MN] Alcance: radio de 1,5 km.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Esquiva en Espiral Aérea (空中螺旋回避, Kūkō Rasen Kaihi)</strong>
+            <p>Realiza un desplazamiento espiral en el aire para cambiar rápidamente de posición. [0 MN] Alcance: radio de 3 m. [+20 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Patada de Garras Retráctiles (鉤爪の蹴り, Kagitsume no Keri)</strong>
+            <p>Concentra la fuerza de sus extremidades inferiores en una técnica aérea de contacto. [0 MN] Alcance: cuerpo a cuerpo, 0–1 m. [+15 Fuerza]</p>
+        </div>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO C — Corrientes, Picados y Caza Aérea</h4>
+
+        <div class="habilidad-item">
+            <strong>Picado del Halcón Sombrío (影鷹の急降下, Kage-taka no Kyūkōka)</strong>
+            <p>Desplazamiento descendente de gran velocidad que concentra la energía del vuelo en un único movimiento. [-15 MN] Alcance: lineal descendente, hasta 10 m. [+30 Velocidad, +20 Fuerza]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Cuchilla de Viento de Ala (翼の風刃, Tsubasa no Fūjin)</strong>
+            <p>Proyecta una corriente de viento comprimido en forma de energía cortante. [-15 MN] Alcance: lineal, hasta 6 m. [+30 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Torbellino Defensivo de Plumas (羽の防御旋風, Hane no Bōgyo Senpū)</strong>
+            <p>Genera un remolino de plumas y viento alrededor del usuario como recurso defensivo. [-20 MN] Alcance: radio de 3 m. [+35 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Agarre y Elevación de Presa (捕獲と上昇, Hokaku to Jōshō)</strong>
+            <p>Utiliza sus garras y su capacidad de vuelo para elevar objetos o aliados que pueda transportar. [-25 MN] Alcance: contacto directo. [+35 Fuerza, +30 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Corriente Ascendente Forzada (強制上昇気流, Kyōsei Jōshō Kiryū)</strong>
+            <p>Produce una corriente ascendente que altera el movimiento dentro de su área de influencia. [-20 MN] Alcance: radio de 5 m. [+40 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Grito Abrasivo del Arpía (ハーピーの研ぎ澄まれた叫び, Hāpī no Nogisumareta Sakebi)</strong>
+            <p>Emite un grito de frecuencia mágica que genera una onda de presión sonora. [-15 MN] Alcance: cono de 6 m. [+30 Reflejos]</p>
+        </div>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO B — Tormentas, Picados de Élite y Ciclones</h4>
+
+        <div class="habilidad-item">
+            <strong>Ciclón del Depredador Aéreo (空中捕食者のサイクロン, Kūkō Hoshokusha no Saikuron)</strong>
+            <p>Invoca un ciclón de energía eólica que representa el dominio aéreo de la estirpe. [-30 MN] Alcance: radio de 8 m. [+50 Velocidad, +30 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Picado del Trueno Alado (翼鳴りの雷撃降下, Tsubasandari no Raigeki Kōka)</strong>
+            <p>Combina una caída aérea de gran velocidad con una manifestación de energía eléctrica. [-35 MN] Alcance: descendente, hasta 15 m. [+50 Velocidad, +40 Fuerza]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Manto de Plumas de Acero (鋼鉄羽の羽衣, Kōtetsu Hane no Hagoromo)</strong>
+            <p>Recubre las alas con una capa mágica de plumas endurecidas que refuerza su defensa. [-30 MN] Alcance: personal. [+50 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Estocada de Garras Aéreas Gemelas (双翼の鉤爪撃, Sōyoku no Kagitsume-geki)</strong>
+            <p>Concentra la energía de ambas extremidades en una técnica aérea coordinada. [-30 MN] Alcance: contacto directo. [+45 Fuerza, +35 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Salto y Desplazamiento de Viento Residual (残風の空中移動, Zampū no Kūkō Idō)</strong>
+            <p>Utiliza las corrientes residuales para realizar desplazamientos rápidos y cambios de posición. [-30 MN] Alcance: radio de 10 m. [+55 Reflejos, +40 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Vórtice de Cuchillas Eólicas (風刃の渦, Fūjin no Uzu)</strong>
+            <p>Genera un vórtice de viento mágico compuesto por múltiples corrientes de energía. [-30 MN] Alcance: radio de 6 m. [+45 Velocidad, +40 Reflejos]</p>
+        </div>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO A — Huracanes, Picados Cataclísmicos y Cielos Abisales</h4>
+
+        <div class="habilidad-item">
+            <strong>Picado del Dios de las Tempestades (嵐の神の急降下, Arashi no Kami no Kyūkōka)</strong>
+            <p>Una manifestación superior del vuelo de la Arpía, concentrando una enorme cantidad de energía en un desplazamiento descendente. [-60 MN] Alcance: descendente, hasta 20 m. [+85 Velocidad, +75 Fuerza]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Huracán de Plumas Cortantes (切り刻む羽のハリケーン, Kirikizamu Hane no Harikēn)</strong>
+            <p>Invoca un huracán de plumas mágicas y corrientes eólicas que domina una amplia zona. [-55 MN] Alcance: radio de 15 m. [+80 Velocidad, +60 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Dominio del Viento Célere (疾風の領域支配, Shippū no Ryōiki Shihai)</strong>
+            <p>Establece un territorio donde las corrientes de viento responden a la voluntad de la Arpía. [-60 MN] Alcance: radio de 15 m. [+80 Reflejos, +70 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Garra de Vacío Perforante (真空貫通の爪, Shinkū Kantō no Tsume)</strong>
+            <p>Concentra una fuerza mágica de vacío en sus garras, creando una manifestación de energía de gran penetración. [-60 MN] Alcance: contacto directo. [+90 Fuerza, +70 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Paso de Viento Espectral (風の幽霊歩み, Kaze no Yūrei Ayumi)</strong>
+            <p>Permite desplazarse mediante corrientes de viento dejando una imagen residual de su posición anterior. [-55 MN] Alcance: radio de 12 m. [+85 Velocidad, +80 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Vórtice del Abismo Celeste (天空の深淵渦, Tenkū no Shin'en Uzu)</strong>
+            <p>Genera un enorme vórtice de energía eólica que representa el dominio de los cielos abisales. [-70 MN] Alcance: radio de 18 m. [+80 Velocidad, +75 Reflejos]</p>
+        </div>
+    </div>
+
+    <div class="rango">
+        <h4>RANGO S — Apoteosis Alada y Cielos del Fin del Mundo</h4>
+
+        <div class="habilidad-item">
+            <strong>Apoteosis de la Reina Arpía (ハーピー女王神化, Hāpī Joō Shinka)</strong>
+            <p>Transformación suprema de la estirpe Vesania. El usuario alcanza una forma divina que lleva sus capacidades aéreas a su máxima expresión. [-150 MN] Alcance: radio de 25 m. [+150 Velocidad, +140 Reflejos, +100 Fuerza]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>El Juicio del Huracán Absoluto (絶対ハリケーンの審判, Zettai Harikēn no Shinpan)</strong>
+            <p>Invoca una manifestación de viento de escala suprema que representa el poder absoluto de la tormenta. [-140 MN] Alcance: radio de 25 m. [+140 Fuerza, +130 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Danza de las Mil Plumas Fantasmas (幻影千羽の舞, Gen'en Senba no Mai)</strong>
+            <p>Genera innumerables imágenes y plumas espectrales mediante movimientos de velocidad extraordinaria. [-135 MN] Alcance: radio de 20 m. [+140 Reflejos, +130 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Garra del Juicio Celeste (天界審判の爪, Tenkai Shinpan no Tsume)</strong>
+            <p>Una manifestación suprema de energía aérea concentrada en un descenso de gran potencia. [-145 MN] Alcance: descendente, hasta 30 m. [+145 Fuerza, +120 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Manto de Viento Intangible (不可侵の風のマント, Fukashin no Kaze no Manto)</strong>
+            <p>Envuelve al usuario en una capa de viento intangible que dificulta que las fuerzas externas alteren su movimiento. Duración: 2 turnos. [-120 MN] Alcance: personal. [+150 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>El Banquete de la Tempestad Alfa (アルファ嵐の饗宴, Arufa Arashi no Kyōen)</strong>
+            <p>Estado supremo de dominio aéreo sostenido, en el que el usuario combina su velocidad y fuerza con las corrientes de una tempestad mágica. [-150 MN] Alcance: cuerpo a cuerpo / aéreo sostenido. [+145 Velocidad, +120 Fuerza]</p>
+        </div>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>05. Filosofía racial</h3>
+        <p>La estirpe Arpía representa la libertad, la velocidad y la supremacía aérea. Sus individuos encuentran su mayor potencial en los cielos, donde pueden aprovechar las corrientes, controlar las alturas y desplazarse con una libertad que pocas razas pueden igualar.</p>
+        <p class="nota-raza">Principio fundamental: dominar los cielos, controlar el viento y convertir la altura en una ventaja.</p>
+    </div>
+</section>
+<!-- FICHA GYOJIN -->
+<section id="vista-gyojin" class="vista">
+
+    <button class="boton-volver" onclick="mostrarSeccion('catalogo')">← Volver al catálogo</button>
+
+    <div class="titulo-raza">
+        <h2>RAZA: GYOJIN</h2>
+        <p>Estirpe Marina / Maestros de las Mareas y Karate Subacuático</p>
+        <span class="etiqueta">MAREAS · HIDRODINÁMICA · KARATE GYOJIN</span>
+    </div>
+
+    <!-- 01. DESCRIPCIÓN -->
+    <div class="bloque-raza">
+        <h3>01. Descripción general</h3>
+
+        <p>Los Gyojin son individuos de estirpe marina, reconocidos por su complexión robusta y su anatomía adaptada al entorno acuático. Poseen branquias que les permiten respirar bajo el agua y una fuerza física extraordinaria, amplificada por la densidad del medio.</p>
+
+        <p>Su característica más destacada es el dominio del Karate Gyojin, una disciplina que les permite manipular la humedad ambiental y transmitir ondas de impacto mediante partículas de agua presentes tanto en el aire como en los cuerpos.</p>
+
+        <p>Su filosofía racial se fundamenta en la Fuerza de Marea, la Hidrodinámica, el Control de Corrientes y el Impacto Sísmico.</p>
+    </div>
+
+    <!-- 02. PASIVAS -->
+    <div class="bloque-raza">
+        <h3>02. Pasivas raciales</h3>
+
+        <div class="evoluciones">
+
+            <div class="evolucion">
+                <h4>Dominio Acuático y Respiración Branquial</h4>
+                <p>Pueden respirar, desplazarse y combatir bajo el agua sin penalizaciones. Su rendimiento aumenta considerablemente en ambientes húmedos.</p>
+                <p><strong>Bonificación: +100 STATS en terrenos húmedos.</strong></p>
+            </div>
+
+            <div class="evolucion">
+                <h4>Karate Gyojin (Manipulación de Humedad)</h4>
+                <p>Canalizan ondas de choque mediante las partículas de agua presentes en el aire o en los cuerpos, permitiéndoles transmitir impactos que ignoran parcialmente las armaduras superficiales.</p>
+            </div>
+
+            <div class="evolucion">
+                <h4>Resistencia de Aguas Profundas</h4>
+                <p>Su organismo está adaptado para soportar presiones abisales extremas. Esta resistencia les permite anular daños por aplastamiento o cargas gravitacionales moderadas.</p>
+            </div>
+
+            <div class="evolucion">
+                <h4>Visión Abisal</h4>
+                <p>Pueden percibir con claridad en ambientes oscuros, aguas turbias y zonas cubiertas por niebla densa.</p>
+            </div>
+
+            <div class="evolucion">
+                <h4>Agarre de Presión Marina</h4>
+                <p>Sus manos membranosas poseen una capacidad de prensión superior, característica de su anatomía marina.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 03. DEBILIDADES -->
+    <div class="bloque-raza">
+        <h3>03. Debilidades específicas</h3>
+
+        <div class="habilidad">
+            <h4>Vulnerabilidad a la Deshidratación</h4>
+            <p>En entornos áridos, calurosos o extremadamente secos, su organismo pierde progresivamente su rendimiento físico e hídrico si no dispone de una fuente de hidratación.</p>
+            <p class="nota-raza">Penalización racial: -100 STATS.</p>
+        </div>
+    </div>
+
+    <!-- 04. HABILIDADES -->
+    <div class="bloque-raza">
+        <h3>04. Repertorio de habilidades raciales</h3>
+
+        <!-- RANGO D -->
+        <div class="rango">
+            <h4>RANGO D — Fundamentos de Presión y Flujo</h4>
+
+            <div class="habilidad-item">
+                <strong>Golpe de Onda de Agua (水波の打ち, Suipa no Uchi)</strong>
+                <p>[0 MN] · Alcance: lineal hasta 3 m. · [+15 Fuerza]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Desplazamiento de Marea Baja (潮汐の移動, Chōseki no Idō)</strong>
+                <p>[0 MN] · Alcance: personal, 0 m. · [+15 Velocidad]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Mordisco de Tiburón de Arrecife (サンゴ礁ザメの噛み付き, Sangoshō-zame no Kamitsuki)</strong>
+                <p>[0 MN] · Alcance: cuerpo a cuerpo, 0–1 m. · [+15 Fuerza]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Esquiva de Corriente (潮流の回避, Chōryū no Kaihi)</strong>
+                <p>[0 MN] · Alcance: evasión corta, 1–2 m. · [+20 Reflejos]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Agarre de Presión Marina (海圧の掴み, Kaiatsu no Tsukami)</strong>
+                <p>[0 MN] · Alcance: cuerpo a cuerpo, 0–1 m. · [+15 Fuerza]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Paso Fluido de Ribera (河岸の流体歩み, Kigan no Ryūtai Ayumi)</strong>
+                <p>[0 MN] · Alcance: movilidad activa, radio de 4 m. · [+15 Velocidad]</p>
+            </div>
+        </div>
+
+        <!-- RANGO C -->
+        <div class="rango">
+            <h4>RANGO C — Karate Gyojin, Ondas y Olas Menores</h4>
+
+            <div class="habilidad-item">
+                <strong>Karate Gyojin: Mil Lanzas de Agua (魚人空道：千の水やり, Gyojū Karatē: Sen no Mizuyari)</strong>
+                <p>[-15 MN] · Alcance: lineal hasta 6 m. · [+30 Fuerza, +20 Velocidad]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Ondas de Choque de Marea (潮汐の衝撃波, Chōseki no Shōgekiha)</strong>
+                <p>[-15 MN] · Alcance: área, radio de 4 m. · [+30 Fuerza]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Embestida del Tiburón Blanco (ホホジロザメの突撃, Hojiro-zame no Totsugeki)</strong>
+                <p>[-20 MN] · Alcance: lineal hasta 8 m. · [+35 Fuerza, +25 Velocidad]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Escudo de Agua Circundante (周囲の水盾, Shūi no Mizutate)</strong>
+                <p>[-20 MN] · Alcance: personal/defensivo, radio de 2 m. · [+35 Reflejos]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Tajo de Viento Marino (海風の斬撃, Umikaze no Zangeki)</strong>
+                <p>[-15 MN] · Alcance: lineal hasta 5 m. · [+30 Fuerza]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Paso de Corriente Subacuática (水中潮流の歩み, Suichū Chōryū no Ayumi)</strong>
+                <p>[-25 MN] · Alcance: movilidad, radio de 7 m. · [+40 Velocidad, +30 Reflejos]</p>
+            </div>
+        </div>
+
+        <!-- RANGO B -->
+        <div class="rango">
+            <h4>RANGO B — Presión Abisal, Olas de Choque y Furia Marina</h4>
+
+            <div class="habilidad-item">
+                <strong>Karate Gyojin: Puño de Demolición Oceánica (魚人空道：海洋破壊拳, Gyojū Karatē: Kaiyō Hakai-ken)</strong>
+                <p>[-35 MN] · Alcance: contacto directo. · [+50 Fuerza, +30 Reflejos]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Corriente del Megalodon (メガロドンの潮流, Megarodon no Chōryū)</strong>
+                <p>[-30 MN] · Alcance: área, radio de 8 m. · [+50 Fuerza, +40 Velocidad]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Armadura de Presión Abisal (深海圧力の装甲, Shinkai Atsuryoku no Sōkō)</strong>
+                <p>[-30 MN] · Alcance: personal, 0 m. · [+50 Reflejos]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Lanza de Agua a Presión (高圧の水槍, Kōatsu no Mizuyari)</strong>
+                <p>[-30 MN] · Alcance: lineal hasta 12 m. · [+55 Fuerza, +35 Velocidad]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Zarpazo del Gran Tiburón (大ザメの乱舞爪, Dai-zame no Ranbu-zume)</strong>
+                <p>[-30 MN] · Alcance: contacto directo. · [+45 Fuerza, +40 Velocidad]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Dominio de la Cuenca Marina (海盆の領域支配, Kaibon no Ryōiki Shihai)</strong>
+                <p>[-35 MN] · Alcance: área, radio de 10 m. · [+50 Reflejos, +40 Velocidad]</p>
+            </div>
+        </div>
+
+        <!-- RANGO A -->
+        <div class="rango">
+            <h4>RANGO A — Olas Cataclísmicas, Karate Supremo y Presión Abisal</h4>
+
+            <div class="habilidad-item">
+                <strong>Karate Gyojin Supremo: Juicio de las Profundidades (魚人空道奥義：深海の審判, Gyojū Karatē Ōgi: Shinkai no Shinpan)</strong>
+                <p>[-60 MN] · Alcance: contacto/onda expansiva, radio de 15 m. · [+85 Fuerza, +75 Reflejos]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Gran Océano Creciente (大洋の怒涛, Taiyō no Dotō)</strong>
+                <p>[-55 MN] · Alcance: área, radio de 15 m. · [+80 Fuerza, +60 Velocidad]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Escudo de Presión Absoluta (絶対圧力の盾, Zettai Atsuryoku no Tate)</strong>
+                <p>[-50 MN] · Alcance: personal/defensivo, 0 m. · [+80 Reflejos]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Colmillo de Tiburón del Abismo (深淵ザメの牙, Shin'en Zame no Kiba)</strong>
+                <p>[-60 MN] · Alcance: contacto directo. · [+90 Fuerza, +70 Reflejos]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Paso de Corriente Fantasmal (潮流の幽霊歩み, Chōryū no Yūrei Ayumi)</strong>
+                <p>[-55 MN] · Alcance: movilidad, radio de 12 m. · [+85 Velocidad, +80 Reflejos]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Vórtice del Tritón Marino (海神の渦動, Kaishin no Uzu-dō)</strong>
+                <p>[-70 MN] · Alcance: área vertical, radio de 18 m. · [+80 Fuerza, +75 Reflejos]</p>
+            </div>
+        </div>
+
+        <!-- RANGO S -->
+        <div class="rango">
+            <h4>RANGO S — Kinjutsu, Apoteosis Marina y Océanos del Fin del Mundo</h4>
+
+            <div class="habilidad-item">
+                <strong>Apoteosis del Rey del Mar (海王神化, Kaiō Shinka)</strong>
+                <p>[-150 MN] · Alcance: transformación, radio de 25 m. · [+150 Fuerza, +140 Reflejos, +100 Velocidad]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>El Juicio del Diluvio Universal (絶対大洪水の審判, Zettai Dai-kōzui no Shinpan)</strong>
+                <p>[-140 MN] · Alcance: área, radio de 25 m. · [+140 Fuerza, +130 Velocidad]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Danza de las Mil Olas Fantasmas (幻影千波の舞, Gen'en Sempa no Mai)</strong>
+                <p>[-135 MN] · Alcance: área, radio de 20 m. · [+140 Reflejos, +130 Fuerza]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Puño Definitivo del Dios del Océano (海洋神の最終拳, Kaiyō Shin no Saishū-ken)</strong>
+                <p>[-145 MN] · Alcance: contacto directo. · [+145 Fuerza, +120 Reflejos]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>Manto de Agua Intangible (不可侵の水のマント, Fukashin no Mizu no Manto)</strong>
+                <p>[-120 MN] · Alcance: personal, 0 m. · Duración: 2 turnos. · [+150 Reflejos]</p>
+            </div>
+
+            <div class="habilidad-item">
+                <strong>El Banquete del Depredador Abisal (深淵捕食者の饗宴, Shin'en Hoshokusha no Kyōen)</strong>
+                <p>[-150 MN] · Alcance: cuerpo a cuerpo sostenido. · [+145 Fuerza, +120 Velocidad]</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 05. FILOSOFÍA RACIAL -->
+    <div class="bloque-raza">
+        <h3>05. Filosofía racial</h3>
+
+        <p>Los Gyojin representan la supremacía de la adaptación marina. Su fuerza no depende únicamente de su musculatura, sino de su capacidad para aprovechar la humedad, las corrientes y la presión del entorno.</p>
+
+        <p>Su estilo de combate combina movimientos fluidos, impactos concentrados y técnicas de gran alcance. Cada habilidad representa una mayor comprensión del océano y de las fuerzas que gobiernan sus profundidades.</p>
+
+        <p class="nota-raza">La marea puede retroceder, pero siempre regresa. El océano no necesita perseguir a sus enemigos: tarde o temprano, todos quedan bajo sus aguas.</p>
+    </div>
+
+</section>
+<!-- FICHA DEMONIO -->
+<section id="vista-demonio" class="vista">
+
+    <button class="boton-volver" onclick="mostrarSeccion('catalogo')">← Volver al catálogo</button>
+
+    <div class="titulo-raza">
+        <h2>RAZA: DEMONIO</h2>
+        <p>Señores del Averno / El Ojo del Caos</p>
+        <span class="etiqueta">PODER OCULAR · KUROEN · ENTROPÍA VISUAL</span>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>01. Descripción general</h3>
+        <p>Los Demonios son individuos de estirpe demoníaca que han superado sus límites físicos y atravesado un umbral crítico de quiebre vital, logrando alcanzar la Evolución Demoníaca.</p>
+
+        <p>Al trascender su forma base, todo su poder combativo se despoja de las artes físicas y se concentra única y exclusivamente en el despertar y dominio absoluto del Ojo del Caos.</p>
+
+        <p>Su filosofía racial se fundamenta en el poder ocular absoluto, las llamas negras inextinguibles y la entropía visual.</p>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>02. Pasivas raciales</h3>
+
+        <div class="evoluciones">
+
+            <div class="evolucion">
+                <h4>Ojo del Caos</h4>
+                <p>La única fuente de poder y técnicas del demonio evolucionado. En su estado base, denominado Ojo de Percepción Caótica, otorga reflejos sobrehumanos, lectura anticipada de trayectorias y control del flujo de maná.</p>
+                <p>En su fase superior, conocida como Ojo de Eclipse del Caos, permite materializar el Kuroen, un fuego negro inextinguible.</p>
+            </div>
+
+            <div class="evolucion">
+                <h4>Agilidad e Impulso del Averno</h4>
+                <p>Sus reflejos se encuentran profundamente vinculados a la percepción ocular evolucionada, permitiéndoles esquivar y reposicionarse con precisión extraordinaria.</p>
+                <p><strong>Bonificación: +30 Reflejos.</strong></p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>03. Debilidades específicas</h3>
+
+        <div class="habilidad">
+            <h4>Vulnerabilidad ante los Ángeles</h4>
+            <p>Los demonios presentan una debilidad racial frente a los individuos de estirpe angelical.</p>
+        </div>
+
+        <div class="habilidad">
+            <h4>Desgaste Ocular del Caos</h4>
+            <p>Al no poseer habilidades físicas especiales y depender exclusivamente del Ojo del Caos, el uso constante de sus técnicas oculares y del Kuroen ejerce una tensión severa sobre su sistema nervioso y su estabilidad visual.</p>
+            <p class="nota-raza">Debilidad: el uso prolongado del ojo provoca dolor y puede impedir temporalmente el uso de sus capacidades oculares.</p>
+        </div>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>04. Zutsus y habilidades oculares</h3>
+        <p>El repertorio demoníaco se encuentra compuesto exclusivamente por técnicas derivadas del Ojo del Caos y su evolución superior.</p>
+    </div>
+
+    <!-- RANGO D -->
+    <div class="rango">
+        <h4>RANGO D — Fundamentos de Percepción Ocular</h4>
+
+        <div class="habilidad-item">
+            <strong>Ojo del Caos: Percepción Caótica (混沌眼：混沌知覚, Kontongan: Konton Chikaku)</strong>
+            <p>[0 MN] Alcance: Personal / Visual. La fase inicial del Ojo del Caos, que otorga una lectura mejorada de movimientos, contracciones musculares y trayectorias. [+15 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ojo del Caos: Foco de Anticipación (混沌眼：予見の焦点, Kontongan: Yoken no Shōten)</strong>
+            <p>[0 MN] Alcance: Visual directo (hasta 4 metros). Centra su mirada para prever el próximo paso o amague del rival en un intercambio cercano. [+15 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ojo del Caos: Pulso de Presión Visual (混沌眼：視覚的圧力, Kontongan: Shikakuteki Atsuryoku)</strong>
+            <p>[0 MN] Alcance: Perimetral (radio de 5 metros). Emite una presión mental de sangre fría a través de su mirada, sacudiendo la compostura de enemigos con menor voluntad.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ojo del Caos: Esquiva de Precisión Ocular (混沌眼：精密回避, Kontongan: Seimitsu Kaihi)</strong>
+            <p>[0 MN] Alcance: Evasión corta (1–2 metros). Anticipa y evita ataques mediante la lectura de su ojo evolucionado. [+20 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ojo del Caos: Rastreo de Flujo (混沌眼：流脈追跡, Kontongan: Ryūmyaku Tsuiseki)</strong>
+            <p>[0 MN] Alcance: Visual (hasta 10 metros). Sigue visualmente el flujo de maná del oponente para detectar preparaciones de técnicas antes de que sean ejecutadas. [+15 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ojo del Caos: Desplazamiento de Retinada (混沌眼：残影移動, Kontongan: Zan'ei Idō)</strong>
+            <p>[0 MN] Alcance: Movilidad activa (radio de 4 metros). Un microdesplazamiento guiado por la lectura del entorno para salir del punto ciego del rival. [+15 Velocidad]</p>
+        </div>
+    </div>
+
+    <!-- RANGO C -->
+    <div class="rango">
+        <h4>RANGO C — Ilusiones Oculares del Caos y Fuego Menor</h4>
+
+        <div class="habilidad-item">
+            <strong>Ojo del Caos: Ilusión de Sometimiento (混沌眼：束縛の幻影, Kontongan: Sokubaku no Gen'ei)</strong>
+            <p>[-15 MN] Alcance: Visual directo (hasta 5 metros). Atrapa la mirada del rival mediante el Ojo del Caos, proyectando una ilusión paralizante que interrumpe sus acciones por un instante. [+30 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ojo del Caos: Chispa de Kuroen (混沌眼：黒炎の微火, Kontongan: Kuroen no Bibi)</strong>
+            <p>[-15 MN] Alcance: Línea visual (hasta 6 metros). Manifiesta una pequeña chispa de fuego negro inextinguible sobre el objetivo mediante un parpadeo enfocado. [+30 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ojo del Caos: Espejismo de Retinada (混沌眼：鏡像迷彩, Kontongan: Kyōzō Meisai)</strong>
+            <p>[-20 MN] Alcance: Personal / Visual. Proyecta una ilusión menor a través de la mirada para distorsionar su posición exacta ante los ojos del oponente. [+35 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ojo del Caos: Barrera de Enfoque (混沌眼：収束の障壁, Kontongan: Shūsoku no Shōheki)</strong>
+            <p>[-20 MN] Alcance: Personal / Defensivo (radio de 2 metros). Concentra energía visual y maná en su campo de visión para disipar ondas de choque o proyectiles frontales directos. [+35 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ojo del Caos: Rayo Óptico Perforante (混沌眼：視線貫通光, Kontongan: Shisen Kantōkō)</strong>
+            <p>[-15 MN] Alcance: Línea visual (hasta 5 metros). Dispara un haz condensado de energía visual pura desde su pupila para castigar la guardia del rival. [+30 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ojo del Caos: Paso Espectral por Mirada (混沌眼：眼差しの幽霊歩み, Kontongan: Manazashi no Yūrei Ayumi)</strong>
+            <p>[-25 MN] Alcance: Movilidad activa (radio de 7 metros). Se desliza a través del campo de visión del oponente alterando su posición de forma imperceptible. [+40 Reflejos, +30 Velocidad]</p>
+        </div>
+    </div>
+
+    <!-- RANGO B -->
+    <div class="rango">
+        <h4>RANGO B — Eclipse del Caos Despertado y Kuroen Puro</h4>
+
+        <div class="habilidad-item">
+            <strong>Ojo de Eclipse del Caos: Kuroen (混沌蝕眼：黒炎, Konton Shokugan: Kuroen)</strong>
+            <p>[-40 MN] Alcance: Línea visual directa (hasta 10 metros). El poder exclusivo del Ojo del Caos en su fase superior. Enfoca su mirada en el objetivo para materializar las llamas negras inextinguibles del Kuroen. [+60 Reflejos, +40 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ojo de Eclipse del Caos: Genjutsu de Tortura (混沌蝕眼の幻術・獄, Konton Shokugan no Genjutsu: Goku)</strong>
+            <p>[-35 MN] Alcance: Visual directo (hasta 8 metros). Un Genjutsu avanzado de categoría Eclipse que sumerge la mente del rival en un espacio ilusorio de sufrimiento ocular, afectando sus reflejos y voluntad. [+50 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ojo de Eclipse del Caos: Manto de Kuroen Defensivo (混沌蝕眼：黒炎の防壁, Konton Shokugan: Kuroen no Bōheki)</strong>
+            <p>[-30 MN] Alcance: Personal (0 metros). Concentra la manifestación del Kuroen alrededor de su cuerpo mediante la mirada, formando una barrera ígnea defensiva. [+50 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ojo de Eclipse del Caos: Estaca de Fuego Negro (混沌蝕眼：黒炎の貫通針, Konton Shokugan: Kuroen no Kantōshin)</strong>
+            <p>[-30 MN] Alcance: Línea visual (hasta 12 metros). Modela el Kuroen enfocado por su vista en un haz punzante de alta densidad. [+55 Reflejos, +35 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ojo de Eclipse del Caos: Onda Ocular de Choque (混沌蝕眼：眼圧の衝撃波, Kontongan: Gan'atsu no Shōgekiha)</strong>
+            <p>[-30 MN] Alcance: Área corta (radio de 6 metros). Libera una onda de presión basada en la energía de su ojo evolucionado para desestabilizar el entorno. [+45 Reflejos, +40 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ojo de Eclipse del Caos: Dominio Visual del Averno (混沌蝕眼：黄泉の視覚支配, Konton Shokugan: Yomi no Shikaku Shihai)</strong>
+            <p>[-35 MN] Alcance: Área perimetral (radio de 10 metros). Satura el campo visual del rival con la presencia de su Ojo del Caos, ralentizando sus reacciones. [+50 Reflejos, +40 Velocidad]</p>
+        </div>
+    </div>
+
+    <!-- RANGO A -->
+    <div class="rango">
+        <h4>RANGO A — Control Total de Kuroen y Juicio Ocular</h4>
+
+        <div class="habilidad-item">
+            <strong>Eclipse del Caos Supremo: Expansión de Kuroen (混沌蝕眼奥義：黒炎・拡張, Konton Shokugan Ōgi: Kuroen - Kakuchō)</strong>
+            <p>[-65 MN] Alcance: Área de efecto / Visual (radio de 15 metros). Libera y manipula masivamente las llamas negras del Kuroen mediante la dirección de su mirada, creando un torbellino de fuego negro. [+90 Reflejos, +75 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Eclipse del Caos Supremo: Tormenta de Ceniza Negra (混沌蝕眼奥義：黒灰の嵐, Konton Shokugan Ōgi: Kurohai no Arashi)</strong>
+            <p>[-55 MN] Alcance: Área masiva (radio de 15 metros). Focaliza su vista para manifestar microfocos de Kuroen en el aire, creando una tormenta visual y térmica. [+80 Reflejos, +60 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Eclipse del Caos Supremo: Refracción Absoluta (混沌蝕眼奥義：絶対視覚屈折, Konton Shokugan Ōgi: Zettai Shikaku Kusetsu)</strong>
+            <p>[-50 MN] Alcance: Personal / Defensivo (0 metros). Utiliza la percepción del Ojo del Caos para desviar o anular ataques frontales mediante cálculos visuales instantáneos. [+80 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Eclipse del Caos Supremo: Estocada de Pupila Letal (混沌蝕眼奥義：死視の穿孔, Kontongan: Shishi no Senkō)</strong>
+            <p>[-60 MN] Alcance: Línea visual (contacto directo visual). Concentra el poder de su ojo en un punto fijo del rival, provocando un impacto de gran intensidad. [+90 Reflejos, +70 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Eclipse del Caos Supremo: Traslado Espectral Ocular (混沌蝕眼奥義：視線転移, Kontongan: Shisen Ten'i)</strong>
+            <p>[-55 MN] Alcance: Movilidad activa (radio de 12 metros). Su velocidad de procesamiento visual es tal que parece desvanecerse y reaparecer guiado por su línea de visión. [+85 Reflejos, +80 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Eclipse del Caos Supremo: Vórtice de Pupila Abisal (混沌蝕眼奥義：深淵の眼渦, Kontongan: Shin'en no Ganka)</strong>
+            <p>[-70 MN] Alcance: Área vertical (radio de 18 metros). Fija su mirada en el centro de un área para generar un torbellino colosal de llamas negras guiadas por su voluntad visual. [+80 Reflejos, +75 Velocidad]</p>
+        </div>
+    </div>
+
+    <!-- RANGO S -->
+    <div class="rango">
+        <h4>RANGO S — Kinjutsu, Apoteosis del Ojo del Caos y Fin del Mundo</h4>
+
+        <div class="habilidad-item">
+            <strong>Apoteosis del Ojo del Caos: Señor de las Llamas Negras (混沌眼神化：黒炎魔王, Kontongan Shinka: Kuroen Maō)</strong>
+            <p>[-150 MN] Alcance: Transformación masiva (radio de 25 metros). El usuario rompe los límites de su evolución; sus ojos manifiestan el poder del caos puro mientras su cuerpo se envuelve en un manto perpetuo de Kuroen controlado por su mirada. [+150 Reflejos, +140 Velocidad, +100 Fuerza]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>El Juicio del Kuroen Absoluto: Fin del Caos (混沌眼秘術：絶対黒炎の審判, Kontongan Hiyūjutsu: Zettai Kuroen no Shinpan)</strong>
+            <p>[-140 MN] Alcance: Área total (radio de 25 metros). Invoca un cataclismo de llamas negras inextinguibles guiadas por la visión total del Ojo del Caos. [+140 Reflejos, +130 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Danza de las Mil Ilusiones del Ojo del Caos (混沌眼奥義：千幻眼舞, Kontongan Ōgi: Sengen Ganbu)</strong>
+            <p>[-135 MN] Alcance: Área total (radio de 20 metros). Atrapa la mente del rival en un bucle de ilusiones oculares idénticas que parecen atacar simultáneamente desde todas las direcciones. [+140 Reflejos, +130 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Mirada Definitiva del Averno: Colapso Espacial (混沌眼終局：空間崩壊の眼差し, Kontongan Shūkyoku: Kūkan Hōkai no Manazashi)</strong>
+            <p>[-145 MN] Alcance: Línea visual directa (Rango S). Un enfoque definitivo donde la intensidad del Ojo del Caos y el Kuroen comprimido generan un impacto espacial devastador. [+145 Reflejos, +120 Velocidad]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Manto Ocular de Kuroen Intangible (不可侵の黒炎眼-マント, Fukashin no Kuroen-manto)</strong>
+            <p>[-120 MN] Alcance: Personal (0 metros). Las llamas negras vibran alrededor de su cuerpo y lo protegen durante 2 turnos completos. [+150 Reflejos]</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>El Banquete Final del Ojo del Caos (混沌眼の終焉饗宴, Kontongan no Shūen Kyōen)</strong>
+            <p>[-150 MN] Alcance: Visual / Sostenido (Rango S). Atrapa al rival bajo la maldición visual del Ojo del Caos y un asedio de Kuroen focalizado, debilitando progresivamente su estabilidad y energía. [+145 Reflejos, +120 Velocidad]</p>
+        </div>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>05. Filosofía racial</h3>
+        <p>Los Demonios evolucionados representan la culminación del poder ocular. Su fuerza no reside en el dominio de las artes físicas, sino en la percepción, anticipación y manipulación del Ojo del Caos.</p>
+
+        <p>Desde la primera percepción caótica hasta la apoteosis del Kuroen, cada etapa representa un mayor dominio sobre la mirada, el maná y la entropía visual.</p>
+    </div>
+
+</section>
+<!-- FICHA ÁNGEL -->
+<section id="vista-angel" class="vista">
+
+    <button class="boton-volver" onclick="mostrarSeccion('catalogo')">← Volver al catálogo</button>
+
+    <div class="titulo-raza">
+        <h2>RAZA: ÁNGEL</h2>
+        <p>Celestiales & Guardianes del Ojo de Nácar</p>
+        <span class="etiqueta">EL OJO DE NÁCAR</span>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>Descripción general</h3>
+        <p>
+            Individuos de estirpe angelical. Criaturas de aura sacra y naturaleza justiciera,
+            dotadas de una resistencia sobrenatural a la luz y las energías sagradas.
+            Sus alas emplumadas albergan ojos sagrados que les permiten percibir el entorno
+            en todas las direcciones. Su poder ocular supremo es el Ojo de Nácar, capaz de
+            proporcionar visión de 360°, percepción de flujos de maná, visión telescópica
+            y detección de puntos de presión vital.
+        </p>
+        <p>
+            <strong>Filosofía racial:</strong> Percepción 360°, Rayos X de puntos de maná
+            y Ocho Trigramas Defensivos.
+        </p>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>Pasivas raciales</h3>
+
+        <div class="evoluciones">
+            <div class="evolucion">
+                <h4>Dominio Divino y Sintonía Sacra</h4>
+                <p>Su cuerpo está adaptado al fulgor de la luz y las energías celestiales, reduciendo pasivamente los efectos de ataques mágicos o sagrados directos.</p>
+            </div>
+
+            <div class="evolucion">
+                <h4>Ojos de las Alas</h4>
+                <p>Sus alas emplumadas poseen múltiples ojos sagrados que proporcionan una cobertura visual de 360 grados. Su único punto ciego se encuentra en una pequeña zona de la primera vértebra torácica.</p>
+            </div>
+
+            <div class="evolucion">
+                <h4>El Ojo de Nácar</h4>
+                <p>Permite observar a través de objetos sólidos, rastrear los meridianos y flujos de maná, e identificar los puntos de presión vital del oponente.</p>
+            </div>
+
+            <div class="evolucion">
+                <h4>Vigor de Luz Sagrada</h4>
+                <p>Regeneración pasiva acelerada que ayuda a reparar heridas moderadas y recuperar la fatiga durante combates prolongados, consumiendo maná constantemente.</p>
+            </div>
+
+            <div class="evolucion">
+                <h4>Agilidad e Impulso Celestial</h4>
+                <p>Poseen reflejos extraordinarios que les permiten esquivar y contraatacar con precisión gracias a su percepción omnidireccional.</p>
+            </div>
+        </div>
+
+        <div class="habilidad">
+            <h4>Debilidad: Tensión Ósea y Visual</h4>
+            <p>El uso constante de la visión de 360° y la sobrecarga de procesamiento visual del Ojo de Nácar generan una tensión considerable sobre el sistema nervioso y los ojos del usuario.</p>
+        </div>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>Habilidades oculares</h3>
+        <p>Arsenal del Ojo de Nácar — Rangos D a S.</p>
+    </div>
+
+    <!-- RANGO D -->
+    <div class="rango">
+        <h3>RANGO D — Fundamentos de Visión 360° y Percepción</h3>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar: Visión de 360°</h4>
+            <p>真珠眼：全方位視覚 — Shinjugan: Zenhōi Shikaku</p>
+            <p>Activa la fase base del Ojo de Nácar y los ojos de sus alas para cubrir un campo visual de 360 grados, eliminando prácticamente todos los puntos ciegos.</p>
+            <p><strong>Coste:</strong> 0 MN | <strong>Alcance:</strong> Radio de 15 metros.</p>
+            <p><strong>Bonificación:</strong> +15 Reflejos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar: Rayos X de Meridianos</h4>
+            <p>真珠眼：経絡透視 — Shinjugan: Keiraku Tōshi</p>
+            <p>Focaliza su vista para atravesar capas físicas superficiales y visualizar el sistema circulatorio de maná del oponente.</p>
+            <p><strong>Coste:</strong> 0 MN | <strong>Alcance:</strong> Hasta 8 metros.</p>
+            <p><strong>Bonificación:</strong> +15 Reflejos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar: Pulso de Presión Ocular</h4>
+            <p>真珠眼：眼圧の威圧 — Shinjugan: Gan'atsu no Iatsu</p>
+            <p>Emite una presión mental de pureza y juicio a través de su mirada, perturbando la concentración de enemigos con menor voluntad.</p>
+            <p><strong>Coste:</strong> 0 MN | <strong>Alcance:</strong> Radio de 5 metros.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar: Esquiva Omnidireccional</h4>
+            <p>真珠眼：全方回避 — Shinjugan: Zenhō Kaihi</p>
+            <p>Anticipa ataques provenientes de cualquier dirección gracias a la cobertura simultánea de los ojos en sus alas.</p>
+            <p><strong>Coste:</strong> 0 MN | <strong>Alcance:</strong> 1 - 2 metros.</p>
+            <p><strong>Bonificación:</strong> +20 Reflejos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar: Rastreo de Puntos de Presión</h4>
+            <p>真珠眼：ツボ追跡 — Shinjugan: Tsubo Tsuiseki</p>
+            <p>Identifica los puntos vitales (Tenketsu) y las debilidades físicas del rival mediante la observación de su flujo de energía.</p>
+            <p><strong>Coste:</strong> 0 MN | <strong>Alcance:</strong> Hasta 10 metros.</p>
+            <p><strong>Bonificación:</strong> +15 Reflejos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar: Desplazamiento Alado de Retinada</h4>
+            <p>真珠眼：翼影移動 — Shinjugan: Yokuei Idō</p>
+            <p>Realiza un microdesplazamiento guiado por la lectura omnidireccional de sus alas para reposicionarse rápidamente.</p>
+            <p><strong>Coste:</strong> 0 MN | <strong>Alcance:</strong> Radio de 4 metros.</p>
+            <p><strong>Bonificación:</strong> +15 Velocidad.</p>
+        </div>
+    </div>
+
+    <!-- RANGO C -->
+    <div class="rango">
+        <h3>RANGO C — Ocho Trigramas Menores y Bloqueo de Puntos</h3>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar: Palma de Bloqueo de Maná</h4>
+            <p>真珠眼：掌封脈 — Shinjugan: Shō Fūmyaku</p>
+            <p>Utiliza su precisión visual para alcanzar los puntos de salida de maná del rival, dificultando parcialmente la canalización de sus técnicas.</p>
+            <p><strong>Coste:</strong> -15 MN | <strong>Alcance:</strong> Contacto directo.</p>
+            <p><strong>Bonificación:</strong> +30 Reflejos, +20 Fuerza.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar: Ocho Trigramas — Rotación Menor</h4>
+            <p>真珠眼：八卦掌回天・小 — Shinjugan: Hakka Shōkaiten - Shō</p>
+            <p>Expulsa maná sagrado desde todos los puntos de su cuerpo mientras gira sobre su eje, creando una esfera defensiva que repele ataques físicos.</p>
+            <p><strong>Coste:</strong> -20 MN | <strong>Alcance:</strong> Radio de 4 metros.</p>
+            <p><strong>Bonificación:</strong> +35 Reflejos, +25 Fuerza.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar: Ilusión de Claridad Absoluta</h4>
+            <p>真珠眼：明鏡止水の幻 — Shinjugan: Meikyō Shisui no Maboroshi</p>
+            <p>Proyecta a través de su mirada una claridad mental abrumadora que confunde o desorienta temporalmente la percepción del oponente.</p>
+            <p><strong>Coste:</strong> -15 MN | <strong>Alcance:</strong> Hasta 6 metros.</p>
+            <p><strong>Bonificación:</strong> +30 Reflejos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar: Barrera de Plumas Oculares</h4>
+            <p>真珠眼：羽目障壁 — Shinjugan: Hame Shōheki</p>
+            <p>Agrupa sus alas alrededor de su cuerpo para formar una coraza visual y física que disipa impactos contundentes.</p>
+            <p><strong>Coste:</strong> -20 MN | <strong>Alcance:</strong> Radio de 2 metros.</p>
+            <p><strong>Bonificación:</strong> +35 Reflejos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar: Rayo de Luz Perforante</h4>
+            <p>真珠眼：穿光眼 — Shinjugan: Senkōgan</p>
+            <p>Dispara un haz concentrado de energía sacra pura desde su pupila, capaz de presionar la defensa del rival con precisión.</p>
+            <p><strong>Coste:</strong> -15 MN | <strong>Alcance:</strong> Hasta 6 metros.</p>
+            <p><strong>Bonificación:</strong> +30 Reflejos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar: Paso Espectral de Alas</h4>
+            <p>真珠眼：翼の幽霊歩み — Shinjugan: Tsubasa no Yūrei Ayumi</p>
+            <p>Se desliza a través del campo visual de sus alas alterando su posición de forma casi imperceptible.</p>
+            <p><strong>Coste:</strong> -25 MN | <strong>Alcance:</strong> Radio de 7 metros.</p>
+            <p><strong>Bonificación:</strong> +40 Reflejos, +30 Velocidad.</p>
+        </div>
+    </div>
+
+    <!-- RANGO B -->
+    <div class="rango">
+        <h3>RANGO B — Ciento Diez Palmas y Campo Ampliado</h3>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar Supremo: Campo de Visión Ampliado</h4>
+            <p>真珠眼極：広域真珠領域 — Shinjugan Kyoku: Kōiki Shinjugan Ryōiki</p>
+            <p>Amplía la percepción del Ojo de Nácar y los ojos de sus alas al máximo, dominando visualmente cada rincón del terreno.</p>
+            <p><strong>Coste:</strong> -40 MN | <strong>Alcance:</strong> Radio de 20 metros.</p>
+            <p><strong>Bonificación:</strong> +60 Reflejos, +40 Velocidad.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar Supremo: Ocho Trigramas — Ciento Diez Palmas</h4>
+            <p>真珠眼極：八卦百十掌 — Shinjugan Kyoku: Hakka Hyakujūshō</p>
+            <p>Una secuencia de golpes de gran precisión guiados por los rayos X oculares que dificulta la circulación de maná en las extremidades del rival.</p>
+            <p><strong>Coste:</strong> -35 MN | <strong>Alcance:</strong> Contacto directo.</p>
+            <p><strong>Bonificación:</strong> +50 Reflejos, +40 Fuerza.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar Supremo: Manto de Plumas Defensivas</h4>
+            <p>真珠眼極：羽衣の防壁 — Shinjugan Kyoku: Hagoromo no Bōheki</p>
+            <p>Concentra la energía sacra de sus alas para crear una barrera radiante que neutraliza ataques físicos directos.</p>
+            <p><strong>Coste:</strong> -30 MN | <strong>Alcance:</strong> Personal.</p>
+            <p><strong>Bonificación:</strong> +50 Reflejos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar Supremo: Lanza de Luz Sagrada a Presión</h4>
+            <p>真珠眼極：聖光の高圧槍 — Shinjugan Kyoku: Seikō no Kōatsu Yari</p>
+            <p>Lanza un haz comprimido de luz sagrada desde la palma de su mano, concentrando su energía en una trayectoria lineal.</p>
+            <p><strong>Coste:</strong> -30 MN | <strong>Alcance:</strong> Hasta 12 metros.</p>
+            <p><strong>Bonificación:</strong> +55 Reflejos, +35 Velocidad.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar Supremo: Onda Sísmica de Ojos Alados</h4>
+            <p>真珠眼極：翼眼の衝撃波 — Shinjugan Kyoku: Yokugan no Shōgekiha</p>
+            <p>Libera una onda de presión basada en la energía sacra de sus alas para desestabilizar el terreno y el equilibrio de los rivales.</p>
+            <p><strong>Coste:</strong> -30 MN | <strong>Alcance:</strong> Radio de 8 metros.</p>
+            <p><strong>Bonificación:</strong> +45 Reflejos, +40 Velocidad.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar Supremo: Dominio del Santuario Celestial</h4>
+            <p>真珠眼極：天国領域支配 — Shinjugan Kyoku: Tengoku Ryōiki Shihai</p>
+            <p>Satura la atmósfera de maná sagrado y presión visual, ralentizando la reacción de los enemigos dentro de su radio.</p>
+            <p><strong>Coste:</strong> -35 MN | <strong>Alcance:</strong> Radio de 15 metros.</p>
+            <p><strong>Bonificación:</strong> +50 Reflejos, +40 Velocidad.</p>
+        </div>
+    </div>
+
+    <!-- RANGO A -->
+    <div class="rango">
+        <h3>RANGO A — Ciento Veintiocho Palmas y Juicio Absoluto</h3>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar Definitivo: Ocho Trigramas — Ciento Veintiocho Palmas</h4>
+            <p>真珠眼奥義：八卦百二十八掌 — Shinjugan Ōgi: Hakka Hyaku Nijūhachishō</p>
+            <p>Una secuencia de golpes de altísima velocidad guiada por la visión de 360°, dirigida a los puntos de presión del rival y capaz de desestabilizar su flujo de maná.</p>
+            <p><strong>Coste:</strong> -65 MN | <strong>Alcance:</strong> Cuerpo a cuerpo.</p>
+            <p><strong>Bonificación:</strong> +90 Reflejos, +75 Fuerza.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar Definitivo: Tormenta de Plumas Sagradas</h4>
+            <p>真珠眼奥義：聖羽の嵐 — Shinjugan Ōgi: Seiu no Arashi</p>
+            <p>Focaliza su vista para liberar numerosas plumas de luz desde sus alas, creando una tormenta de energía sagrada que cubre el terreno.</p>
+            <p><strong>Coste:</strong> -55 MN | <strong>Alcance:</strong> Radio de 18 metros.</p>
+            <p><strong>Bonificación:</strong> +80 Reflejos, +60 Velocidad.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar Definitivo: Refracción Sacra Absoluta</h4>
+            <p>真珠眼奥義：絶対聖光屈折 — Shinjugan Ōgi: Zettai Seikō Kusetsu</p>
+            <p>Utiliza la percepción omnidireccional para desviar o neutralizar ataques frontales de Rango A mediante cálculos visuales instantáneos.</p>
+            <p><strong>Coste:</strong> -50 MN | <strong>Alcance:</strong> Personal.</p>
+            <p><strong>Bonificación:</strong> +80 Reflejos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar Definitivo: Estocada de Pupila Justiciera</h4>
+            <p>真珠眼奥義：義視の穿孔 — Shinjugan Ōgi: Gishi no Senkō</p>
+            <p>Concentra el poder de su ojo en un punto específico del rival, generando una descarga de energía capaz de superar defensas avanzadas.</p>
+            <p><strong>Coste:</strong> -60 MN | <strong>Alcance:</strong> Línea visual directa.</p>
+            <p><strong>Bonificación:</strong> +90 Reflejos, +70 Velocidad.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar Definitivo: Traslado Espectral Celestial</h4>
+            <p>真珠眼奥義：天翔転移 — Shinjugan Ōgi: Tenshō Ten'i</p>
+            <p>Su velocidad de procesamiento visual es tan elevada que parece desvanecerse y reaparecer en otra posición, guiado por la red de ojos de sus alas.</p>
+            <p><strong>Coste:</strong> -55 MN | <strong>Alcance:</strong> Radio de 15 metros.</p>
+            <p><strong>Bonificación:</strong> +85 Reflejos, +80 Velocidad.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ojo de Nácar Definitivo: Vórtice del Santuario Abisal</h4>
+            <p>真珠眼奥義：神域の眼渦 — Shinjugan Ōgi: Shin'iki no Ganka</p>
+            <p>Fija su mirada en el centro de un área y genera un enorme torbellino de luz sagrada guiado por su voluntad visual.</p>
+            <p><strong>Coste:</strong> -70 MN | <strong>Alcance:</strong> Radio de 20 metros.</p>
+            <p><strong>Bonificación:</strong> +80 Reflejos, +75 Velocidad.</p>
+        </div>
+    </div>
+
+    <!-- RANGO S -->
+    <div class="rango">
+        <h3>RANGO S — Kinjutsu, Apoteosis del Ojo de Nácar y Juicio Final</h3>
+
+        <div class="habilidad-item">
+            <h4>Apoteosis del Ojo de Nácar: Señor de la Luz Celestial</h4>
+            <p>真珠眼神化：聖光天王 — Shinjugan Shinka: Seikō Tennō</p>
+            <p>El usuario rompe los límites de su estirpe angelical. Cada ojo de sus alas irradia luz divina mientras su cuerpo queda envuelto en un manto de fulgor sagrado que le concede una forma superior de defensa y movilidad.</p>
+            <p><strong>Coste:</strong> -150 MN | <strong>Alcance:</strong> Radio de 30 metros.</p>
+            <p><strong>Bonificación:</strong> +150 Reflejos, +140 Velocidad, +100 Fuerza.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>El Juicio del Ojo de Nácar Absoluto: Rotación del Cielo Definitiva</h4>
+            <p>真珠眼秘術：八卦破山回天 — Shinjugan Hiyūjutsu: Hakka Hozan Kaiten</p>
+            <p>Invoca una versión colosal de la Rotación de los Ocho Trigramas, combinada con luz sagrada, creando una defensa giratoria de enorme alcance.</p>
+            <p><strong>Coste:</strong> -140 MN | <strong>Alcance:</strong> Radio de 30 metros.</p>
+            <p><strong>Bonificación:</strong> +140 Reflejos, +130 Fuerza.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Danza de las Mil Ilusiones Celestiales</h4>
+            <p>真珠眼奥義：千幻天舞 — Shinjugan Ōgi: Sengen Tenbu</p>
+            <p>El poder de sus ojos alados proyecta una red de ilusiones ópticas sagradas que confunden la percepción del rival desde todas las direcciones.</p>
+            <p><strong>Coste:</strong> -135 MN | <strong>Alcance:</strong> Radio de 25 metros.</p>
+            <p><strong>Bonificación:</strong> +140 Reflejos, +130 Velocidad.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Mirada Definitiva del Ojo de Nácar: Colapso Espacial Divino</h4>
+            <p>真珠眼終局：天空間崩壊の眼差し — Shinjugan Shūkyoku: Ten Kūkan Hōkai no Manazashi</p>
+            <p>Concentra la intensidad del Ojo de Nácar y la luz sagrada en un único punto, generando una distorsión visual de poder extraordinario capaz de superar defensas de Rango S.</p>
+            <p><strong>Coste:</strong> -145 MN | <strong>Alcance:</strong> Línea visual directa.</p>
+            <p><strong>Bonificación:</strong> +145 Reflejos, +120 Velocidad.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Manto Ocular de Luz Intangible</h4>
+            <p>不可侵の聖光眼-マント — Fukashin no Seikōgan-manto</p>
+            <p>La luz sagrada vibra alrededor de su cuerpo formando un manto defensivo que desvía o neutraliza ataques directos de Rango S durante dos turnos completos.</p>
+            <p><strong>Coste:</strong> -120 MN | <strong>Alcance:</strong> Personal.</p>
+            <p><strong>Duración:</strong> 2 turnos.</p>
+            <p><strong>Bonificación:</strong> +150 Reflejos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>El Banquete Final del Ojo de Nácar</h4>
+            <p>真珠眼的終焉饗宴 — Shinjugan-teki no Shūen Kyōen</p>
+            <p>Atrapa al rival bajo el juicio visual absoluto del Ojo de Nácar y un asedio sostenido de luz focalizada que debilita progresivamente su estabilidad y reservas de maná.</p>
+            <p><strong>Coste:</strong> -150 MN | <strong>Alcance:</strong> Visual / Sostenido.</p>
+            <p><strong>Bonificación:</strong> +145 Reflejos, +120 Velocidad.</p>
+        </div>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>Filosofía racial</h3>
+        <p>
+            Los Ángeles representan la supremacía de la percepción y la defensa.
+            Su estilo de combate se basa en observar cada movimiento, anticipar
+            cualquier amenaza y controlar el flujo de maná del adversario.
+            El Ojo de Nácar convierte el campo de batalla en un espacio donde
+            prácticamente nada puede escapar de su mirada.
+        </p>
+    </div>
+
+    <div class="nota-raza">
+        <p>ARCHIVO CELESTIAL — OJO DE NÁCAR — REGISTRO RACIAL COMPLETO</p>
+    </div>
+
+</section>
+
+<!-- FICHA DRAGONOIDS -->
+<section id="vista-dragonoid" class="vista">
+
+    <button class="boton-volver" onclick="mostrarSeccion('catalogo')">← Volver al catálogo</button>
+
+    <div class="titulo-raza">
+        <h2>RAZA: DRAGONOIDS</h2>
+        <p>Descendientes Dracónicos & Estirpe del Dragón</p>
+        <span class="etiqueta">SOBERANÍA DRACÓNICA</span>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>Descripción general</h3>
+        <p>
+            Individuos de estirpe draconiana. Seres humanoides imponentes dotados
+            de una fuerza física descomunal, garras y colmillos de acero, cuernos
+            coronando sus sienes y una cola pesada que equilibra sus movimientos.
+            Poseen la capacidad de manifestar el poder ancestral de los dragones:
+            escamas ultrarresistentes que desvían ataques físicos y mágicos, y un
+            núcleo interno de maná elemental puro capaz de desatar un aliento devastador.
+        </p>
+        <p>
+            <strong>Filosofía racial:</strong> Soberanía Dracónica, Piel de Acero
+            Escamado, Núcleo de Maná Elemental y Crecimiento Dilatado.
+        </p>
+    </div>
+
+    <!-- PASIVAS -->
+    <div class="bloque-raza">
+        <h3>Pasivas raciales</h3>
+
+        <div class="evoluciones">
+
+            <div class="evolucion">
+                <h4>Bonificación de Estructura (+100 en Stats Base)</h4>
+                <p>Su musculatura milenaria, osamenta reforzada y núcleo dracónico les otorgan +100 puntos en todas sus estadísticas base: Fuerza, Resistencia, Maná, Reflejos y Velocidad.</p>
+            </div>
+
+            <div class="evolucion">
+                <h4>Crecimiento Ancestral (Evolución Lenta)</h4>
+                <p>La enorme cantidad de energía necesaria para asimilar el maná dracónico ralentiza su desarrollo. Evolucionan y suben de nivel al doble de lento que las demás razas.</p>
+            </div>
+
+            <div class="evolucion">
+                <h4>Sangre de Dragón (Vigor Primordial)</h4>
+                <p>Su fisiología posee una vitalidad extraordinaria, reduciendo el impacto de ataques contundentes y acelerando la recuperación de heridas menores.</p>
+            </div>
+
+            <div class="evolucion">
+                <h4>Escamas de Adamantita (Piel Acorazada)</h4>
+                <p>Su cuerpo está parcialmente recubierto por escamas dracónicas de alta densidad que funcionan como una armadura natural, disipando cortes y proyectiles ligeros.</p>
+            </div>
+
+            <div class="evolucion">
+                <h4>Núcleo Elemental Interno</h4>
+                <p>Poseen un circuito de maná primario hiperactivo adaptado para canalizar energías elementales como Fuego, Rayo, Hielo o Tierra directamente desde sus pulmones y fauces.</p>
+            </div>
+
+            <div class="evolucion">
+                <h4>Presencia Intimidante (Aura del Depredador Alfa)</h4>
+                <p>Emanan una autoridad natural que puede afectar la compostura de enemigos con menor voluntad o fuerza de combate.</p>
+            </div>
+
+        </div>
+
+        <div class="habilidad">
+            <h4>Debilidad: Vulnerabilidad Térmica / Sobrecarga de Núcleo</h4>
+            <p>Al canalizar su aliento elemental al límite o recibir ataques de energía pura concentrados en su pecho, donde se encuentra su núcleo de maná, sufren un desgaste severo. Esto puede sobrecalentar sus órganos internos y entumecer temporalmente sus extremidades.</p>
+        </div>
+    </div>
+
+    <!-- HABILIDADES -->
+    <div class="bloque-raza">
+        <h3>Habilidades dracónicas</h3>
+        <p>Arsenal de la estirpe del dragón — Rangos D a S.</p>
+    </div>
+
+    <!-- RANGO D -->
+    <div class="rango">
+        <h3>RANGO D — Fundamentos de Escamas y Aliento Menor</h3>
+
+        <div class="habilidad-item">
+            <h4>Endurecimiento Escamado: Armadura de Piel</h4>
+            <p>竜鱗硬化：皮膚の鎧 — Ryūrin Kōka: Hifu no Yoroi</p>
+            <p>Concentra maná en su dermis para contraer y endurecer sus escamas al máximo, repeliendo ataques de armas ligeras y golpes directos.</p>
+            <p><strong>Coste:</strong> 0 MN | <strong>Alcance:</strong> Personal.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Aliento Menor: Ráfaga Primordial</h4>
+            <p>竜の息吹：微小ブレス — Ryū no Ibuki: Bishō Buresu</p>
+            <p>Exhala una bocanada concentrada de energía elemental —fuego, rayo o escarcha— desde sus fauces para atacar a corta distancia.</p>
+            <p><strong>Coste:</strong> 20 MN | <strong>Alcance:</strong> Hasta 5 metros.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Garras de Acero Dracónico</h4>
+            <p>竜爪の強撃 — Ryūsō no Kyōgeki</p>
+            <p>Imbuye sus uñas y manos en maná dracónico, transformándolas en garras de gran dureza capaces de fracturar materiales resistentes.</p>
+            <p><strong>Coste:</strong> 15 MN | <strong>Alcance:</strong> Cuerpo a cuerpo.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Coletazo de Estabilización</h4>
+            <p>尾撃：バランススイープ — Bigeki: Baransu Suīpu</p>
+            <p>Utiliza su pesada cola en un giro de 360 grados para despejar el espacio circundante y desequilibrar a enemigos cercanos.</p>
+            <p><strong>Coste:</strong> 15 MN | <strong>Alcance:</strong> Radio de 3 metros.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Rugido de Intimidación</h4>
+            <p>竜の威圧咆哮 — Ryū no Iatsu Hōkō</p>
+            <p>Emite un sonido gutural profundo cargado de su presencia alfa que sacude la concentración de rivales cercanos y desorganiza sus defensas.</p>
+            <p><strong>Coste:</strong> 20 MN | <strong>Alcance:</strong> Radio de 8 metros.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Impulso de Patas Traseras</h4>
+            <p>竜足の爆発跳躍 — Ryūsoku no Bakushatsu Chōyaku</p>
+            <p>Utiliza la potencia muscular de sus piernas reforzadas por escamas para realizar un salto extraordinario y evitar ataques de área.</p>
+            <p><strong>Coste:</strong> 20 MN | <strong>Alcance:</strong> Radio de 8 metros.</p>
+        </div>
+    </div>
+
+    <!-- RANGO C -->
+    <div class="rango">
+        <h3>RANGO C — Garras de Combate, Muros Escamados y Aliento Elemental</h3>
+
+        <div class="habilidad-item">
+            <h4>Aliento Elemental: Fuego o Rayo Concentrado</h4>
+            <p>竜の吐息：元素の奔流 — Ryū no Toiki: Genso no Honryū</p>
+            <p>Libera un torrente enfocado de su elemento primario desde su boca, generando una descarga de gran potencia.</p>
+            <p><strong>Coste:</strong> 40 MN | <strong>Alcance:</strong> Hasta 10 metros / 3 metros de ancho.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Escudo de Escamas Superpuestas</h4>
+            <p>重層鱗の盾 — Jūsōrin no Tate</p>
+            <p>Junta sus brazos y antebrazos, haciendo que sus escamas se desplieguen como placas solapadas de hierro para bloquear impactos contundentes.</p>
+            <p><strong>Coste:</strong> 35 MN | <strong>Alcance:</strong> Personal / Radio de 2 metros.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Estocada de Garra Perforante</h4>
+            <p>竜爪砕き：破城の鉤爪 — Ryūsō Kudaki: Hajō no Kagizume</p>
+            <p>Una embestida de garras recubiertas de alta densidad que puede fracturar armaduras medianas y superar defensas de maná de bajo nivel.</p>
+            <p><strong>Coste:</strong> 35 MN | <strong>Alcance:</strong> Contacto directo.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Placaje Dracónico de Embestida</h4>
+            <p>竜の体当たり：突撃衝角 — Ryū no Taiatari: Totsugeki Shōkaku</p>
+            <p>Se lanza contra el enemigo cubierto por su coraza escamada, embistiendo con el hombro para desplazar al rival y romper formaciones.</p>
+            <p><strong>Coste:</strong> 40 MN | <strong>Alcance:</strong> Hasta 8 metros.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Círculo de Presión Dracónica</h4>
+            <p>竜の領域陣 — Ryū no Ryōikijin</p>
+            <p>Expulsa su maná al suelo y crea un campo de presión que entorpece los movimientos de los enemigos atrapados.</p>
+            <p><strong>Coste:</strong> 45 MN | <strong>Alcance:</strong> Radio de 6 metros.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Cuchilla de Cola de Dragón</h4>
+            <p>尾刃：断層の鞭 — Oban: Dansō no Muchi</p>
+            <p>Alarga y endurece la punta de su cola con energía dracónica para azotar el terreno como una cuchilla flexible.</p>
+            <p><strong>Coste:</strong> 40 MN | <strong>Alcance:</strong> Hasta 5 metros.</p>
+        </div>
+    </div>
+
+    <!-- RANGO B -->
+    <div class="rango">
+        <h3>RANGO B — Forma Parcial, Aliento Extendido y Coraza Viva</h3>
+
+        <div class="habilidad-item">
+            <h4>Manifestación Parcial: Brazos y Fauces del Dragón</h4>
+            <p>部分化：竜の肢体 — Bubunka: Ryū no Shitai</p>
+            <p>Su cuerpo evoluciona parcialmente: sus brazos se cubren de escamas titánicas y garras colosales, aumentando enormemente su fuerza física.</p>
+            <p><strong>Coste:</strong> 75 MN | <strong>Alcance:</strong> Personal.</p>
+            <p><strong>Duración:</strong> 2 turnos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Aliento Devastador: Cañón del Dragón</h4>
+            <p>竜の絶技：ドラゴニックキャノン — Ryū no Zetsugi: Doragonikku Kyanon</p>
+            <p>Acumula una esfera masiva de maná elemental en su pecho y la libera en un rayo continuo de gran potencia que puede superar escudos resistentes.</p>
+            <p><strong>Coste:</strong> 80 MN | <strong>Alcance:</strong> Hasta 20 metros / 5 metros de ancho.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Armadura de Escamas de Adamantita</h4>
+            <p>金剛竜鱗の鎧 — Kongō Ryūrin no Yoroi</p>
+            <p>Satura todo su cuerpo con maná de alta densidad, haciendo que sus escamas adquieran un brillo metálico que reduce drásticamente el daño físico y mágico recibido.</p>
+            <p><strong>Coste:</strong> 70 MN | <strong>Alcance:</strong> Personal.</p>
+            <p><strong>Duración:</strong> 2 turnos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Garra Desgarradora del Abismo</h4>
+            <p>深淵の竜爪 — Shin'en no Ryūsō</p>
+            <p>Un zarpazo imbuido con la presión de un depredador ápice que altera la circulación de maná en la extremidad alcanzada.</p>
+            <p><strong>Coste:</strong> 65 MN | <strong>Alcance:</strong> Contacto directo.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Onda Sísmica de Estampida</h4>
+            <p>地響き竜震波 — Jibiki Ryūshinpa</p>
+            <p>Golpea el suelo con sus puños escamados, generando un temblor que desestabiliza a los oponentes del área y abre grietas en la tierra.</p>
+            <p><strong>Coste:</strong> 70 MN | <strong>Alcance:</strong> Radio de 10 metros.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Rugido Paralizante de la Bestia</h4>
+            <p>竜の麻痺咆哮 — Ryū no Mahi Hōkō</p>
+            <p>Un estallido sónico cargado de energía elemental estática que entumece los músculos y ralentiza los reflejos de quienes lo escuchan.</p>
+            <p><strong>Coste:</strong> 65 MN | <strong>Alcance:</strong> Radio de 12 metros.</p>
+        </div>
+    </div>
+
+    <!-- RANGO A -->
+    <div class="rango">
+        <h3>RANGO A — Maestría Dracónica, Alas y Cañón de Plasma</h3>
+
+        <div class="habilidad-item">
+            <h4>Alas de Furia Dracónica: Vuelo y Descenso Cataclísmico</h4>
+            <p>竜翼展開：降下衝撃 — Ryūyoku Tenkai: Kōka Shōgeki</p>
+            <p>Manifiesta temporalmente alas dracónicas de energía pura que le permiten surcar los cielos a gran velocidad y realizar un descenso de enorme impacto.</p>
+            <p><strong>Coste:</strong> 130 MN | <strong>Alcance:</strong> Radio de 15 metros.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Aliento Supremo: Rayo del Rey Dragón</h4>
+            <p>竜王の息吹：帝国の閃光 — Ryūō no Ibuki: Teikoku no Senkō</p>
+            <p>La máxima expresión de su aliento elemental: un haz colosal de energía comprimida capaz de superar barreras de Rango A.</p>
+            <p><strong>Coste:</strong> 140 MN | <strong>Alcance:</strong> Hasta 30 metros / 8 metros de ancho.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Cuerpo de Dragón Ancestral: Estado de Furia</h4>
+            <p>古竜の覚醒：激怒の躯 — Kotoryū no Kakusei: Gekido no Mukuro</p>
+            <p>Libera la sangre pura de sus ancestros: sus ojos brillan, sus cuernos y garras crecen y su fuerza y resistencia aumentan de forma extraordinaria.</p>
+            <p><strong>Coste:</strong> 150 MN | <strong>Alcance:</strong> Personal.</p>
+            <p><strong>Duración:</strong> 2 turnos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Garra del Juicio Dracónico</h4>
+            <p>竜審の鉤爪 — Ryūshin no Kagizume</p>
+            <p>Un golpe preciso de garras que canaliza la presión de un coloso y puede abrir brechas en defensas de alto nivel.</p>
+            <p><strong>Coste:</strong> 125 MN | <strong>Alcance:</strong> Contacto directo.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Prisión de Escamas y Magma</h4>
+            <p>竜鱗溶岩の牢獄 — Ryūrin Yōgan no Rōgoku</p>
+            <p>Levanta una muralla circular de escamas gigantescas y magma solidificado que encierra al enemigo en un espacio de presión y elevada temperatura.</p>
+            <p><strong>Coste:</strong> 135 MN | <strong>Alcance:</strong> Radio de 12 metros.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ondas de Choque de Garras Gemelas</h4>
+            <p>双爪の衝撃波 — Sōsō no Shōgekiha</p>
+            <p>Lanza dos ondas de aire comprimido y energía dracónica al agitar sus brazos con fuerza descomunal.</p>
+            <p><strong>Coste:</strong> 120 MN | <strong>Alcance:</strong> Hasta 10 metros.</p>
+        </div>
+    </div>
+
+    <!-- RANGO S -->
+    <div class="rango">
+        <h3>RANGO S — Kinjutsu, Apoteosis del Rey Dragón y Cataclismo Primordial</h3>
+
+        <div class="habilidad-item">
+            <h4>Apoteosis del Dragón: Señor del Cataclismo Primordial</h4>
+            <p>竜神化：始源の災厄王 — Ryūjinkan: Shigen no Saiyaku Ō</p>
+            <p>El usuario rompe los límites de su estirpe mortal y adopta una forma híbrida de dragón ancestral definitivo. Su cuerpo emana energía elemental y una presión opresiva que altera el entorno y neutraliza hechizos cercanos.</p>
+            <p><strong>Coste:</strong> 240 MN | <strong>Alcance:</strong> Radio de 35 metros.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>El Aliento Definitivo: Fin del Mundo</h4>
+            <p>竜族終局：世界の終わりを告げる息吹 — Ryūzoku Shūkyoku: Sekai no Owari o Tsugeru Ibuki</p>
+            <p>Acumula la totalidad del maná de su núcleo dracónico en sus fauces para liberar una erupción colosal de energía elemental que transforma por completo el terreno alcanzado.</p>
+            <p><strong>Coste:</strong> 250 MN | <strong>Alcance:</strong> 50 metros / 15 metros de ancho.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Manto de Escamas Absolutas</h4>
+            <p>不壊の竜鱗マント — Fukai no Ryūrin Manto</p>
+            <p>Sus escamas alcanzan una densidad extraordinaria, otorgándole inmunidad temporal frente a ataques físicos o mágicos directos de Rango S.</p>
+            <p><strong>Coste:</strong> 210 MN | <strong>Alcance:</strong> Personal.</p>
+            <p><strong>Duración:</strong> 2 turnos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>El Rugido del Rey Dragón: Colapso Atmosférico</h4>
+            <p>竜王咆哮：大気崩壊 — Ryūō Hōkō: Taiki Hōkai</p>
+            <p>Un rugido supremo que altera la presión atmosférica y desata una tormenta de energía elemental y ondas de choque, sacudiendo el terreno y aturdiendo a los presentes.</p>
+            <p><strong>Coste:</strong> 230 MN | <strong>Alcance:</strong> Radio de 30 metros.</p>
+        </div>
+    </div>
+
+    <!-- FILOSOFÍA -->
+    <div class="bloque-raza">
+        <h3>Filosofía racial</h3>
+        <p>
+            Los Dragonoids representan la supremacía física y elemental.
+            Su cuerpo es una fortaleza viviente, su núcleo una fuente de energía
+            ancestral y sus escamas una defensa natural. A diferencia de otras
+            razas, su crecimiento es lento, pero cada etapa de evolución los
+            acerca más al poder de los dragones primordiales.
+        </p>
+    </div>
+
+    <div class="nota-raza">
+        <p>ARCHIVO DRACÓNICO — ESTIRPE DEL DRAGÓN — REGISTRO RACIAL COMPLETO</p>
+    </div>
+
+</section>
+
+</section>
+
+</section>
+
+</main>
+</div>
+
+<script>
+const visor = document.getElementById("visor");
+const mapa = document.getElementById("mapa");
+
+let moviendo = false;
+let inicioX = 0;
+let inicioY = 0;
+let posicionX = 0;
+let posicionY = 0;
+let zoom = 1;
+
+// CAMBIAR SECCIONES
+function mostrarSeccion(seccion) {
+    document.querySelectorAll(".vista").forEach(vista => {
+        vista.classList.remove("visible");
+    });
+
+    const destino = document.getElementById("vista-" + seccion);
+
+    if (destino) {
+        destino.classList.add("visible");
+    }
+
+    document.querySelectorAll(".panel nav button").forEach(boton => {
+        boton.classList.remove("activo");
+    });
+
+    if (seccion === "mapa") {
+        document.getElementById("btn-mapa").classList.add("activo");
+    }
+
+    if (["catalogo","slime","serpiente","cocodrilo","lagarto","arpia","gyojin","demonios","dragonoid","angel"].includes(seccion)) {
+        document.getElementById("btn-catalogo").classList.add("activo");
+    }
+
+    window.scrollTo(0, 0);
+}
+
+// ACTUALIZAR MAPA
+function actualizarMapa() {
+    mapa.style.transform =
+        `translate(${posicionX}px, ${posicionY}px) scale(${zoom})`;
+}
+
+// MOVER MAPA
+visor.addEventListener("mousedown", (e) => {
+    if (e.target.closest("button")) return;
+
+    moviendo = true;
+    inicioX = e.clientX - posicionX;
+    inicioY = e.clientY - posicionY;
+    mapa.style.cursor = "grabbing";
+});
+
+window.addEventListener("mousemove", (e) => {
+    if (!moviendo) return;
+
+    posicionX = e.clientX - inicioX;
+    posicionY = e.clientY - inicioY;
+
+    actualizarMapa();
+});
+
+window.addEventListener("mouseup", () => {
+    moviendo = false;
+    mapa.style.cursor = "grab";
+});
+
+// ZOOM CON RUEDA
+visor.addEventListener("wheel", (e) => {
+    e.preventDefault();
+
+    zoom += e.deltaY < 0 ? 0.1 : -0.1;
+    zoom = Math.min(Math.max(zoom, 0.4), 2.5);
+
+    actualizarMapa();
+}, { passive: false });
+
+// BOTONES DE ZOOM
+function cambiarZoom(cantidad) {
+    zoom += cantidad;
+    zoom = Math.min(Math.max(zoom, 0.4), 2.5);
+    actualizarMapa();
+}
+
+// REINICIAR MAPA
+function reiniciarMapa() {
+    zoom = 1;
+    posicionX = 0;
+    posicionY = 0;
+    actualizarMapa();
+}
+
+// AMPLIAR MAPA
+function alternarPantallaCompleta() {
+    visor.classList.toggle("ampliado");
+}
+</script>
+
+</body>
+</html>
