@@ -134,9 +134,11 @@ h1{font-size:28px;letter-spacing:3px}
 
 <main class="mapa">
 
+
 <!-- MAPA -->
 <div id="vista-mapa" class="vista visible">
     <h2>Mapa del mundo</h2>
+
     <div class="controles-zoom">
         <button onclick="cambiarZoom(0.2)">+</button>
         <button onclick="cambiarZoom(-0.2)">−</button>
@@ -145,13 +147,19 @@ h1{font-size:28px;letter-spacing:3px}
     </div>
 
     <div class="zona-exploracion" id="visor">
-        <div class="mapa-movible" id="mapa">
-            <div class="isla isla-1"></div>
-            <div class="isla isla-2"></div>
-            <div class="isla isla-3"></div>
+        <div class="mapa-movible" id="mapa"
+             style="position: relative; width: max-content; height: auto; transform-origin: center;">
+
+            <img
+                src="mapa-atlas-fantasia.png"
+                alt="Mapa del mundo de fantasía"
+                style="display: block; width: 1100px; max-width: none; height: auto;"
+            >
+
         </div>
     </div>
 </div>
+
 
 <!-- CATÁLOGO -->
 <section id="vista-catalogo" class="vista">
