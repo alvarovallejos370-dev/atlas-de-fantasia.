@@ -81,19 +81,173 @@ h1{font-size:28px;letter-spacing:3px}
 .boton-volver{padding:10px 16px;margin-bottom:15px;background:#242a34;border:1px solid #806b43;color:#e0d6c3}
 .boton-volver:hover{background:#343b47;color:#e6c77f}
 
+
 /* RESPONSIVE */
+
+/* TABLETS */
 @media(max-width:900px){
-.encabezado{flex-direction:column}
-.menu-superior{justify-content:center}
-.panel{width:170px;padding:15px}
+
+    .encabezado{
+        flex-direction:column;
+        padding:18px;
+        gap:18px;
+    }
+
+    .menu-superior{
+        justify-content:center;
+        width:100%;
+    }
+
+    .panel{
+        width:190px;
+        padding:15px;
+    }
+
+    .titulo-raza h2{
+        font-size:27px;
+    }
 }
+
+/* CELULARES */
 @media(max-width:600px){
-.contenedor{flex-direction:column}
-.panel{width:100%;border-right:none;border-bottom:1px solid #9b804e}
-.panel nav{display:grid;grid-template-columns:repeat(2,1fr)}
-.mapa{padding:10px}
-.zona-exploracion{height:500px}
+
+    .encabezado{
+        padding:18px 12px;
+        min-height:auto;
+    }
+
+    .marca{
+        justify-content:center;
+        text-align:center;
+        flex-wrap:wrap;
+    }
+
+    .simbolo{
+        font-size:34px;
+    }
+
+    h1{
+        font-size:21px;
+        letter-spacing:2px;
+    }
+
+    .encabezado p{
+        font-size:12px;
+    }
+
+    .menu-superior{
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:6px;
+        padding:6px;
+    }
+
+    .menu-superior button{
+        padding:12px 5px;
+        font-size:13px;
+    }
+
+    .contenedor{
+        flex-direction:column;
+    }
+
+    .panel{
+        width:100%;
+        padding:12px;
+        border-right:none;
+        border-bottom:1px solid #9b804e;
+    }
+
+    .panel h2{
+        text-align:center;
+        margin-bottom:12px;
+        font-size:16px;
+    }
+
+    .panel nav{
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:6px;
+    }
+
+    .panel button{
+        text-align:center;
+        padding:12px 5px;
+        font-size:12px;
+    }
+
+    .panel button:hover,
+    .panel button.activo{
+        padding-left:5px;
+    }
+
+    .mapa{
+        padding:10px 7px;
+    }
+
+    .mapa h2{
+        font-size:19px;
+    }
+
+    .zona-exploracion{
+        height:420px;
+    }
+
+    .zona-exploracion.ampliado{
+        top:10px;
+        left:5px;
+        width:calc(100vw - 10px);
+        height:calc(100dvh - 20px);
+    }
+
+    .vista{
+        padding:8px 2px;
+    }
+
+    .titulo-raza{
+        padding:18px 5px;
+    }
+
+    .titulo-raza h2{
+        font-size:23px;
+        letter-spacing:2px;
+    }
+
+    .bloque-raza{
+        padding:17px 13px;
+    }
+
+    .bloque-raza h3{
+        font-size:17px;
+    }
+
+    .catalogo{
+        grid-template-columns:1fr;
+        gap:12px;
+    }
+
+    .tarjeta-raza{
+        padding:19px;
+    }
+
+    .habilidad-item{
+        padding:14px 12px;
+    }
+
+    .rango h4{
+        padding:13px;
+    }
+
+    .ventana-region{
+        width:calc(100% - 24px);
+        max-width:400px;
+        max-height:80%;
+        overflow-y:auto;
+        padding:22px 16px;
+    }
+
 }
+
 
 /* VENTANA DE REGIONES */
 .ventana-region {
