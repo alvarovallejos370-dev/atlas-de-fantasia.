@@ -186,14 +186,11 @@ h1{font-size:28px;letter-spacing:3px}
    
 <nav class="menu-superior">
     <button id="btn-mapa" onclick="mostrarSeccion('mapa')">El mundo</button>
-    <button id="btn-continentes" onclick="mostrarSeccion('continentes')">Continentes</button>
-    <button id="btn-reinos" onclick="mostrarSeccion('reinos')">Reinos</button>
     <button id="btn-ciudades" onclick="mostrarSeccion('ciudades')">Ciudades</button>
     <button id="btn-catalogo" onclick="mostrarSeccion('catalogo')">Razas</button>
     <button onclick="mostrarSeccion('bestiario')">Bestiario</button>
     <button onclick="mostrarSeccion('elementos')">Elementos</button>
 </nav>
-
 </header>
 
 <div class="contenedor">
@@ -202,7 +199,6 @@ h1{font-size:28px;letter-spacing:3px}
     <h2>Exploración</h2>
     <nav>
         <button id="btn-mapa" class="activo" onclick="mostrarSeccion('mapa')">Mapa del mundo</button>
-        <button onclick="mostrarSeccion('mapa')">Reinos</button>
         <button onclick="mostrarSeccion('mapa')">Ciudades</button>
         <button id="btn-catalogo" onclick="mostrarSeccion('catalogo')">Razas</button>
     </nav>
@@ -445,10 +441,44 @@ h1{font-size:28px;letter-spacing:3px}
             <h3>Magia de Fuego</h3>
             <p>Kamigami</p>
         </button>
-
+<button class="tarjeta-raza" onclick="mostrarSeccion('viento')">
+    <div class="icono-raza">🌪️</div>
+    <h3>Magia de Viento</h3>
+    <p>Fūgetsu</p>
+</button>
     </div>
-
+<button class="tarjeta-raza" onclick="mostrarSeccion('tierra')">
+    <div class="icono-raza">🪨</div>
+    <h3>Magia de Tierra</h3>
+    <p>Terramis</p>
+</button>
+<button class="tarjeta-raza" onclick="mostrarSeccion('agua')">
+    <div class="icono-raza">🌊</div>
+    <h3>Magia de Agua</h3>
+    <p>Reikai</p>
+</button>
+<button class="tarjeta-raza" onclick="mostrarSeccion('ilusion')">
+    <div class="icono-raza">🔮</div>
+    <h3>Magia de Ilusión</h3>
+    <p>Mirage</p>
+</button>
+<button class="tarjeta-raza" onclick="mostrarSeccion('luz')">
+    <div class="icono-raza">✨</div>
+    <h3>Magia de Luz</h3>
+    <p>Hikari no Genso</p>
+</button>
+<button class="tarjeta-raza" onclick="mostrarSeccion('oscuridad')">
+    <div class="icono-raza">🖤</div>
+    <h3>Magia de Oscuridad</h3>
+    <p>Mei no Genso</p>
+</button>
+<button class="tarjeta-raza" onclick="mostrarSeccion('medicina')">
+    <div class="icono-raza">🏥</div>
+    <h3>Medicina Arcana</h3>
+    <p>Iryō Ninjutsu</p>
+</button>
 </section>
+
 <!-- FICHA MAGIA DE FUEGO -->
 <section id="vista-fuego" class="vista">
 
@@ -762,6 +792,2176 @@ h1{font-size:28px;letter-spacing:3px}
     </div>
 
 </section>
+<!-- FICHA MAGIA DE VIENTO -->
+<section id="vista-viento" class="vista">
+
+    <button class="boton-volver" onclick="mostrarSeccion('elementos')">
+        ← Volver a Elementos
+    </button>
+
+    <div class="titulo-raza">
+        <h2>🌪️ MAGIA DE VIENTO</h2>
+        <p>Fūgetsu — Naturaleza y Rangos</p>
+        <span class="etiqueta">ARCHIVO ELEMENTAL</span>
+    </div>
+
+    <div class="contenido-ficha">
+
+        <h3>Naturaleza</h3>
+
+        <p>
+            La Magia de Viento proviene principalmente de las mesetas y cañones
+            de Fūgetsu. Se especializa en la manipulación de corrientes de aire,
+            presión atmosférica y energía cinética, transformando el maná en
+            ráfagas, ondas expansivas y corrientes de gran velocidad.
+        </p>
+
+        <h3>Afinidades</h3>
+
+        <p>
+            Posee ventaja sobre la Tierra, cuyas formaciones rocosas puede
+            erosionar y dispersar, y debilidad ante el Fuego, que aprovecha
+            las corrientes de aire para avivar sus llamas.
+        </p>
+
+        <!-- HECHIZOS DE VIENTO -->
+<!-- RANGO D -->
+<h3>🌪️ HECHIZOS — RANGO D</h3>
+
+<div class="habilidad-item">
+    <h4>🌪️ Hoja de Céfiro: Proyectil Cortante</h4>
+    <p>Coste: 15 mn</p>
+    <p>Concentra una corriente de aire comprimido y la proyecta en forma de medialuna cortante.</p>
+    <p><strong>Alcance:</strong> 12 m. | <strong>Dimensiones:</strong> 5 cm de grosor y 40 cm de ancho.</p>
+    <p><strong>Efecto:</strong> Hostiga al rival y causa daño cortante superficial.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Ligereza de Pluma: Impulso Aéreo</h4>
+    <p>Coste: 15 mn</p>
+    <p>Reduce la fricción y el peso corporal del usuario mediante una corriente ascendente de aire.</p>
+    <p><strong>Alcance:</strong> Personal. | <strong>Elevación:</strong> 1 m.</p>
+    <p><strong>Efecto:</strong> Incrementa temporalmente la velocidad de movimiento.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Brisa Guiada: Susurro del Viento</h4>
+    <p>Coste: 10 mn</p>
+    <p>Canaliza corrientes sutiles alrededor del cuerpo para percibir cambios de presión y movimientos cercanos.</p>
+    <p><strong>Alcance:</strong> Radio de 10 m. | <strong>Altura:</strong> 2 m.</p>
+    <p><strong>Efecto:</strong> Detecta presencias y proyectiles cercanos mediante las vibraciones del aire.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Ráfaga de Empuje: Onda Repulsiva</h4>
+    <p>Coste: 20 mn</p>
+    <p>Libera una onda expansiva de aire frontal capaz de desequilibrar o alejar amenazas cercanas.</p>
+    <p><strong>Alcance:</strong> 4 m. | <strong>Altura:</strong> 2 m.</p>
+    <p><strong>Efecto:</strong> Desplaza al objetivo y frena cargas frontales.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Ocultamiento Atmosférico: Velo de Bruma</h4>
+    <p>Coste: 20 mn</p>
+    <p>Desvía la luz y enmascara el sonido mediante la alteración de las corrientes térmicas superficiales.</p>
+    <p><strong>Alcance:</strong> Personal.</p>
+    <p><strong>Efecto:</strong> Silencia los pasos y dificulta la localización visual.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Estilete de Presión: Aguja de Viento</h4>
+    <p>Coste: 15 mn</p>
+    <p>Comprime una pequeña corriente de aire mágico para proyectarla a corta distancia.</p>
+    <p><strong>Alcance:</strong> 8 m. | <strong>Dimensiones:</strong> 2 cm de grosor y 30 cm de longitud.</p>
+    <p><strong>Efecto:</strong> Perforación ligera y desestabilización.</p>
+</div>
+
+
+<!-- RANGO C -->
+<h3>🌪️ HECHIZOS — RANGO C</h3>
+
+<div class="habilidad-item">
+    <h4>🌪️ Corriente de Cuchillas: Abanico Afilado</h4>
+    <p>Coste: 25 mn</p>
+    <p>Dispara múltiples ráfagas cortantes en forma de abanico horizontal para cubrir un área amplia.</p>
+    <p><strong>Alcance:</strong> 14 m. | <strong>Dimensiones:</strong> Abanico de 2,5 m.</p>
+    <p><strong>Efecto:</strong> Presiona múltiples objetivos y desgasta sus defensas.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Propulsión Aérea: Salto de Ráfaga</h4>
+    <p>Coste: 30 mn</p>
+    <p>Concentra aire bajo los pies para propulsar al usuario por los aires y esquivar ataques.</p>
+    <p><strong>Desplazamiento:</strong> 10 m. | <strong>Altura:</strong> 6 m.</p>
+    <p><strong>Efecto:</strong> Evasión vertical y reposicionamiento táctico.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Muro de Presión: Barrera Eólica</h4>
+    <p>Coste: 30 mn</p>
+    <p>Crea una densa muralla de viento giratorio que desvía proyectiles y ataques físicos ligeros.</p>
+    <p><strong>Alcance:</strong> 3 m. | <strong>Altura:</strong> 2,5 m.</p>
+    <p><strong>Efecto:</strong> Defensa estática contra proyectiles y armas arrojadizas.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Lazo de Ciclón: Captura de Ráfaga</h4>
+    <p>Coste: 25 mn</p>
+    <p>Modela una corriente de aire en espiral para atrapar extremidades o desarmar al oponente.</p>
+    <p><strong>Alcance:</strong> 8 m. | <strong>Extensión:</strong> Hasta 8 m.</p>
+    <p><strong>Efecto:</strong> Sujeta al objetivo o puede arrebatarle su equipamiento.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Ráfaga de Artillería Eólica</h4>
+    <p>Coste: 30 mn</p>
+    <p>Lanza esferas de aire mágico comprimido en sucesión rápida.</p>
+    <p><strong>Alcance:</strong> 18 m. | <strong>Dimensiones:</strong> Orbes de 40 cm.</p>
+    <p><strong>Efecto:</strong> Hostiga y presiona la guardia del oponente a distancia.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Corriente de Dispersión: Limpieza Atmosférica</h4>
+    <p>Coste: 25 mn</p>
+    <p>Genera una fuerte ráfaga circular que barre gases, polvo y niebla del entorno.</p>
+    <p><strong>Alcance:</strong> Radio de 12 m. | <strong>Altura:</strong> 4 m.</p>
+    <p><strong>Efecto:</strong> Disipa humo, niebla y efectos ambientales similares.</p>
+</div>
+
+
+<!-- RANGO B -->
+<h3>🌪️ HECHIZOS — RANGO B</h3>
+
+<div class="habilidad-item">
+    <h4>🌪️ Torbellino de Concusión: Esferas de Presión</h4>
+    <p>Coste: 35 mn</p>
+    <p>Crea tres vórtices esféricos de aire altamente comprimido que persiguen al objetivo.</p>
+    <p><strong>Alcance:</strong> 20 m. | <strong>Dimensiones:</strong> Tres esferas de 60 cm.</p>
+    <p><strong>Efecto:</strong> Estallan al impactar y generan una potente onda de presión mágica.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Cúpula de Viento: Vórtice Defensivo</h4>
+    <p>Coste: 30 mn</p>
+    <p>Envuelve al usuario en una corriente de aire rotatoria que rechaza ataques de medio alcance.</p>
+    <p><strong>Alcance:</strong> Radio de 3 m. | <strong>Altura:</strong> 3 m.</p>
+    <p><strong>Efecto:</strong> Defensa omnidireccional contra ataques y proyectiles.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Pilares de Vacío: Géiseres Eólicos</h4>
+    <p>Coste: 40 mn</p>
+    <p>Hace brotar columnas de aire ascendente desde distintos puntos del terreno.</p>
+    <p><strong>Alcance:</strong> 16 m. | <strong>Altura:</strong> 5 m.</p>
+    <p><strong>Efecto:</strong> Eleva y desequilibra a los objetivos alcanzados.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Silenciador Atmosférico: Zona de Vacío Parcial</h4>
+    <p>Coste: 35 mn</p>
+    <p>Genera un campo mágico de alteración atmosférica donde el sonido y las corrientes de aire se encuentran distorsionados.</p>
+    <p><strong>Alcance:</strong> Radio de 8 m. | <strong>Altura:</strong> 3 m.</p>
+    <p><strong>Efecto:</strong> Interfiere con los cánticos mágicos y dificulta la comunicación dentro del campo.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Descenso de Céfiro: Caída Amortiguada</h4>
+    <p>Coste: 35 mn</p>
+    <p>Crea un colchón de aire mágico bajo el usuario para amortiguar caídas e impactos.</p>
+    <p><strong>Alcance:</strong> Personal. | <strong>Altura:</strong> A ras del suelo.</p>
+    <p><strong>Efecto:</strong> Reduce drásticamente el daño recibido por caídas.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Prisión de Corrientes Cruzadas</h4>
+    <p>Coste: 45 mn</p>
+    <p>Entreteje múltiples corrientes de viento opuestas para atrapar al enemigo en una jaula de presión mágica.</p>
+    <p><strong>Alcance:</strong> 18 m. | <strong>Altura:</strong> 2,5 m.</p>
+    <p><strong>Efecto:</strong> Restringe el movimiento del objetivo durante un turno.</p>
+</div>
+
+
+<!-- RANGO A -->
+<h3>🌪️ HECHIZOS — RANGO A</h3>
+
+<div class="habilidad-item">
+    <h4>🌪️ Gran Ciclón Devastador</h4>
+    <p>Coste: 75 mn</p>
+    <p>Convoca un tornado masivo que avanza alterando todo a su paso en el campo de batalla.</p>
+    <p><strong>Alcance:</strong> 70 m. | <strong>Dimensiones:</strong> 6 m de diámetro y 15 m de altura.</p>
+    <p><strong>Efecto:</strong> Levanta objetos, arrastra obstáculos y transforma el terreno.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Cuchillas de Presión Hiperbólica</h4>
+    <p>Coste: 70 mn</p>
+    <p>Dispara una serie de hojas de viento mágico a velocidad extraordinaria.</p>
+    <p><strong>Alcance:</strong> 50 m. | <strong>Altura:</strong> 2 m.</p>
+    <p><strong>Efecto:</strong> Puede atravesar defensas mágicas pesadas.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Invocación del Halcón de las Alturas</h4>
+    <p>Coste: 80 mn</p>
+    <p>Materializa una bestia eólica con forma de ave rapaz gigante capaz de combatir de manera autónoma.</p>
+    <p><strong>Alcance:</strong> Invocación a 30 m. | <strong>Altura:</strong> 10 m de envergadura.</p>
+    <p><strong>Efecto:</strong> Asedia desde el aire y desata poderosas ráfagas.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Duplicación por Refracción Eólica: Clon de Viento</h4>
+    <p>Coste: 15 mn por clon</p>
+    <p>Modela un doble compuesto de aire denso y corrientes refractarias.</p>
+    <p><strong>Alcance:</strong> Creación a 3 m. | <strong>Dimensiones:</strong> Complexión humana.</p>
+    <p><strong>Efecto:</strong> Confunde al rival y se disipa en una ráfaga al recibir daño.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Espejo de Distorsión Atmosférica</h4>
+    <p>Coste: 75 mn</p>
+    <p>Crea un muro de aire mágico con corrientes térmicas intercaladas que desvía ataques frontales.</p>
+    <p><strong>Alcance:</strong> 4 m al frente. | <strong>Altura:</strong> 3,5 m.</p>
+    <p><strong>Efecto:</strong> Refracta y desvía ataques mágicos frontales durante 2 turnos.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Núcleo de Implosión Eólica</h4>
+    <p>Coste: 70 mn</p>
+    <p>Comprime una esfera de energía eólica antes de liberarla en una gran onda expansiva.</p>
+    <p><strong>Alcance:</strong> 50 m. | <strong>Dimensiones:</strong> Núcleo de 2 m.</p>
+    <p><strong>Efecto:</strong> Desestabiliza a los enemigos y altera las estructuras del entorno.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Sable de Viento Cortante</h4>
+    <p>Coste: 75 mn</p>
+    <p>Condensa una corriente de aire mágico en la palma, formando una espada invisible.</p>
+    <p><strong>Alcance:</strong> Cuerpo a cuerpo, con extensión de 2,5 m.</p>
+    <p><strong>Efecto:</strong> Genera cortes de gran penetración a corta distancia.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Dragón Serpentino de Céfiro</h4>
+    <p>Coste: 55 mn</p>
+    <p>Moldea una corriente eólica con forma de serpiente gigante que persigue al objetivo.</p>
+    <p><strong>Alcance:</strong> 45 m. | <strong>Longitud:</strong> 18 m.</p>
+    <p><strong>Efecto:</strong> Persigue al objetivo y libera una explosión de presión mágica.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Espejismo de Viento: Refracción Óptica</h4>
+    <p>Coste: 50 mn</p>
+    <p>Ondula la luz mediante corrientes de aire caliente para generar múltiples señuelos visuales.</p>
+    <p><strong>Alcance:</strong> Radio de 20 m. | <strong>Altura:</strong> 4 m.</p>
+    <p><strong>Efecto:</strong> Confunde la visión del rival y oculta la posición real.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Aguja Hipersónica de Presión</h4>
+    <p>Coste: 50 mn</p>
+    <p>Lanza un proyectil de energía eólica concentrada que produce un estruendo al atravesar el aire.</p>
+    <p><strong>Alcance:</strong> 70 m. | <strong>Dimensiones:</strong> Trayectoria de hasta 3 m de altura.</p>
+    <p><strong>Efecto:</strong> Puede atravesar armaduras mágicas y romper barreras.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Pulso Eólico Omnidireccional</h4>
+    <p>Coste: 45 mn</p>
+    <p>Libera una onda expansiva de aire en 360 grados desde la posición del usuario.</p>
+    <p><strong>Alcance:</strong> Radio de 15 m. | <strong>Altura:</strong> 3 m.</p>
+    <p><strong>Efecto:</strong> Despeja el entorno, aleja enemigos y disipa ataques de área.</p>
+</div>
+
+
+<!-- RANGO S -->
+<h3>🌪️ HECHIZOS — RANGO S</h3>
+
+<div class="habilidad-item">
+    <h4>🌪️ Lámina Cortante del Firmamento</h4>
+    <p>Coste: 100 mn</p>
+    <p>Envía una gigantesca onda de energía eólica descendente desde el cielo o a ras del suelo.</p>
+    <p><strong>Alcance:</strong> 90 m. | <strong>Altura:</strong> 8 m.</p>
+    <p><strong>Efecto:</strong> Puede partir formaciones rocosas y transformar el terreno.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Lluvia de Estacas de Viento</h4>
+    <p>Coste: 110 mn</p>
+    <p>Suspende múltiples concentraciones de aire mágico que descienden como estacas.</p>
+    <p><strong>Alcance:</strong> Hasta 100 m de altura. | <strong>Dimensiones:</strong> 80 cm por estaca.</p>
+    <p><strong>Efecto:</strong> Presiona las defensas y las estacas pueden reformarse tras impactar.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Coloso de las Tormentas</h4>
+    <p>Coste: 130 mn</p>
+    <p>Manifiesta una entidad eólica gigantesca compuesta de tornados y energía luminosa.</p>
+    <p><strong>Alcance:</strong> Invocación a 25 m. | <strong>Altura:</strong> 18 m.</p>
+    <p><strong>Efecto:</strong> Absorbe determinadas magias y arrasa el campo de batalla con sus corrientes.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Huracán Cataclísmico</h4>
+    <p>Coste: 125 mn</p>
+    <p>Desata una tormenta de vientos huracanados capaz de transformar una extensa región.</p>
+    <p><strong>Alcance:</strong> Radio de 180 m. | <strong>Altura:</strong> 25 m.</p>
+    <p><strong>Efecto:</strong> Destruye fortificaciones y modifica profundamente el terreno.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Cúpula de Vacío Absoluto</h4>
+    <p>Coste: 140 mn</p>
+    <p>Crea una esfera mágica de presión alterada que aísla completamente su interior.</p>
+    <p><strong>Alcance:</strong> Radio de 14 m. | <strong>Altura:</strong> 14 m.</p>
+    <p><strong>Efecto:</strong> Aísla al objetivo del entorno y dificulta el uso de magia dentro de la cúpula.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Danza del Vórtice Huracanado</h4>
+    <p>Coste: 150 mn</p>
+    <p>El usuario se integra al ojo de una tormenta móvil de corrientes de viento que orbitan a su alrededor.</p>
+    <p><strong>Alcance:</strong> Radio orbital de 10 m. | <strong>Altura:</strong> 7 m.</p>
+    <p><strong>Efecto:</strong> Combina una poderosa ofensiva y defensa simultáneas.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Marea del Dragón Primigenio de Viento</h4>
+    <p>Coste: 160 mn</p>
+    <p>Convoca una corriente titánica de aire mágico que atraviesa y domina una extensa región.</p>
+    <p><strong>Alcance:</strong> 220 m. | <strong>Dimensiones:</strong> 12 m de grosor y 15 m de altura.</p>
+    <p><strong>Efecto:</strong> Genera una presión atmosférica extraordinaria que altera el campo de batalla.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Domo de Inversión Eólica</h4>
+    <p>Coste: 85 mn</p>
+    <p>Crea un campo esférico donde las corrientes de aire alteran la inercia y la velocidad de los objetos externos.</p>
+    <p><strong>Alcance:</strong> Radio de 16 m.</p>
+    <p><strong>Efecto:</strong> Detiene proyectiles de rango A o inferior durante 2 posts.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Cataclismo del Crisol Eólico</h4>
+    <p>Coste: 90 mn</p>
+    <p>Invoca enormes muros de viento comprimido que avanzan transformando el terreno a su paso.</p>
+    <p><strong>Alcance:</strong> 60 m de avance. | <strong>Altura:</strong> 12 m.</p>
+    <p><strong>Efecto:</strong> Genera una intensa presión y destruye barricadas.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Gravedad Atmosférica de Fosa</h4>
+    <p>Coste: 75 mn</p>
+    <p>Satura una zona delimitada con una presión barométrica mágica extraordinaria.</p>
+    <p><strong>Alcance:</strong> Radio de 18 m. | <strong>Altura:</strong> 8 m.</p>
+    <p><strong>Efecto:</strong> Aumenta la resistencia al movimiento y reduce considerablemente la velocidad de los rivales.</p>
+</div>
+
+
+<!-- RANGO SS -->
+<h3>🌪️ HECHIZOS — RANGO SS</h3>
+
+<div class="habilidad-item">
+    <h4>🌪️ Tormenta Suspendida en el Firmamento</h4>
+    <p>Coste: 130 mn</p>
+    <p>Eleva enormes masas de nubes y corrientes de aire que bloquean la luz solar.</p>
+    <p><strong>Alcance:</strong> Hasta 350 m de altura. | <strong>Dimensiones:</strong> Masa nubosa de 50 m.</p>
+    <p><strong>Efecto:</strong> Transforma el entorno de combate en un cielo de tormenta durante 3 posts.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Juicio del Dios del Viento: Rayo de Vacío Cero</h4>
+    <p>Coste: 125 mn</p>
+    <p>Dispara un gigantesco haz de energía eólica que atraviesa el campo de batalla.</p>
+    <p><strong>Alcance:</strong> 500 m (mapa completo). | <strong>Dimensiones:</strong> 2 m de grosor.</p>
+    <p><strong>Efecto:</strong> Desestabiliza defensas definitivas y atraviesa obstáculos del terreno.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Colapso del Núcleo Atmosférico</h4>
+    <p>Coste: 120 mn</p>
+    <p>Genera una implosión de energía barométrica en una extensa zona de combate.</p>
+    <p><strong>Alcance:</strong> Radio de 45 m. | <strong>Altura:</strong> 22 m.</p>
+    <p><strong>Efecto:</strong> Succiona y comprime el entorno, liberando después una gran onda expansiva.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🌪️ Santuario de los Césares: Inmunidad Absoluta</h4>
+    <p>Coste: 140 mn</p>
+    <p>Crea un campo protector que sella el espacio mediante corrientes de viento mágico extremadamente densas.</p>
+    <p><strong>Alcance:</strong> Radio de 5 m. | <strong>Altura:</strong> 5 m.</p>
+    <p><strong>Efecto:</strong> Disuelve ataques elementales de rango A o inferior en ráfagas durante 1 post.</p>
+</div>
+    </div>
+
+</section>
+
+<!-- FICHA MAGIA DE TIERRA -->
+<section id="vista-tierra" class="vista">
+
+    <button class="boton-volver" onclick="mostrarSeccion('elementos')">
+        ← Volver a Elementos
+    </button>
+
+    <div class="titulo-raza">
+        <h2>🪨 MAGIA DE TIERRA</h2>
+        <p>Terramis — Naturaleza y Rangos</p>
+        <span class="etiqueta">ARCHIVO ELEMENTAL</span>
+    </div>
+
+    <div class="contenido-ficha">
+
+        <h3>Naturaleza</h3>
+
+        <p>
+            La Magia de Tierra proviene principalmente de los monolitos y
+            regiones montañosas de Terramis. Se especializa en manipular
+            minerales, densidad y solidez para remodelar el terreno y
+            erigir defensas de gran resistencia.
+        </p>
+
+        <h3>Afinidades</h3>
+
+        <p>
+            Posee ventaja sobre el Agua, ya que puede absorber y drenar sus
+            corrientes, y debilidad ante el Viento, que erosiona y dispersa
+            sus formaciones. Puede refinarse a estilo cristal o metal,
+            exclusivamente para los magos consagrados de dichos elementos.
+        </p>
+
+        <!-- RANGO D -->
+        <h3>🪨 RANGO D</h3>
+
+        <div class="habilidad-item">
+            <h4>Proyectil de Guijarro [15mn]</h4>
+            <p>Desprende y dispara una piedra compacta hacia el objetivo.</p>
+            <p>• Rango: 12 m. Grosor: 8 cm. Altura: 8 cm.</p>
+            <p>• Efecto: daño contundente menor.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Anclaje Mineral [15mn]</h4>
+            <p>Conecta partículas de tierra a las suelas del usuario para fijar su postura.</p>
+            <p>• Rango: personal. Altura: 5 cm bajo los pies.</p>
+            <p>• Efecto: resistencia al desplazamiento.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Muro de Contención [20mn]</h4>
+            <p>Eleva una placa o pilar compacto de piedra desde el subsuelo.</p>
+            <p>• Rango: 2 m frente al usuario. Grosor: 20 cm. Altura: 1.8 m.</p>
+            <p>• Efecto: escudo estático.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Impacto de Fricción Rocosa [15mn]</h4>
+            <p>Recubre temporalmente las manos con minerales densos para potenciar los golpes.</p>
+            <p>• Rango: cuerpo a cuerpo. Grosor: 3 cm. Cobertura: puños y antebrazos.</p>
+            <p>• Efecto: aumento de contundencia física.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Sensibilidad Telúrica [10mn]</h4>
+            <p>Lee las vibraciones de pasos y movimientos a través de la tierra mediante contacto.</p>
+            <p>• Rango: radio de 15 m.</p>
+            <p>• Efecto: rastreo y detección de movimiento.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Cúmulo de Arena Ciega [10mn]</h4>
+            <p>Suspende partículas de tierra fina frente al usuario para obstaculizar la visión.</p>
+            <p>• Rango: 3 m frontales. Nube: 2 m de grosor y 2 m de altura.</p>
+            <p>• Efecto: entorpece la precisión visual.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Escudo de Lajas Menor [15mn]</h4>
+            <p>Materializa fragmentos de piedra superpuestos en forma de brazalete protector.</p>
+            <p>• Rango: cuerpo a cuerpo. Grosor: 5 cm. Altura: 60 cm.</p>
+            <p>• Efecto: amortiguación de impactos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Proyección de Estaca Corta [15mn]</h4>
+            <p>Hace brotar una pequeña estaca cónica de tierra desde el suelo.</p>
+            <p>• Rango: 5 m. Grosor: 15 cm. Altura: 80 cm.</p>
+            <p>• Efecto: desestabiliza la postura del rival.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Sello de Cohesión Menor [15mn]</h4>
+            <p>Une grietas superficiales o sella temporalmente mecanismos y estructuras de piedra.</p>
+            <p>• Rango: contacto directo. Grosor y altura variables.</p>
+            <p>• Efecto: reparación o inmovilización menor.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Capa de Polvo Denso [20mn]</h4>
+            <p>Levanta una nube espesa de tierra y sedimentos finos para romper la línea de visión.</p>
+            <p>• Rango: radio de 6 m. Altura: 3 m.</p>
+            <p>• Efecto: enmascara movimientos tácticos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Fijación de Postura [15mn]</h4>
+            <p>Incrementa la densidad corporal mediante compactación mineral mágica.</p>
+            <p>• Rango: personal. Cobertura: cuerpo completo.</p>
+            <p>• Efecto: evita el retroceso por impactos.</p>
+        </div>
+
+        <!-- RANGO C -->
+        <h3>🪨 RANGO C</h3>
+
+        <div class="habilidad-item">
+            <h4>Lluvia de Monolitos Menores [25mn]</h4>
+            <p>Convoca fragmentos de roca suspendidos que caen sobre un área determinada.</p>
+            <p>• Rango: 10 m de altura. Grosor: 40 cm por monolito. Altura: 1.2 m.</p>
+            <p>• Efecto: presión múltiple descendente.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Prisión de Lodo Compacto [25mn]</h4>
+            <p>Ablanda el terreno y lo solidifica alrededor de las extremidades del rival.</p>
+            <p>• Rango: 12 m. Grosor: 30 cm. Altura: 50 cm.</p>
+            <p>• Efecto: inmovilización por un turno.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Onda Sísmica de Choque [30mn]</h4>
+            <p>Libera una vibración concéntrica que agrieta la superficie del suelo.</p>
+            <p>• Rango: radio de 8 m. Grietas: 10 cm de grosor.</p>
+            <p>• Efecto: desequilibrio en el área cercana.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Bastión de Roca Sólida [25mn]</h4>
+            <p>Levanta una barricada curva de piedra gruesa equipada con ranuras defensivas.</p>
+            <p>• Rango: 4 m. Grosor: 40 cm. Altura: 2.2 m.</p>
+            <p>• Efecto: cobertura frontal de media potencia.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Excavación Rápida de Túnel [30mn]</h4>
+            <p>Suaviza temporalmente la densidad de la tierra para abrir un pasadizo subterráneo.</p>
+            <p>• Desplazamiento: 6 m. Diámetro: 1 m. Altura: 1.5 m.</p>
+            <p>• Efecto: flanqueo o escape táctico.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Embestida de Pilar Desplazado [30mn]</h4>
+            <p>Propulsa una columna de piedra horizontal contra un objetivo.</p>
+            <p>• Rango: 15 m. Grosor: 80 cm. Altura: 80 cm.</p>
+            <p>• Efecto: impacto contundente y derribo.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Escudo Cilíndrico Perimetral [25mn]</h4>
+            <p>Levanta un muro circular de piedra que protege en todas las direcciones.</p>
+            <p>• Rango: radio de 2 m. Grosor: 30 cm. Altura: 2 m.</p>
+            <p>• Efecto: defensa contra emboscadas.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Proyectil de Roca Perforante [25mn]</h4>
+            <p>Lanza un proyectil rocoso con forma de dardo compacto.</p>
+            <p>• Rango: 20 m. Grosor: 25 cm. Altura: 25 cm.</p>
+            <p>• Efecto: atraviesa defensas ligeras.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Columna de Presión Telúrica [30mn]</h4>
+            <p>Hace surgir una columna de tierra y rocas desde el suelo.</p>
+            <p>• Rango: 15 m. Grosor: 60 cm. Altura: 4 m.</p>
+            <p>• Efecto: elevación y gran impacto.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Látigo de Raíces Petrificadas [25mn]</h4>
+            <p>Materializa un haz flexible de madera mineralizada para azotar o atrapar.</p>
+            <p>• Rango: 6 m. Grosor: 12 cm. Extensión: 6 m.</p>
+            <p>• Efecto: sujeción y fricción mineral.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Lámina de Deslizamiento Rocoso [25mn]</h4>
+            <p>Cubre el suelo con una capa de escombros rodantes que reducen la tracción.</p>
+            <p>• Área: 5 × 5 m. Grosor: 10 cm.</p>
+            <p>• Efecto: pérdida de estabilidad del rival.</p>
+        </div>
+
+        <!-- RANGO B -->
+        <h3>🪨 RANGO B</h3>
+
+        <div class="habilidad-item">
+            <h4>Bastión de la Fortaleza Inquebrantable [40mn]</h4>
+            <p>Erige muros de piedra entrelazada que cubren múltiples ángulos defensivos.</p>
+            <p>• Rango: 5 m. Grosor: 60 cm. Altura: 3 m.</p>
+            <p>• Efecto: barrera contra ráfagas pesadas.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Dominio del Suelo Rocoso [50mn]</h4>
+            <p>Transforma la geografía del campo en un terreno completamente pedregoso.</p>
+            <p>• Rango: radio de 25 m. Topografía completa.</p>
+            <p>• Efecto: optimización de afinidad y reducción de costo.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Prisión de Esferas Minerales [40mn]</h4>
+            <p>Encierra al adversario dentro de una estructura esférica de piedra maciza.</p>
+            <p>• Rango: 18 m. Grosor: 40 cm. Diámetro: 2.5 m.</p>
+            <p>• Efecto: aislamiento total por un turno.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Encarnación de Gólem Menor [45mn]</h4>
+            <p>Modela una entidad autómata de piedra y tierra con voluntad rudimentaria.</p>
+            <p>• Convocatoria: 3 m. Complexión: 1 m. Altura: 2.1 m.</p>
+            <p>• Efecto: absorción de impactos y distracción.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Muralla Cilíndrica de Asedio [40mn]</h4>
+            <p>Levanta una torre defensiva cerrada alrededor del usuario.</p>
+            <p>• Rango: radio de 4 m. Grosor: 80 cm. Altura: 4 m.</p>
+            <p>• Efecto: refugio contra magias de área.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Misil de Propulsión Telúrica [45mn]</h4>
+            <p>Dispara un bloque aerodinámico de roca que puede transportar al usuario o impactar.</p>
+            <p>• Rango: 25 m. Grosor: 1.5 m. Altura: 1.5 m.</p>
+            <p>• Efecto: desplazamiento o impacto contundente.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Surgimiento de Picos Aplastantes [40mn]</h4>
+            <p>Hace converger múltiples formaciones de piedra desde los laterales.</p>
+            <p>• Rango: 15 m. Grosor: 50 cm por pico. Altura: 3.5 m.</p>
+            <p>• Efecto: compresión del objetivo.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Cápsula de Confinamiento Mineral [40mn]</h4>
+            <p>Atrapa al contrincante en una caja de contención suspendida o sobre el suelo.</p>
+            <p>• Rango: 16 m. Grosor: 35 cm. Altura: 2 m.</p>
+            <p>• Efecto: neutralización de acciones por un turno.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Cuchillas de Alta Densidad Rocosa [35mn]</h4>
+            <p>Dispara proyectiles curvos de piedra hipercomprimida.</p>
+            <p>• Rango: 22 m. Grosor: 10 cm. Ancho: 80 cm.</p>
+            <p>• Efecto: deterioro de armaduras y barricadas.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Remolino de Hundimiento Subterráneo [40mn]</h4>
+            <p>Provoca un colapso en espiral en el subsuelo bajo el rival.</p>
+            <p>• Rango: 20 m. Diámetro: 3 m. Profundidad: 3 m.</p>
+            <p>• Efecto: succión e impedimento de huida.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Manto de Placas de Obsidiana [35mn]</h4>
+            <p>Reviste el cuerpo con una armadura flexible de rocas y minerales oscuros.</p>
+            <p>• Rango: personal. Grosor: 4 cm. Cobertura: cuerpo completo.</p>
+            <p>• Efecto: amortiguación del 50% del daño físico.</p>
+        </div>
+
+        <!-- RANGO A -->
+        <h3>🪨 RANGO A</h3>
+
+        <div class="habilidad-item">
+            <h4>Gran Avalancha Devastadora [75mn]</h4>
+            <p>Convoca un derrumbe masivo de rocas y tierra que transforma el terreno a su paso.</p>
+            <p>• Rango: 60 m. Altura frontal: 8 m.</p>
+            <p>• Efecto: modificación del terreno y sepultamiento de estructuras.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Taladros de Presión Mineral [70mn]</h4>
+            <p>Genera múltiples ejes rocosos en rotación espiral.</p>
+            <p>• Rango: 45 m. Diámetro: 1 m. Longitud: 4 m.</p>
+            <p>• Efecto: perforación de superficies resistentes.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Invocación del Titán de Piedra [80mn]</h4>
+            <p>Materializa una bestia colosal de roca pura con fuerza autónoma.</p>
+            <p>• Invocación: 10 m. Complexión: 3 m. Altura: 6 m.</p>
+            <p>• Efecto: ruptura de formaciones y gran capacidad de defensa.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Duplicación por Estratos (Clon de Roca) [15mn por clon]</h4>
+            <p>Genera un doble compuesto de arcilla compacta y piedra.</p>
+            <p>• Creación: 2 m. Complexión humana. Altura igual al usuario.</p>
+            <p>• Efecto: absorción de impactos y confusión.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Espejo de Reflejo Mineral [75mn]</h4>
+            <p>Crea una superficie de cuarzo o piedra reflectante de energía.</p>
+            <p>• Rango: 3 m al frente. Grosor: 30 cm. Altura: 3 m.</p>
+            <p>• Efecto: devolución de ataques en fragmentos de energía.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Núcleo de Compresión Telúrica [70mn]</h4>
+            <p>Concentra grandes volúmenes de minerales en un núcleo reducido.</p>
+            <p>• Rango: 50 m. Diámetro: 2 m. Altura: 2 m.</p>
+            <p>• Efecto: fractura de estructuras de gran tamaño.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Sable de Presión Decapitador [75mn]</h4>
+            <p>Condensa una hoja de piedra hipercomprimida en la palma.</p>
+            <p>• Rango: cuerpo a cuerpo, extensión de 2 m. Grosor: 2 cm. Longitud: 1.8 m.</p>
+            <p>• Efecto: corte de roca y metal pesado.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Dragón Serpentino de Piedra [55mn]</h4>
+            <p>Moldea un flujo rocoso con forma de serpiente colosal rastreadora.</p>
+            <p>• Rango: 40 m. Grosor: 1.5 m. Longitud: 15 m.</p>
+            <p>• Efecto: persecución y detonación mineral.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Espejismo de Polvareda: Refracción Óptica [50mn]</h4>
+            <p>Descompone la luz mediante micropartículas de polvo en suspensión.</p>
+            <p>• Rango: radio de 15 m. Altura: 4 m.</p>
+            <p>• Efecto: señuelos visuales y ocultamiento.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Aguja Perforante de Cuarzo [50mn]</h4>
+            <p>Comprime una estaca de cuarzo en forma de lanza mágica.</p>
+            <p>• Rango: 70 m. Grosor: 15 cm. Longitud: 3 m.</p>
+            <p>• Efecto: perforación de armaduras pesadas.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Pulso Telúrico Omnidireccional [45mn]</h4>
+            <p>Libera una onda expansiva de roca pulverizada en todas las direcciones.</p>
+            <p>• Rango: radio de 12 m. Altura: 2.5 m.</p>
+            <p>• Efecto: disipación de gases y repulsión.</p>
+        </div>
+
+        <!-- RANGO S -->
+        <h3>🪨 RANGO S</h3>
+
+        <div class="habilidad-item">
+            <h4>Lámina Cortante del Subsuelo [100mn]</h4>
+            <p>Envía una onda rocosa a ras de suelo con precisión subterránea.</p>
+            <p>• Rango: 80 m. Grosor: 40 cm. Profundidad: 2 m.</p>
+            <p>• Efecto: fractura de cimientos y superficies.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Lluvia de Estacas Perforantes [110mn]</h4>
+            <p>Suspende una masa de roca que cae en forma de pilares gigantes.</p>
+            <p>• Altura de alcance: 90 m. Grosor: 1.2 m por pilar. Altura: 6 m.</p>
+            <p>• Efecto: presión sobre defensas de gran resistencia.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Coloso de la Montaña [130mn]</h4>
+            <p>Manifiesta una entidad rocosa gigantesca de volumen colosal.</p>
+            <p>• Invocación: 20 m. Complexión: 7 m. Altura: 15 m.</p>
+            <p>• Efecto: absorción de magia y aumento de masa.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Terremoto Cataclísmico [125mn]</h4>
+            <p>Desata una falla tectónica mágica que transforma el terreno.</p>
+            <p>• Rango: radio de 150 m. Afectación: terreno completo.</p>
+            <p>• Efecto: destrucción y rediseño topográfico.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Cúpula de Obsidiana Absoluta [140mn]</h4>
+            <p>Crea una masa de roca volcánica transformada en una cúpula de gran resistencia.</p>
+            <p>• Rango: radio de 10 m. Grosor: 1.5 m. Altura: 8 m.</p>
+            <p>• Efecto: aislamiento absoluto del rival.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Danza del Vórtice Telúrico [150mn]</h4>
+            <p>El usuario se integra al centro de una cúpula móvil de escombros en órbita.</p>
+            <p>• Radio orbital: 8 m. Grosor: 1 m. Altura: 5 m.</p>
+            <p>• Efecto: ofensiva y defensa simultáneas.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Marea del Dragón Primigenio de Piedra [160mn]</h4>
+            <p>Convoca una avalancha titánica que transforma grandes extensiones del terreno.</p>
+            <p>• Rango: 200 m. Grosor: 10 m. Altura: 12 m.</p>
+            <p>• Efecto: sepultamiento y presión extrema.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Domo de Inversión Gravitacional Telúrica [85mn]</h4>
+            <p>Crea un campo esférico donde las corrientes de piedra alteran la inercia externa.</p>
+            <p>• Rango: radio de 15 m. Altura: 15 m.</p>
+            <p>• Efecto: anulación cinética de proyectiles durante 2 posts.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Cataclismo del Crisol Rocoso [90mn]</h4>
+            <p>Invoca muros gigantescos que avanzan transformando el terreno.</p>
+            <p>• Rango: avance de 50 m. Grosor: 3 m. Altura: 10 m.</p>
+            <p>• Efecto: compresión y destrucción de fortalezas.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Gravedad Mineral de Fosa [75mn]</h4>
+            <p>Satura el aire con micropartículas de roca pesada en un radio determinado.</p>
+            <p>• Rango: radio de 15 m. Altura: 6 m.</p>
+            <p>• Efecto: reducción de velocidad a la mitad.</p>
+        </div>
+
+        <!-- RANGO SS -->
+        <h3>🪨 RANGO SS</h3>
+
+        <div class="habilidad-item">
+            <h4>Cordillera Suspendida en el Firmamento [130mn]</h4>
+            <p>Eleva toneladas de roca y tierra, bloqueando la luz solar.</p>
+            <p>• Rango: 300 m de altura. Grosor: 40 m. Altura flotante: 50 m.</p>
+            <p>• Efecto: alteración del entorno durante 3 posts.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Juicio del Titán: Rayo de Núcleo Cero [125mn]</h4>
+            <p>Dispara un haz mágico de plasma mineral ultracondensado.</p>
+            <p>• Rango: 500 m (mapa completo). Grosor: 2 m. Ancho: 2 m.</p>
+            <p>• Efecto: trituración de defensas definitivas.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Colapso del Núcleo Tectónico [120mn]</h4>
+            <p>Genera una implosión de presión telúrica en un radio de 40 metros.</p>
+            <p>• Rango: radio de 40 m. Cráter: 20 m de altura.</p>
+            <p>• Efecto: succión, fragmentación y detonación mineral.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Santuario de los Monolitos: Inmunidad Absoluta [140mn]</h4>
+            <p>Crea un campo protector que sella el espacio con escudos de cristal.</p>
+            <p>• Rango: radio de 5 m. Grosor: 2 m. Altura: 5 m.</p>
+            <p>• Efecto: disolución de ataques elementales durante 1 post.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FICHA MAGIA DE AGUA -->
+<section id="vista-agua" class="vista">
+
+    <button class="boton-volver" onclick="mostrarSeccion('elementos')">
+        ← Volver a Elementos
+    </button>
+
+    <div class="titulo-raza">
+        <h2>🌊 MAGIA DE AGUA</h2>
+        <p>Reikai — Naturaleza y Rangos</p>
+        <span class="etiqueta">ARCHIVO ELEMENTAL</span>
+    </div>
+
+    <div class="contenido-ficha">
+
+        <h3>Naturaleza</h3>
+        <p>
+            La Magia de Agua proviene principalmente de los magos de Reikai.
+            Se especializa en manipular fluidos o convertir maná en masas
+            de líquido para controlar el terreno y neutralizar al rival.
+        </p>
+
+        <h3>Afinidades</h3>
+        <p>
+            Posee ventaja sobre el Fuego, al poder sofocarlo, y debilidad
+            ante la Tierra, que absorbe sus corrientes. Puede refinarse
+            a estilo hielo exclusivamente para los magos santos de dicho elemento.
+        </p>
+
+        <!-- RANGO D -->
+        <h3>🌊 RANGO D</h3>
+
+        <div class="habilidad-item">
+            <h4>Vórtice de Convergencia [15mn]</h4>
+            <p>Genera una espiral de maná acuático que expulsa una ráfaga fluida para desestabilizar la postura del rival.</p>
+            <p>• Rango: 4 m. Grosor: 50 cm. Altura: 1 m.</p>
+            <p>• Efecto: desestabiliza la postura a corta distancia.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Corriente Abisal Desplazada [15mn]</h4>
+            <p>Forma una corriente fluida y sinuosa que persigue al objetivo para aprisionar extremidades.</p>
+            <p>• Rango: 10 m. Grosor: 20 cm. Diámetro: 20 cm.</p>
+            <p>• Efecto: arrastra y aprisiona al rival.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Látigo de Maná Fluido [20mn]</h4>
+            <p>Materializa un haz de agua densa y flexible desde la mano para golpear y azotar.</p>
+            <p>• Rango: 6 m. Grosor: 8 cm. Extensión: 6 m.</p>
+            <p>• Efecto: inmoviliza por 1 turno y conduce descargas.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Impulso de Presión Menor [15mn]</h4>
+            <p>Libera un chorro focalizado de agua comprimida desde la mano para desplazar al objetivo.</p>
+            <p>• Rango: 8 m. Grosor: 15 cm. Altura: 15 cm.</p>
+            <p>• Efecto: desplazamiento e impacto leve.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Manto de Refracción Líquida [10mn]</h4>
+            <p>Mimetiza la silueta del usuario con la humedad del ambiente o charcos cercanos.</p>
+            <p>• Rango: personal. Cobertura corporal completa.</p>
+            <p>• Efecto: invisibilidad visual temporal.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Manantial Arcano Básico [10mn]</h4>
+            <p>Manifiesta un flujo de agua puro y constante desde las palmas de las manos.</p>
+            <p>• Rango: 2 m. Grosor: 30 cm. Altura: 1 m.</p>
+            <p>• Efecto: extingue fuego pequeño o produce un impacto superficial.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Esfera de Concusión [15mn]</h4>
+            <p>Lanza un proyectil esférico de fluido altamente comprimido para hostigar a media distancia.</p>
+            <p>• Rango: 14 m. Diámetro: 30 cm.</p>
+            <p>• Efecto: hostiga y desvía proyectiles enemigos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Proyección Condensada: Orbe Cinético [15mn]</h4>
+            <p>Reúne humedad ambiental en un núcleo compacto proyectado en línea recta.</p>
+            <p>• Rango: 16 m. Grosor: 15 cm. Altura: 15 cm.</p>
+            <p>• Efecto: rompe guardias rápidas y desestabiliza.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Sello Purificador: Fluido Vital [15mn]</h4>
+            <p>Emite un pulso interno de maná acuático a través de los canales circulatorios del cuerpo.</p>
+            <p>• Rango: contacto. Aplicación interna corporal.</p>
+            <p>• Efecto: diluye toxinas y venenos leves.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Vaho de Dispersión [20mn]</h4>
+            <p>Expulsa una densa bruma fría en un radio corto para romper la línea de visión.</p>
+            <p>• Rango: radio de 4 m. Altura: 2.5 m.</p>
+            <p>• Efecto: enmascara movimientos tácticos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Adhesión Capilar: Sostén Líquido [15mn]</h4>
+            <p>Crea una película de tensión superficial en las suelas de los pies del usuario.</p>
+            <p>• Rango: personal. Grosor: 2 mm.</p>
+            <p>• Efecto: permite caminar en superficies verticales.</p>
+        </div>
+
+        <!-- RANGO C -->
+        <h3>🌊 RANGO C</h3>
+
+        <div class="habilidad-item">
+            <h4>Enjambre de Cuchillas Líquidas [25mn]</h4>
+            <p>Fragmenta una masa acuática en múltiples filamentos lanzados en abanico.</p>
+            <p>• Rango: 15 m. Grosor: 5 cm por cuchilla. Ancho: 50 cm.</p>
+            <p>• Efecto: perfora y desgasta defensas.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Manifiesto de Cuenca y Estanque [25mn - 15mn por turno]</h4>
+            <p>Reorganiza el sustrato para brotar un yacimiento de agua permanente en el terreno.</p>
+            <p>• Rango: radio de 6 m. Profundidad: 1 m.</p>
+            <p>• Efecto: cambia la geografía a favor del usuario.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Ciclón de Rápidos [30mn]</h4>
+            <p>Convoca un vórtice rotatorio de alta velocidad para sofocar incendios e interactuar con vientos.</p>
+            <p>• Rango: 12 m. Diámetro: 1.5 m. Altura: 3 m.</p>
+            <p>• Efecto: sofoca fuego y manipula corrientes.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Cieno Adhesivo de Confinamiento [25mn]</h4>
+            <p>Dispersa un líquido denso y viscoso adherente en el suelo frente al rival.</p>
+            <p>• Rango: 10 m. Grosor: 10 cm.</p>
+            <p>• Efecto: inmoviliza extremidades o pies.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Extracción Atmosférica [30mn]</h4>
+            <p>Extrae vapor del aire y humedad subterránea del terreno para habilitar combate sin fuentes.</p>
+            <p>• Rango: radio de 20 m. Altura atmosférica: 5 m.</p>
+            <p>• Efecto: recarga de maná hídrico y habilita fuentes.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Embestida del Torrente Hidráulico [30mn]</h4>
+            <p>Dispara una masa de agua a presión en línea recta.</p>
+            <p>• Rango: 20 m. Grosor: 2 m. Altura: 2 m.</p>
+            <p>• Efecto: arrastra al enemigo y rompe obstáculos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Vórtice de Contención Dispersor [25mn]</h4>
+            <p>Levanta una barrera circular giratoria de agua que absorbe impactos frontales.</p>
+            <p>• Rango: 3 m. Grosor: 40 cm. Altura: 2.2 m.</p>
+            <p>• Efecto: escudo dispersor contra proyectiles o combate cercano.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Escudo de Corriente Helicoidal [25mn]</h4>
+            <p>Materializa un disco de agua en rotación constante para desviar energía cinética.</p>
+            <p>• Rango: 2 m. Grosor: 25 cm. Diámetro: 1.5 m.</p>
+            <p>• Efecto: intercepta y desvía golpes o hechizos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Columna de Presión Lineal [30mn]</h4>
+            <p>Propulsa un haz acuático comprimido a media distancia con gran fuerza de impacto.</p>
+            <p>• Rango: 18 m. Grosor: 40 cm. Altura: 40 cm.</p>
+            <p>• Efecto: empuja al rival contra estructuras.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Lazo de Alta Tensión Líquida [25mn]</h4>
+            <p>Crea un cable de agua presurizada de gran longitud para atrapar o golpear.</p>
+            <p>• Rango: 12 m. Grosor: 6 cm. Extensión: 12 m.</p>
+            <p>• Efecto: atrapa armas e inmoviliza por fricción.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Lámina Deslizante: Reducción de Fricción [25mn]</h4>
+            <p>Cubre el suelo circundante con una delgada lámina líquida para reducir la tracción.</p>
+            <p>• Área: 6 × 6 m. Grosor: 2 cm.</p>
+            <p>• Efecto: pérdida de estabilidad del rival.</p>
+        </div>
+
+        <!-- RANGO B -->
+        <h3>🌊 RANGO B</h3>
+
+        <div class="habilidad-item">
+            <h4>Muro Defensivo de Marea [40mn]</h4>
+            <p>Erige un frente de agua densa y curvada que cubre múltiples ángulos defensivos.</p>
+            <p>• Rango: 5 m. Grosor: 80 cm. Altura: 3.5 m.</p>
+            <p>• Efecto: barrera protectora contra ataques múltiples.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Inundación del Dominio de Batalla [50mn]</h4>
+            <p>Inunda una vasta superficie circundante liberando un caudal masivo de agua.</p>
+            <p>• Rango: radio de 30 m. Manto hídrico: 20 cm.</p>
+            <p>• Efecto: optimiza afinidad y reduce un 30% el coste de maná futuro.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Esfera de Presión Absoluta [40mn]</h4>
+            <p>Encierra al adversario en una prisión esférica de maná líquido presurizado.</p>
+            <p>• Rango: 15 m. Grosor: 50 cm. Diámetro: 2.5 m.</p>
+            <p>• Efecto: restringe movimientos durante un turno.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Encarnación de Bestias Arcanas [45mn]</h4>
+            <p>Modela múltiples entidades acuáticas con forma de bestias de ataque autónomo.</p>
+            <p>• Invocación: 12 m. Complexión: 1 m. Altura: 2 m por bestia.</p>
+            <p>• Efecto: acosan y restringen el movimiento.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Bastión Circular de Confluencia [40mn]</h4>
+            <p>Levanta una muralla cilíndrica de agua ascendente en todo el perímetro.</p>
+            <p>• Rango: radio de 4 m. Grosor: 60 cm. Altura: 4 m.</p>
+            <p>• Efecto: defensa frente a magias y ataques físicos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Misil de Propulsión Líquida [45mn]</h4>
+            <p>Dispara una masa fluida aerodinámica que colisiona o transporta al usuario.</p>
+            <p>• Rango: 25 m. Grosor: 1.2 m. Altura: 1.2 m.</p>
+            <p>• Efecto: impacto o desplazamiento rápido.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Géiser de Aniquilación [40mn]</h4>
+            <p>Hace estallar un chorro vertical de agua a presión desde el suelo.</p>
+            <p>• Rango: 15 m. Diámetro: 80 cm. Altura: 6 m.</p>
+            <p>• Efecto: eleva al oponente mediante un impacto contundente.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Cápsula de Confinamiento Hidráulico [40mn]</h4>
+            <p>Atrapa al contrincante en una burbuja de maná líquido suspendida en el aire.</p>
+            <p>• Rango: 14 m. Grosor: 30 cm. Diámetro: 2 m.</p>
+            <p>• Efecto: suspende e inmoviliza por 1 turno completo.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Cuchillas de Alta Densidad [35mn]</h4>
+            <p>Dispara proyectiles en media luna altamente comprimidos.</p>
+            <p>• Rango: 20 m. Grosor: 8 cm. Ancho: 1 m.</p>
+            <p>• Efecto: deteriora madera, estructuras y armaduras ligeras.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Remolino de Resaca Subterránea [40mn]</h4>
+            <p>Provoca succión en el subsuelo mediante corrientes ocultas en espiral.</p>
+            <p>• Rango: 18 m. Diámetro: 3 m. Profundidad: 3 m.</p>
+            <p>• Efecto: altera el equilibrio e impide la huida.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Manto Gelatinoso de Absorción [35mn]</h4>
+            <p>Reviste el cuerpo con una capa fluida semidensa y elástica.</p>
+            <p>• Rango: personal. Grosor: 5 cm. Cobertura corporal total.</p>
+            <p>• Efecto: amortigua el 50% del impacto físico contundente durante 1 post.</p>
+        </div>
+
+        <!-- RANGO A -->
+        <h3>🌊 RANGO A</h3>
+
+        <div class="habilidad-item">
+            <h4>Gran Marea Devastadora [75mn]</h4>
+            <p>Convoca un muro de agua masivo que avanza transformando el terreno.</p>
+            <p>• Rango: 50 m. Grosor: 4 m. Altura frontal: 7 m.</p>
+            <p>• Efecto: arrastra y desplaza al objetivo.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Taladros de Presión Circular [70mn]</h4>
+            <p>Genera múltiples ejes acuáticos en rotación de 360 grados convertidos en proyectiles.</p>
+            <p>• Rango: 40 m. Diámetro: 80 cm. Longitud: 3.5 m.</p>
+            <p>• Efecto: presión hidráulica de gran potencia.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Invocación del Dragón Torrencial [80mn]</h4>
+            <p>Materializa una bestia dracónica de agua pura con fuerza autónoma.</p>
+            <p>• Invocación: 25 m. Grosor: 2.5 m. Longitud: 12 m.</p>
+            <p>• Efecto: embestida de gran fuerza.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Duplicación por Refracción (Clon de Fluido) [15mn por clon]</h4>
+            <p>Genera un doble de maná líquido y condensación.</p>
+            <p>• Creación: 3 m. Complexión humana. Altura igual al usuario.</p>
+            <p>• Efecto: confunde y absorbe ataques, disipándose al recibir un impacto.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Espejo de Reflejo Espectral [75mn]</h4>
+            <p>Crea una superficie acuática reflectante de energía enemiga.</p>
+            <p>• Rango: 4 m al frente. Grosor: 20 cm. Altura: 3 m.</p>
+            <p>• Efecto: absorbe un ataque rival y devuelve una réplica durante 2 turnos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Núcleo de Compresión Extrema [70mn]</h4>
+            <p>Concentra volúmenes masivos de agua en una esfera reducida y veloz.</p>
+            <p>• Rango: 45 m. Diámetro: 1.8 m.</p>
+            <p>• Efecto: derriba estructuras de gran tamaño al impactar.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Sable de Presión Decapitador [75mn]</h4>
+            <p>Condensa un haz de agua presurizado en la palma de la mano.</p>
+            <p>• Rango: cuerpo a cuerpo. Extensión: 2 m. Grosor: 1.5 cm. Longitud: 1.7 m.</p>
+            <p>• Efecto: corta roca sólida y metal mediante presión mágica.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Dragón Serpentino de Maná [55mn]</h4>
+            <p>Moldea un flujo hidráulico con forma de serpiente rastreadora.</p>
+            <p>• Rango: 35 m. Grosor: 1 m. Longitud: 10 m.</p>
+            <p>• Efecto: persecución y detonación al impactar.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Espejismo de Vapor: Refracción Óptica [50mn]</h4>
+            <p>Descompone la luz mediante micropartículas de vapor caliente.</p>
+            <p>• Rango: radio de 15 m. Altura: 4 m.</p>
+            <p>• Efecto: genera señuelos visuales y puntos ciegos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Aguja Perforante de Plasma Líquido [50mn]</h4>
+            <p>Comprime un chorro de agua en una corriente concentrada de gran velocidad.</p>
+            <p>• Rango: 60 m. Grosor: 2 cm. Longitud: 2.5 m.</p>
+            <p>• Efecto: atraviesa armaduras pesadas y escudos compactos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Pulso Hidráulico Omnidireccional [45mn]</h4>
+            <p>Libera una onda expansiva de agua en un radio perimetral amplio.</p>
+            <p>• Rango: radio de 12 m. Altura: 2.5 m.</p>
+            <p>• Efecto: limpia sustancias, disipa gases y aleja enemigos.</p>
+        </div>
+
+        <!-- RANGO S -->
+        <h3>🌊 RANGO S</h3>
+
+        <div class="habilidad-item">
+            <h4>Lámina Cortante del Subsuelo [100mn]</h4>
+            <p>Envía una onda de corte acuática a ras de suelo con precisión subterránea.</p>
+            <p>• Rango: 75 m. Grosor: 30 cm. Profundidad: 1.5 m.</p>
+            <p>• Efecto: fractura roca y cimientos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Lluvia de Proyectiles Perforantes [110mn]</h4>
+            <p>Suspende una masa de agua que cae en forma de estacas acuáticas.</p>
+            <p>• Altura de alcance: 80 m. Grosor: 1 m por proyectil. Altura: 5 m.</p>
+            <p>• Efecto: presión sobre defensas; los proyectiles se reforman al ser disipados.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Coloso del Abismo [130mn]</h4>
+            <p>Manifiesta una entidad marina gigantesca de volumen colosal en el campo.</p>
+            <p>• Invocación: 25 m. Complexión: 6 m. Altura: 14 m.</p>
+            <p>• Efecto: absorbe magia para incrementar tamaño y potencia.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Tsunami Cataclísmico [125mn]</h4>
+            <p>Desata una ola colosal formada por múltiples corrientes masivas.</p>
+            <p>• Rango: 140 m. Grosor: 8 m. Altura frontal: 12 m.</p>
+            <p>• Efecto: transforma la topografía regional.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Cúpula Marina de Confinamiento [140mn]</h4>
+            <p>Crea una masa de agua descomunal transformada en una cúpula de aislamiento.</p>
+            <p>• Rango: radio de 12 m. Grosor: 1.2 m. Altura: 9 m.</p>
+            <p>• Efecto: atrapa al enemigo en un entorno marino artificial.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Danza del Vórtice Letal [150mn]</h4>
+            <p>El usuario se integra al centro de una cúpula móvil de corrientes rotatorias.</p>
+            <p>• Rango: radio orbital de 7 m. Grosor: 90 cm. Altura: 5 m.</p>
+            <p>• Efecto: ofensiva y defensa simultáneas.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Marea del Dragón Primigenio [160mn]</h4>
+            <p>Convoca una marea titánica que transforma la topografía regional.</p>
+            <p>• Rango: 180 m. Grosor: 9 m. Altura: 11 m.</p>
+            <p>• Efecto: cubre el campo bajo una presión hídrica extrema.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Domo de Inversión Cinética [85mn]</h4>
+            <p>Crea un campo esférico de agua pura donde las corrientes alteran la inercia externa.</p>
+            <p>• Rango: radio de 14 m. Altura: 14 m.</p>
+            <p>• Efecto: anula la inercia de proyectiles de rango A o inferior durante 2 posts.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Maremoto del Crisol Aplastante [90mn]</h4>
+            <p>Invoca una ola gigante que avanza con gran fuerza.</p>
+            <p>• Rango: 45 m. Grosor frontal: 2.5 m. Altura: 10 m.</p>
+            <p>• Efecto: transforma fortificaciones y desplaza obstáculos.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Gravedad Hidráulica de Fosa [75mn]</h4>
+            <p>Satura el aire con micropartículas de agua pesada en un área delimitada.</p>
+            <p>• Rango: radio de 15 m. Altura: 6 m.</p>
+            <p>• Efecto: reduce la velocidad a la mitad.</p>
+        </div>
+
+        <!-- RANGO SS -->
+        <h3>🌊 RANGO SS</h3>
+
+        <div class="habilidad-item">
+            <h4>Océano Suspendido en el Firmamento [130mn]</h4>
+            <p>Eleva toneladas de agua y crea un entorno subacuático suspendido.</p>
+            <p>• Altura de alcance: 250 m. Grosor: 35 m. Altura flotante: 40 m.</p>
+            <p>• Efecto: convierte el terreno en entorno subacuático durante 3 posts.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Juicio del Leviatán: Torrente Cero [125mn]</h4>
+            <p>Dispara un rayo de plasma líquido ultracondensado a través del mapa.</p>
+            <p>• Rango: 500 m (mapa completo). Grosor: 1.8 m. Ancho: 1.8 m.</p>
+            <p>• Efecto: altera defensas y terreno mediante presión extrema.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Colapso del Núcleo Marítimo [120mn]</h4>
+            <p>Genera una implosión de presión hídrica en un radio amplio de combate.</p>
+            <p>• Rango: radio de 40 m. Cráter hídrico: 18 m.</p>
+            <p>• Efecto: succión, compresión y detonación mágica.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <h4>Santuario de las Mareas: Inmunidad Absoluta [140mn]</h4>
+            <p>Crea un campo protector que sella el espacio y disuelve ataques elementales.</p>
+            <p>• Rango: radio de 5 m. Grosor: 1.5 m. Altura: 5 m.</p>
+            <p>• Efecto: disuelve ataques de rango A o inferior durante 1 post.</p>
+        </div>
+
+    </div>
+</section>
+<!-- FICHA MAGIA DE ILUSIÓN -->
+<section id="vista-ilusion" class="vista">
+
+    <button class="boton-volver" onclick="mostrarSeccion('elementos')">
+        ← Volver al catálogo de elementos
+    </button>
+
+    <div class="titulo-raza">
+        <h2>MAGIA DE ILUSIÓN</h2>
+        <p>Naturaleza, Condiciones y Rangos</p>
+        <span class="etiqueta">MIRAGE</span>
+    </div>
+
+    <div class="descripcion-elemental">
+        <h3>🔮 Naturaleza de Mirage</h3>
+        <p>
+            La Magia de Ilusión proviene de Mirage. No actúa de forma
+            automática: requiere un vínculo sensorial obligatorio para
+            que el engaño penetre en la psique del rival.
+        </p>
+    </div>
+
+    <div class="descripcion-elemental">
+        <h3>Requisitos y vínculos mentales</h3>
+        <p><strong>1. Contacto Visual Directo:</strong> El usuario y el adversario deben cruzar las miradas de forma directa. La conexión ocular permite transmitir el maná ilusorio. Si el oponente desvía la mirada a tiempo, la ilusión no podrá penetrar.</p>
+
+        <p><strong>2. Punto de Foco o Concentración de Maná:</strong> El usuario expone un estímulo físico preciso, como un dedo brillante, un arma o un objeto en movimiento. Cuando el enemigo fija la vista en ese punto, se establece el canal de transmisión.</p>
+
+        <p><strong>3. Anclaje Auditivo o de Resonancia:</strong> El oponente debe escuchar claramente una vocalización, un chasquido o un tono rítmico. La vibración sonora permite alterar temporalmente su percepción espacial.</p>
+
+        <p><strong>4. Conexión por Residuo Táctil o Rastro de Maná:</strong> Requiere un roce superficial previo. El maná del usuario deja un rastro imperceptible que sirve como disparador del engaño sensorial.</p>
+    </div>
+
+    <div class="titulo-raza">
+        <h3>HECHIZOS</h3>
+        <span class="etiqueta">ARCHIVO DE HABILIDADES</span>
+    </div>
+
+    <!-- RANGO D -->
+    <h3 class="rango-titulo">🔮 RANGO D</h3>
+
+    <div class="habilidad-item">
+        <h4>Espejismo Menor: Sombra Proyectada</h4>
+        <p>Coste: 15 mn</p>
+        <p>Desplaza ligeramente la silueta del usuario para confundir la trayectoria de un ataque.</p>
+        <p><strong>Requisito:</strong> Contacto visual directo u observación del movimiento.</p>
+        <p><strong>Rango:</strong> 5 m; silueta ilusoria de altura corporal.</p>
+        <p><strong>Efecto:</strong> Desvía la precisión del ataque básico inicial del rival.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Susurro Fantasmal</h4>
+        <p>Coste: 10 mn</p>
+        <p>Proyecta un sonido ilusorio a corta distancia para simular ruidos en direcciones falsas.</p>
+        <p><strong>Requisito:</strong> Anclaje auditivo; escuchar el eco o chasquido inicial.</p>
+        <p><strong>Rango:</strong> 10 m; foco sonoro a altura auditiva ambiental.</p>
+        <p><strong>Efecto:</strong> Desorienta la atención auditiva del adversario.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Velo de Bruma Visual</h4>
+        <p>Coste: 15 mn</p>
+        <p>Crea una distorsión ligera en el aire que difumina los contornos y detalles del usuario.</p>
+        <p><strong>Requisito:</strong> Observación directa del lanzador.</p>
+        <p><strong>Rango:</strong> Alcance personal; campo refractario de altura corporal.</p>
+        <p><strong>Efecto:</strong> Dificulta la focalización clara de la posición a media distancia.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Falsa Pisada: Eco de Movimiento</h4>
+        <p>Coste: 15 mn</p>
+        <p>Genera el eco ilusorio de pasos falsos alrededor del entorno para enmascarar la ubicación.</p>
+        <p><strong>Requisito:</strong> Anclaje auditivo o percepción espacial del entorno.</p>
+        <p><strong>Rango:</strong> Radio de 6 m; onda ilusoria a ras de suelo.</p>
+        <p><strong>Efecto:</strong> Confunde el origen de los desplazamientos del usuario.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Destello Cognitivo Mínimo</h4>
+        <p>Coste: 10 mn</p>
+        <p>Produce un chispazo lumínico ilusorio frente a los ojos del rival.</p>
+        <p><strong>Requisito:</strong> Mirar directamente el punto de luz generado en el aire.</p>
+        <p><strong>Rango:</strong> 4 m; destello a la altura del rostro.</p>
+        <p><strong>Efecto:</strong> Interrumpe momentáneamente la visión directa.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Reflejo Superficial</h4>
+        <p>Coste: 15 mn</p>
+        <p>Duplica de forma estática la apariencia del usuario sobre una superficie plana cercana.</p>
+        <p><strong>Requisito:</strong> Que el rival mire la superficie reflectante o el señuelo proyectado.</p>
+        <p><strong>Rango:</strong> 3 m; proyección plana de altura corporal.</p>
+        <p><strong>Efecto:</strong> Genera un señuelo visual estático para desviar la atención.</p>
+    </div>
+
+    <!-- RANGO C -->
+    <h3 class="rango-titulo">🔮 RANGO C</h3>
+
+    <div class="habilidad-item">
+        <h4>Espejismo de Duplicación Parcial (Clon Ilusorio)</h4>
+        <p>Coste: 25 mn</p>
+        <p>Genera una copia ilusoria en movimiento que imita los gestos del usuario.</p>
+        <p><strong>Requisito:</strong> Contacto visual directo con el clon o el lanzador.</p>
+        <p><strong>Rango:</strong> 8 m; complexión y altura iguales al usuario.</p>
+        <p><strong>Efecto:</strong> Puede absorber un ataque o distraer la ofensiva directa del rival.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Laberinto Auditivo: Ecos Múltiples</h4>
+        <p>Coste: 25 mn</p>
+        <p>Multiplica los sonidos del entorno y de las acciones del usuario, saturando el oído.</p>
+        <p><strong>Requisito:</strong> Anclaje auditivo continuo por vibración de sonido en la zona.</p>
+        <p><strong>Rango:</strong> Radio de 12 m; saturación sonora ambiental.</p>
+        <p><strong>Efecto:</strong> Dificulta escuchar comandos, pasos o intenciones del rival.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Manto de Invisibilidad Menor</h4>
+        <p>Coste: 30 mn</p>
+        <p>Dobla la luz alrededor del cuerpo para ocultar la presencia visual en movimiento lento.</p>
+        <p><strong>Requisito:</strong> Perder el enfoque visual directo sobre el lanzador.</p>
+        <p><strong>Rango:</strong> Alcance personal; campo de ocultación de altura corporal total.</p>
+        <p><strong>Efecto:</strong> Vuelve al usuario indetectable a la vista mientras no ataque.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Falsa Herida: Ilusión de Desgaste</h4>
+        <p>Coste: 25 mn</p>
+        <p>Proyecta visual y sensorialmente una lesión falsa en el cuerpo del usuario.</p>
+        <p><strong>Requisito:</strong> Contacto visual directo del oponente hacia el cuerpo del lanzador.</p>
+        <p><strong>Rango:</strong> Alcance visual de 15 m; proyección de altura corporal.</p>
+        <p><strong>Efecto:</strong> Induce al adversario a un exceso de confianza o error táctico.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Vórtice Visual: Distorsión de Distancia</h4>
+        <p>Coste: 30 mn</p>
+        <p>Altera la percepción de profundidad y distancia en un sector del campo de batalla.</p>
+        <p><strong>Requisito:</strong> Mirar hacia el terreno o sector afectado donde se concentra el maná.</p>
+        <p><strong>Rango:</strong> 15 m; campo ilusorio de 3 m de altura.</p>
+        <p><strong>Efecto:</strong> Provoca errores de cálculo en los ataques a distancia del rival.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Ilusión de Trampa: Falso Obstáculo</h4>
+        <p>Coste: 25 mn</p>
+        <p>Proyecta la imagen convincente de un peligro o fosa en el suelo que no existe.</p>
+        <p><strong>Requisito:</strong> Mirar directamente al suelo donde se dibuja el falso obstáculo.</p>
+        <p><strong>Rango:</strong> 10 m; proyección superficial de 2 m de altura.</p>
+        <p><strong>Efecto:</strong> Obliga al rival a esquivar o frenar su avance de forma innecesaria.</p>
+    </div>
+
+    <!-- RANGO B -->
+    <h3 class="rango-titulo">🔮 RANGO B</h3>
+
+    <div class="habilidad-item">
+        <h4>Dominio de Espejos: Múltiples Clones</h4>
+        <p>Coste: 40 mn</p>
+        <p>Crea hasta tres copias ilusorias idénticas que se mueven libremente y replican ataques.</p>
+        <p><strong>Requisito:</strong> Contacto visual directo con los clones en el campo visual.</p>
+        <p><strong>Rango:</strong> Radio de 15 m; proyecciones de altura corporal total.</p>
+        <p><strong>Efecto:</strong> Satura la percepción visual y desvía la ofensiva del contrincante.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Prisión de Realidad Alterada</h4>
+        <p>Coste: 45 mn</p>
+        <p>Atrapa al oponente en una ilusión sensorial donde el espacio parece contraerse.</p>
+        <p><strong>Requisito:</strong> Cruzar miradas fijamente durante la activación.</p>
+        <p><strong>Rango:</strong> 18 m; celda ilusoria de 3 m de altura.</p>
+        <p><strong>Efecto:</strong> Paraliza temporalmente la iniciativa del rival por desconcierto (1 turno).</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Velo de Silencio Absoluto y Falsa Realidad</h4>
+        <p>Coste: 40 mn</p>
+        <p>Suprime la percepción auditiva del rival y proyecta un entorno completamente vacío.</p>
+        <p><strong>Requisito:</strong> Anclaje auditivo por chasquido o palabra clave escuchada por el rival.</p>
+        <p><strong>Rango:</strong> Radio de 10 m; campo sensorial de 4 m de altura.</p>
+        <p><strong>Efecto:</strong> Aísla al oponente de sus sentidos principales y rompe su coordinación.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Espejismo de Carga Masiva</h4>
+        <p>Coste: 35 mn</p>
+        <p>Proyecta múltiples amenazas inexistentes que avanzan desde varios flancos.</p>
+        <p><strong>Requisito:</strong> Observación visual de los flancos por parte del oponente.</p>
+        <p><strong>Rango:</strong> 25 m; cobertura ilusoria perimetral.</p>
+        <p><strong>Efecto:</strong> Obliga al rival a gastar recursos defensivos contra ataques inmateriales.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Inversión Sensorial: Confusión de Direcciones</h4>
+        <p>Coste: 40 mn</p>
+        <p>Invierte temporalmente la percepción de arriba, abajo, izquierda y derecha.</p>
+        <p><strong>Requisito:</strong> Mirar un punto de enfoque de maná.</p>
+        <p><strong>Rango:</strong> 20 m; campo de alteración mental.</p>
+        <p><strong>Efecto:</strong> Altera el equilibrio y la orientación del rival.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Manto de Sustitución Espectral</h4>
+        <p>Coste: 35 mn</p>
+        <p>Permite al usuario intercambiar visual y mentalmente su posición con un señuelo ilusorio al recibir impacto.</p>
+        <p><strong>Requisito:</strong> Contacto visual directo en el momento del impacto físico.</p>
+        <p><strong>Rango:</strong> Desplazamiento de 8 m; señuelo de altura corporal.</p>
+        <p><strong>Efecto:</strong> Anula el daño de un ataque entrante mediante engaño sensorial.</p>
+    </div>
+
+    <!-- RANGO A -->
+    <h3 class="rango-titulo">🔮 RANGO A</h3>
+
+    <div class="habilidad-item">
+        <h4>Gran Teatro de Ilusiones: El Mundo Espejo</h4>
+        <p>Coste: 75 mn</p>
+        <p>Reemplaza por completo el entorno real por una falsa realidad manipulada.</p>
+        <p><strong>Requisito:</strong> Establecer contacto visual inicial dentro de la zona marcada por maná.</p>
+        <p><strong>Rango:</strong> Radio de 40 m; cúpula ilusoria de 15 m de altura.</p>
+        <p><strong>Efecto:</strong> Manipula el escenario y la percepción del rival.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Pesadilla Despierta: Inducción de Terror</h4>
+        <p>Coste: 70 mn</p>
+        <p>Penetra en la mente del oponente para manifestar sus peores miedos en proyecciones.</p>
+        <p><strong>Requisito:</strong> Contacto visual sostenido con concentración profunda de maná.</p>
+        <p><strong>Rango:</strong> 30 m; proyecciones mentales.</p>
+        <p><strong>Efecto:</strong> Genera terror y desgasta severamente la voluntad de combate del rival.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Ejército de Espejos: Cien Clones Activos</h4>
+        <p>Coste: 80 mn</p>
+        <p>Convoca una legión masiva de copias ilusorias que inundan el campo de batalla.</p>
+        <p><strong>Requisito:</strong> Mirar al campo donde se despliegan los señuelos visuales.</p>
+        <p><strong>Rango:</strong> Radio de 50 m; cobertura total del terreno.</p>
+        <p><strong>Efecto:</strong> Oculta al usuario entre numerosos señuelos idénticos.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Espejo de Pesadilla: Devolución Mental</h4>
+        <p>Coste: 75 mn</p>
+        <p>Atrapa la intención ofensiva del rival y la refleja de vuelta a su propia psique.</p>
+        <p><strong>Requisito:</strong> Interceptar la mirada del oponente cuando lanza su ataque.</p>
+        <p><strong>Rango:</strong> 25 m; campo cognitivo.</p>
+        <p><strong>Efecto:</strong> Causa fatiga mental severa y desestabiliza las defensas del contrincante.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Distorsión Espacial Absoluta</h4>
+        <p>Coste: 70 mn</p>
+        <p>Crea una ilusión perfecta del espacio que altera la percepción de avance y caída.</p>
+        <p><strong>Requisito:</strong> Fijar la vista en el punto de maná manipulado en el suelo o trayecto.</p>
+        <p><strong>Rango:</strong> 45 m; distorsión geométrica del terreno.</p>
+        <p><strong>Efecto:</strong> Desorienta la trayectoria y aísla al enemigo de sus aliados.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Falsa Muerte: Simulación de Colapso</h4>
+        <p>Coste: 65 mn</p>
+        <p>Proyecta una ilusión de incapacitación total del usuario.</p>
+        <p><strong>Requisito:</strong> Contacto visual directo del rival sobre el cuerpo simulado del usuario.</p>
+        <p><strong>Rango:</strong> Alcance visual de 30 m; simulación corporal.</p>
+        <p><strong>Efecto:</strong> Induce al engaño y permite preparar una respuesta sorpresa.</p>
+    </div>
+
+    <!-- RANGO S -->
+    <h3 class="rango-titulo">🔮 RANGO S</h3>
+
+    <div class="habilidad-item">
+        <h4>Dominio de la Gran Mentira: Realidad Cognitiva</h4>
+        <p>Coste: 100 mn</p>
+        <p>Reescribe temporalmente los sentidos y la percepción del mundo del rival.</p>
+        <p><strong>Requisito:</strong> Conexión sensorial absoluta mediante contacto visual u observación de un foco de maná puro.</p>
+        <p><strong>Rango:</strong> Radio de 70 m; cúpula de 20 m de altura.</p>
+        <p><strong>Efecto:</strong> Somete la percepción del oponente a las leyes de la ilusión impuesta.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Eclipse Sensorial: Ceguera y Sordera Perpetua</h4>
+        <p>Coste: 110 mn</p>
+        <p>Anula la vista, el oído y el tacto del adversario mediante un sello profundo.</p>
+        <p><strong>Requisito:</strong> Anclaje auditivo inicial combinado con contacto visual directo.</p>
+        <p><strong>Rango:</strong> 50 m; campo mental absoluto.</p>
+        <p><strong>Efecto:</strong> Deja al rival sin percepción de esos sentidos durante 2 posts.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Fantasmagoría del Abismo: El Laberinto Infinito</h4>
+        <p>Coste: 130 mn</p>
+        <p>Sumerge al objetivo en una espiral infinita de ilusiones sucesivas.</p>
+        <p><strong>Requisito:</strong> Enlace mental directo mediante la mirada sostenida a los ojos del lanzador.</p>
+        <p><strong>Rango:</strong> Radio de 80 m; bucle cognitivo de 30 m de altura.</p>
+        <p><strong>Efecto:</strong> Atrapa la percepción del rival en un bucle y lo aísla del combate real.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Espejismo Cataclísmico: Falsa Destrucción</h4>
+        <p>Coste: 125 mn</p>
+        <p>Proyecta una catástrofe masiva ilusoria con realismo absoluto en el entorno.</p>
+        <p><strong>Requisito:</strong> Mirar hacia el cielo o el punto focal donde se desata el estímulo visual.</p>
+        <p><strong>Rango:</strong> Radio de 100 m; proyección de 50 m de altura.</p>
+        <p><strong>Efecto:</strong> Genera terror y desconcierto mediante una ilusión de aniquilación inminente.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Prisión de los Mil Espejos: Sello Mental</h4>
+        <p>Coste: 140 mn</p>
+        <p>Encierra la conciencia del enemigo en una red infinita de espejos mentales fracturados.</p>
+        <p><strong>Requisito:</strong> Contacto visual directo ininterrumpido durante la canalización.</p>
+        <p><strong>Rango:</strong> 40 m; cúpula de 15 m de altura.</p>
+        <p><strong>Efecto:</strong> Sella temporalmente las capacidades cognitivas y frena las acciones ofensivas.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Falsa Existencia: Desvanecimiento Absoluto</h4>
+        <p>Coste: 150 mn</p>
+        <p>Convence a la mente del rival y al entorno de que el usuario ha dejado de existir.</p>
+        <p><strong>Requisito:</strong> Romper totalmente la línea de visión del rival tras un destello o punto de concentración de maná.</p>
+        <p><strong>Rango:</strong> Radio de 60 m; campo total de supresión de presencia.</p>
+        <p><strong>Efecto:</strong> Vuelve al usuario imperceptible para los sentidos del rival.</p>
+    </div>
+
+</section>
+<!-- FICHA MAGIA DE LUZ -->
+<section id="vista-luz" class="vista">
+
+    <button class="boton-volver" onclick="mostrarSeccion('elementos')">
+        ← Volver al catálogo de elementos
+    </button>
+
+    <div class="titulo-raza">
+        <h2>MAGIA DE LUZ</h2>
+        <p>Manipulación Lumínica, Refracción y Energía Sagrada</p>
+        <span class="etiqueta">HIKARI NO GENSO — 光の元素</span>
+    </div>
+
+    <div class="descripcion-elemental">
+        <h3>✨ Naturaleza de Hikari no Genso</h3>
+        <p>
+            El Elemento Luz (光の元素, Hikari no Genso) no es una rama
+            elemental ordinaria; es una disciplina de alta costura mágica
+            que rige la manipulación de fotones, la refracción absoluta,
+            la velocidad cuántica y la energía sagrada y térmica concentrada.
+        </p>
+        <p>
+            Al ser una magia avanzada, supera las propiedades físicas de
+            las ramas comunes al carecer de masa física real, lo que le
+            permite manifestarse de forma instantánea, ignorar la fricción
+            y alterar la percepción del oponente.
+        </p>
+    </div>
+
+    <!-- RANGO D -->
+    <h3 class="rango-titulo">✨ RANGO D — DISPERSIÓN LUMÍNICA</h3>
+
+    <div class="habilidad-item">
+        <h4>🌟 Destello Fugaz: Centella de Ceguera</h4>
+        <p>Coste: 20 ck</p>
+        <p><strong>Alcance:</strong> De 0 a 10 metros directos. Velocidad: velocidad luz.</p>
+        <p>El usuario concentra fotones en la yema de su dedo índice y los libera en un pulso lumínico instantáneo y direccional.</p>
+        <p><strong>Efecto:</strong> Ciega temporalmente al oponente durante su post de apuntado, cancelando la trayectoria de hechizos lineales menores.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🩹 Reflexión Mágica: Filtro de Radiación</h4>
+        <p>Coste: 20 ck</p>
+        <p><strong>Alcance:</strong> Personal (capa superficial).</p>
+        <p>Genera una microcapa de luz polarizada sobre la superficie de la ropa o piel.</p>
+        <p><strong>Efecto:</strong> Sirve de soporte defensivo básico para disolver maldiciones menores, efectos de veneno basados en sombras o mitigar quemaduras de rango D.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🕯️ Iluminación Corrosiva: Candela de Desgaste</h4>
+        <p>Coste: 25 ck</p>
+        <p><strong>Alcance:</strong> De 0 a 15 metros de fijación. Duración: 1 post.</p>
+        <p>Hace aparecer una pequeña esfera de luz flotante sobre el hombro del rival, que emite calor constante.</p>
+        <p><strong>Efecto:</strong> Sigue al objetivo, afecta ligeramente su ropa y distrae su atención sensorial.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>✨ Paso de Fotón: Desplazamiento Refractario</h4>
+        <p>Coste: 25 ck</p>
+        <p><strong>Alcance:</strong> Desplazamiento frontal de hasta 10 metros.</p>
+        <p>Envuelve las botas en partículas lumínicas que reducen la fricción física con el suelo.</p>
+        <p><strong>Efecto:</strong> Permite realizar un deslizamiento veloz en línea recta para salir del alcance de ataques físicos contundentes.</p>
+    </div>
+
+    <!-- RANGO C -->
+    <h3 class="rango-titulo">✨ RANGO C — MOLDEO SÓLIDO LIGERO</h3>
+
+    <div class="habilidad-item">
+        <h4>🗡️ Filo Fotónico: Sable de Radiación</h4>
+        <p>Coste: 35 ck</p>
+        <p><strong>Alcance:</strong> Cuerpo a cuerpo (0 a 2 metros).</p>
+        <p>Condensa fotones en una línea confinada con la estructura física de una espada de luz pura.</p>
+        <p><strong>Efecto:</strong> Su ligereza permite movimientos muy veloces y puede superar defensas básicas de rango C.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🛡️ Baluarte de Espejos: Escudo Prisma</h4>
+        <p>Coste: 35 ck</p>
+        <p><strong>Alcance:</strong> Frontal (0 a 2 metros).</p>
+        <p>Manifiesta un panel hexagonal hecho de luz concentrada y cristalizada directamente en el aire.</p>
+        <p><strong>Efecto:</strong> Bloquea ataques mágicos lineales de rango C o menor y puede absorber y refractar hechizos lumínicos o de fuego.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🏹 Proyección Vectorial: Saetas de Destello</h4>
+        <p>Coste: 40 ck</p>
+        <p><strong>Alcance:</strong> De 0 a 15 metros. Velocidad: alta.</p>
+        <p>Genera tres pequeños prismas flotantes que multiplican la velocidad de las ráfagas de energía proyectadas desde las palmas.</p>
+        <p><strong>Efecto:</strong> Permite proyectar energía en trayectorias rectas que superan defensas básicas mediante calor lumínico.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🏜️ Falsa Presencia: Holograma de Refracción</h4>
+        <p>Coste: 35 ck</p>
+        <p><strong>Alcance:</strong> Desplazamiento lateral corto (1 metro de desfase).</p>
+        <p>Altera la trayectoria de la luz que golpea su cuerpo para proyectar su imagen real un metro a la izquierda.</p>
+        <p><strong>Efecto:</strong> Engaña la percepción visual del rival.</p>
+    </div>
+
+    <!-- RANGO B -->
+    <h3 class="rango-titulo">✨ RANGO B — CONGLOMERADO CUÁNTICO</h3>
+
+    <div class="habilidad-item">
+        <h4>🕸️ Atadura Sagrada: Cadenas del Amanecer</h4>
+        <p>Coste: 45 ck</p>
+        <p><strong>Alcance:</strong> Hasta 15 metros. Duración: 1 post.</p>
+        <p>Hace brotar cuatro filamentos de luz sólida que se enroscan alrededor de las extremidades del objetivo.</p>
+        <p><strong>Efecto:</strong> Su energía lumínica dificulta los movimientos y los gestos físicos necesarios para conjurar durante 1 post.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>💥 Detonación Solar: Orbe de Concusión Térmica</h4>
+        <p>Coste: 50 ck</p>
+        <p><strong>Alcance:</strong> De 0 a 20 metros en parábola.</p>
+        <p>Genera una esfera de fotones inestables que colapsan al entrar en contacto.</p>
+        <p><strong>Efecto:</strong> Produce una onda expansiva lumínica capaz de afectar barreras de tierra o agua de rango C.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🌪️ Barrera Luminiscente: Cortina de Destellos</h4>
+        <p>Coste: 45 ck</p>
+        <p><strong>Alcance:</strong> Creación frontal a 2 metros. Dimensiones: 3 metros de altura por 4 de ancho.</p>
+        <p>Levanta un muro vertical de partículas de luz que vibran a alta frecuencia.</p>
+        <p><strong>Efecto:</strong> Incinera o desvía proyectiles físicos ordinarios, anulando ataques a distancia.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>⚡ Impulso Cuántico: Parpadeo Lumínico</h4>
+        <p>Coste: 50 ck</p>
+        <p><strong>Alcance:</strong> Movilidad instantánea de hasta 15 metros en línea recta.</p>
+        <p>Descompone temporalmente su presencia física en fotones para viajar hacia una ubicación despejada.</p>
+        <p><strong>Efecto:</strong> Aparece instantáneamente en el punto elegido.</p>
+    </div>
+
+    <!-- RANGO A -->
+    <h3 class="rango-titulo">✨ RANGO A — MAESTRÍA FOTÓNICA AVANZADA</h3>
+
+    <div class="habilidad-item">
+        <h4>🏹 Lanza Divina: Perforador del Firmamento</h4>
+        <p>Coste: 65 ck</p>
+        <p><strong>Alcance:</strong> De 0 a 30 metros. Velocidad: extrema.</p>
+        <p>Condensa luz ambiental hasta materializar una flecha fotónica de gran velocidad.</p>
+        <p><strong>Efecto:</strong> Puede superar escudos mágicos densos de roca o agua de rango A.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🛡️ Aura del Crisol: Manto de la Deidad Radiante</h4>
+        <p>Coste: 70 ck</p>
+        <p><strong>Alcance:</strong> Personal (armadura de plasma envolvente). Duración: 2 posts.</p>
+        <p>Envuelve al usuario en una armadura de plasma dorado.</p>
+        <p><strong>Efecto:</strong> Otorga inmunidad a magias de sombras o ilusiones de rango A e inferior.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🔊 Pulso Prisma: Onda de Choque Lumínica</h4>
+        <p>Coste: 60 ck</p>
+        <p><strong>Alcance:</strong> Radial de 12 metros desde la posición del usuario.</p>
+        <p>Genera un anillo dorado que libera una onda expansiva de radiación fotónica.</p>
+        <p><strong>Efecto:</strong> Disipa nubes de gas, nieblas o cenizas y repele a los adversarios cercanos.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>👥 Réplica de Destello: Clon Refractario Activo</h4>
+        <p>Coste: 65 ck</p>
+        <p><strong>Alcance:</strong> Posición inmediata del usuario al retroceder. Duración: hasta recibir impacto.</p>
+        <p>Deja una firma de energía para moldear un clon perfecto de luz concentrada.</p>
+        <p><strong>Efecto:</strong> Al recibir un impacto, el clon libera un destello que interrumpe momentáneamente la visión del agresor.</p>
+    </div>
+
+    <!-- RANGO S -->
+    <h3 class="rango-titulo">✨ RANGO S — RADIACIÓN MASIVA</h3>
+
+    <div class="habilidad-item">
+        <h4>☀️ Juicio Solar: Pilares del Amanecer</h4>
+        <p>Coste: 100 ck</p>
+        <p><strong>Alcance:</strong> Zona central seleccionada hasta 30 metros. Radio: 25 metros.</p>
+        <p>Invoca cuatro columnas de luz sagrada concentrada que caen simultáneamente sobre el mapa.</p>
+        <p><strong>Efecto:</strong> Altera el terreno, evapora masas de agua y afecta las invocaciones presentes.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🧲 Espejismo del Crisol: Campo de Refracción Total</h4>
+        <p>Coste: 95 ck</p>
+        <p><strong>Alcance:</strong> Radio de 20 metros desde el punto de anclaje. Duración: 2 posts.</p>
+        <p>Satura el aire con microprismas invisibles que alteran la trayectoria de la luz.</p>
+        <p><strong>Efecto:</strong> Vuelve borroso e inestable el campo visual, dificultando la puntería y dispersando magias elementales.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🛡️ Jaula de Fotones: Prisión del Crisol Cristalino</h4>
+        <p>Coste: 90 ck</p>
+        <p><strong>Alcance:</strong> Hasta 20 metros de distancia.</p>
+        <p>Eleva paneles de luz sólida que forman un dodecaedro hermético de 5 metros.</p>
+        <p><strong>Efecto:</strong> El interior refleja la luz y eleva considerablemente la temperatura.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🌊 Maremoto Lumínico: Ola Expansiva de Plasma</h4>
+        <p>Coste: 95 ck</p>
+        <p><strong>Alcance:</strong> Onda expansiva omnidireccional de 360 grados (radio de 20 metros).</p>
+        <p>Libera la luz acumulada en su núcleo en una ola circular a ras de suelo.</p>
+        <p><strong>Efecto:</strong> Disuelve ataques coordinados de elementos comunes y afecta defensas múltiples.</p>
+    </div>
+
+    <!-- RANGO SS -->
+    <h3 class="rango-titulo">✨ RANGO SS — CATÁSTROFE CELESTIAL</h3>
+
+    <div class="habilidad-item">
+        <h4>🌌 Estallido Cósmico: Núcleo de la Singularidad Lumínica</h4>
+        <p>Coste: 135 ck</p>
+        <p><strong>Alcance:</strong> Lanzamiento hasta 40 metros. Radio: 50 metros.</p>
+        <p>Crea una inmensa esfera de luz blanca pura que absorbe fotones atmosféricos.</p>
+        <p><strong>Efecto:</strong> Libera una explosión cuántica que afecta fortificaciones y transforma el terreno.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>👑 Juicio de la Deidad Eterna: Haz de Ejecución Cero</h4>
+        <p>Coste: 130 ck</p>
+        <p><strong>Alcance:</strong> Lineal de hasta 60 metros. Velocidad: instantánea.</p>
+        <p>Comprime energía lumínica en un punto microscópico y la libera en un rayo lineal azul y blanco.</p>
+        <p><strong>Efecto:</strong> Supera defensas de gran resistencia a lo largo de su trayectoria.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>👁️ Disolución Cuántica: Borrado de la Presencia</h4>
+        <p>Coste: 125 ck</p>
+        <p><strong>Alcance:</strong> Visual directo; hasta 30 metros de separación. Duración: 1 post.</p>
+        <p>Sincroniza su firma de energía con la luz que incide sobre el objetivo.</p>
+        <p><strong>Efecto:</strong> Interrumpe canalizaciones, duplica el gasto de energía y provoca una parálisis temporal.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🛡️ Santuario del Alba: Inmunidad Planetaria Absoluta</h4>
+        <p>Coste: 150 ck</p>
+        <p><strong>Alcance:</strong> Área personal; cúpula de 5 metros a la redonda. Duración: 1 post.</p>
+        <p>Crea un área de flujo fotónico armónico e inverso alrededor del usuario.</p>
+        <p><strong>Efecto:</strong> Absorbe, reconvierte y dispersa de forma segura ataques elementales, proyectiles físicos y ofensivas de rango A o menor.</p>
+    </div>
+
+</section>
+<!-- FICHA MAGIA DE OSCURIDAD -->
+<section id="vista-oscuridad" class="vista">
+
+    <button class="boton-volver" onclick="mostrarSeccion('elementos')">
+        ← Volver al catálogo de elementos
+    </button>
+
+    <div class="titulo-raza">
+        <h2>MAGIA DE OSCURIDAD</h2>
+        <p>Vacío, Materia Oscura, Absorción y Contraataque</p>
+        <span class="etiqueta">MEI NO GENSO — 冥の元素</span>
+    </div>
+
+    <div class="descripcion-elemental">
+        <h3>🕳️ Naturaleza de Mei no Genso</h3>
+        <p>
+            El Elemento Oscuridad (冥の元素, Mei no Genso) es una disciplina
+            avanzada centrada en el control de la materia oscura pura,
+            el vacío devorador, los cortes de sombra y la manipulación
+            de energía ajena.
+        </p>
+        <p>
+            Su filosofía se basa en la absorción de ataques, la materia
+            purgadora, los cortes de sombra, la supresión y el reflejo
+            cinético. No utiliza fuego negro ni manipulación de gravedad
+            o espacio.
+        </p>
+    </div>
+
+    <!-- RANGO D -->
+    <h3 class="rango-titulo">🕳️ RANGO D — VACÍO PRIMARIO</h3>
+
+    <div class="habilidad-item">
+        <h4>🌫️ Manto de Penumbra: Velo Sombrío</h4>
+        <p>Coste: 20 ck</p>
+        <p><strong>Alcance:</strong> Personal, área de 5 metros. Duración: 1 post.</p>
+        <p>El usuario extiende su mano y libera una neblina oscura que absorbe parte de la luz ambiental.</p>
+        <p><strong>Efecto:</strong> Apaga fuentes de luz ordinarias y dificulta la visión de los movimientos dentro del área.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🗡️ Filo Umbrío: Hoja de Materia Oscura</h4>
+        <p>Coste: 20 ck</p>
+        <p><strong>Alcance:</strong> Cuerpo a cuerpo, de 0 a 2 metros.</p>
+        <p>Concentra energía oscura sobre la palma o el filo de un arma, formando una hoja de gran densidad.</p>
+        <p><strong>Efecto:</strong> Permite realizar cortes capaces de desgastar progresivamente defensas y armaduras.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🕸️ Sombra Sorda: Amortiguación de Paso</h4>
+        <p>Coste: 15 ck</p>
+        <p><strong>Alcance:</strong> Personal. Duración: 2 posts.</p>
+        <p>Cubre las suelas de sus botas con una fina capa de energía umbría que absorbe vibraciones e impactos mecánicos.</p>
+        <p><strong>Efecto:</strong> Reduce considerablemente el sonido producido al caminar o correr.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🔋 Toque Entrópico: Parásito de Contacto</h4>
+        <p>Coste: 25 ck</p>
+        <p><strong>Alcance:</strong> Cuerpo a cuerpo, de 0 a 1 metro.</p>
+        <p>Almacena una pequeña concentración de vacío energético en su piel, que se activa mediante contacto directo.</p>
+        <p><strong>Efecto:</strong> Drena 10 ck de la reserva interna del oponente y produce un breve debilitamiento en la zona alcanzada.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🩸 Sifón de Vitalidad: Mordisco Umbrío</h4>
+        <p>Coste: 20 ck</p>
+        <p><strong>Alcance:</strong> Cuerpo a cuerpo, de 0 a 1 metro.</p>
+        <p>Manifiesta fauces de humo denso alrededor de sus nudillos, que se adhieren brevemente al rival.</p>
+        <p><strong>Efecto:</strong> Absorbe una pequeña fracción de su resistencia física y ayuda a estabilizar los canales mágicos del usuario.</p>
+    </div>
+
+    <!-- RANGO C -->
+    <h3 class="rango-titulo">🕳️ RANGO C — MANIPULACIÓN FLUIDA SOMBRÍA</h3>
+
+    <div class="habilidad-item">
+        <h4>⛓️ Lazo del Tártaro: Azote Umbrío</h4>
+        <p>Coste: 35 ck</p>
+        <p><strong>Alcance:</strong> De 0 a 10 metros. Velocidad: alta.</p>
+        <p>Proyecta un filamento fluido de oscuridad condensada en forma de látigo.</p>
+        <p><strong>Efecto:</strong> Puede rodear al objetivo, frenar sus movimientos y superar escudos físicos ordinarios de madera.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🔄 Contraataque Menor: Reflejo Sombrío (Kaesu)</h4>
+        <p>Coste: 40 ck</p>
+        <p><strong>Alcance:</strong> Personal. Defensa contra ataques físicos o mágicos directos de rango C o menor.</p>
+        <p>Adopta una postura defensiva y concentra oscuridad sobre sus manos o arma.</p>
+        <p><strong>Efecto:</strong> Si recibe un ataque directo dentro de las condiciones de la técnica, absorbe parte de su energía cinética y la devuelve mediante un contraataque. Requiere una activación defensiva correcta.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🗡️ Cuchilla del Caos: Corte de Materia Oscura</h4>
+        <p>Coste: 40 ck</p>
+        <p><strong>Alcance:</strong> De 0 a 12 metros. Velocidad: alta.</p>
+        <p>Realiza un tajo al aire y dispara una media luna afilada de oscuridad pura.</p>
+        <p><strong>Efecto:</strong> Puede atravesar armaduras ligeras y dejar una marca de corte sobre el terreno.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>👥 Falsa Sombra: Desfase Óptico</h4>
+        <p>Coste: 35 ck</p>
+        <p><strong>Alcance:</strong> Desplazamiento lateral de 0 a 3 metros.</p>
+        <p>Realiza un movimiento lateral rápido y deja una silueta idéntica de penumbra estática en su posición anterior.</p>
+        <p><strong>Efecto:</strong> Engaña temporalmente la percepción visual del rival.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🐕 Perro Umbrío: Bestia de Sombra</h4>
+        <p>Coste: 35 ck</p>
+        <p><strong>Alcance:</strong> De 0 a 10 metros de invocación.</p>
+        <p>Hace brotar una masa de materia oscura que adopta la forma de un sabueso veloz.</p>
+        <p><strong>Efecto:</strong> Persigue al rival y busca sujetar sus extremidades, reduciendo su movilidad durante 1 post.</p>
+    </div>
+
+    <!-- RANGO B -->
+    <h3 class="rango-titulo">🕳️ RANGO B — DENSIDAD ENTRÓPICA</h3>
+
+    <div class="habilidad-item">
+        <h4>🗡️ Mil Cortes Divinos: Asalto de Materia Oscura (Mille Slashes)</h4>
+        <p>Coste: 50 ck</p>
+        <p><strong>Alcance:</strong> Cuerpo a cuerpo, ráfaga frontal de 0 a 5 metros.</p>
+        <p>Desata una secuencia de movimientos veloces acompañados por alas o zarcillos de materia oscura.</p>
+        <p><strong>Efecto:</strong> Ejecuta una ráfaga de cortes que desgasta la guardia del rival y dificulta su defensa continuada.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>⛓️ Cadenas del Vacío: Prisión de Eslabones</h4>
+        <p>Coste: 45 ck</p>
+        <p><strong>Alcance:</strong> De 0 a 12 metros.</p>
+        <p>Dispara cadenas densas de materia oscura desde sus manos o las sombras del entorno.</p>
+        <p><strong>Efecto:</strong> Si atrapan al objetivo, restringen sus movimientos y reducen su flujo de maná un 20% durante 1 post.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🛡️ Baluarte del Eclipse: Muro de Disipación</h4>
+        <p>Coste: 45 ck</p>
+        <p><strong>Alcance:</strong> Creación frontal a 2 metros. Dimensiones: 3 metros de altura por 4 de ancho.</p>
+        <p>Eleva una cortina densa y opaca de oscuridad pura.</p>
+        <p><strong>Efecto:</strong> Disipa parte de la energía cinética de proyectiles y debilita ráfagas elementales que impacten contra ella.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🌊 Marea Umbría: Avance de Penumbra</h4>
+        <p>Coste: 50 ck</p>
+        <p><strong>Alcance:</strong> De 0 a 15 metros frontales. Velocidad: alta.</p>
+        <p>Impulsa un torrente de materia umbría fluida desde sus pies sobre el terreno.</p>
+        <p><strong>Efecto:</strong> Avanza cubierto por su propia sombra y obliga a los adversarios a modificar su posición.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🪓 Hacha de Pesar: Tajo de Destrucción Pura</h4>
+        <p>Coste: 45 ck</p>
+        <p><strong>Alcance:</strong> Cuerpo a cuerpo, de 0 a 2 metros.</p>
+        <p>Materializa una hoja pesada de oscuridad pura sobre su arma y ejecuta un tajo vertical.</p>
+        <p><strong>Efecto:</strong> Puede romper defensas físicas y deformar metales ordinarios.</p>
+    </div>
+
+    <!-- RANGO A -->
+    <h3 class="rango-titulo">🕳️ RANGO A — MAESTRÍA DE VACÍO AVANZADO</h3>
+
+    <div class="habilidad-item">
+        <h4>🏹 Lanza de la Noche Eterna: Perforador del Ocaso</h4>
+        <p>Coste: 65 ck</p>
+        <p><strong>Alcance:</strong> De 0 a 25 metros. Velocidad: extrema.</p>
+        <p>Condensa una lanza sólida y ultradensa de oscuridad que viaja sin emitir sonido.</p>
+        <p><strong>Efecto:</strong> Puede superar defensas reforzadas de rango A mediante una concentración elevada de energía oscura.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🔄 Contraataque Total: Reflejo Absoluto (Full Counter)</h4>
+        <p>Coste: 75 ck</p>
+        <p><strong>Alcance:</strong> Personal. Contraataque contra magias o ataques de energía de rango B o menor.</p>
+        <p>Levanta su mano o arma y canaliza el flujo de oscuridad para recibir un ataque mágico directo.</p>
+        <p><strong>Efecto:</strong> Absorbe la energía recibida y puede devolverla con potencia duplicada. No funciona contra ataques físicos ordinarios ni ataques que superen las condiciones de la técnica.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🔊 Pulso Antiprotónico: Onda de Choque Entrópica</h4>
+        <p>Coste: 60 ck</p>
+        <p><strong>Alcance:</strong> Radial de 12 metros desde el usuario.</p>
+        <p>Libera una onda circular invisible de energía entrópica.</p>
+        <p><strong>Efecto:</strong> Desestabiliza ilusiones ópticas, interrumpe hilos de energía, disipa vapores y repele a los adversarios cercanos.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>👥 Réplica Devoradora: Clon de Antimateria</h4>
+        <p>Coste: 70 ck</p>
+        <p><strong>Alcance:</strong> Posición inmediata del usuario al esquivar. Duración: hasta recibir impacto.</p>
+        <p>Deja un clon idéntico de oscuridad altamente inestable al realizar una evasión.</p>
+        <p><strong>Efecto:</strong> Al recibir un impacto, la réplica genera una fuerza de succión que retiene brevemente la extremidad del atacante y drena 25 ck de su energía.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>⛓️ Prisión de Espinas Negras: Sarcófago Umbrío</h4>
+        <p>Coste: 60 ck</p>
+        <p><strong>Alcance:</strong> Hasta 15 metros de radio de invocación.</p>
+        <p>Hace brotar desde el suelo estacas rígidas y entrelazadas de oscuridad densa que convergen alrededor del objetivo.</p>
+        <p><strong>Efecto:</strong> Forma una estructura de contención que inmoviliza al rival si no consigue esquivarla o romperla.</p>
+    </div>
+
+    <!-- RANGO S -->
+    <h3 class="rango-titulo">🕳️ RANGO S — COLAPSO ENTRÓPICO</h3>
+
+    <div class="habilidad-item">
+        <h4>🕳️ Pulso de Destrucción: Onda de Materia Oscura</h4>
+        <p>Coste: 100 ck</p>
+        <p><strong>Alcance:</strong> Zona central seleccionada hasta 25 metros. Radio de impacto: 20 metros.</p>
+        <p>Libera una descarga masiva de materia oscura comprimida que se extiende por el área.</p>
+        <p><strong>Efecto:</strong> Consume rastros de maná, neutraliza invocaciones menores y altera considerablemente el terreno.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🌌 Mundo de Sombras: Zona de Entropía Absoluta</h4>
+        <p>Coste: 95 ck</p>
+        <p><strong>Alcance:</strong> Radio de 25 metros desde el punto de impacto. Duración: 2 posts.</p>
+        <p>Planta sus palmas en el suelo y transforma el área en un terreno cubierto de oscuridad densa.</p>
+        <p><strong>Efecto:</strong> Reduce la luz ambiental hasta un 90% y duplica el gasto de estamina del rival mientras permanezca dentro de la zona.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🛡️ Ataúd de la Noche: Prisión de Confinamiento Sólido</h4>
+        <p>Coste: 90 ck</p>
+        <p><strong>Alcance:</strong> Hasta 20 metros de distancia.</p>
+        <p>Hace descender cuatro monolitos de sombra sólida que encierran al objetivo en un cubo sellado.</p>
+        <p><strong>Efecto:</strong> La estructura absorbe parte de la energía de los intentos de ruptura de rango A o menor.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🌊 Maremoto del Abismo: Ola Expansiva de Antimateria</h4>
+        <p>Coste: 95 ck</p>
+        <p><strong>Alcance:</strong> Onda expansiva de 360 grados. Radio: 20 metros.</p>
+        <p>Libera una inmensa marea circular de energía oscura.</p>
+        <p><strong>Efecto:</strong> Disuelve invocaciones menores, elimina trampas del subsuelo y neutraliza grandes hechizos elementales de agua o fuego de rango A.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🌑 Modo Asalto: Sello del Rey Demonio (Assault Mode)</h4>
+        <p>Coste: 100 ck</p>
+        <p><strong>Alcance:</strong> Transformación personal. Duración: 2 posts.</p>
+        <p>Libera la materia oscura para recubrir su cuerpo con marcas demoníacas y zarcillos combativos.</p>
+        <p><strong>Efecto:</strong> Incrementa considerablemente su velocidad y fuerza física, mejorando sus capacidades de combate cuerpo a cuerpo.</p>
+    </div>
+
+    <!-- RANGO SS -->
+    <h3 class="rango-titulo">🕳️ RANGO SS — CATÁSTROFE CELESTIAL</h3>
+
+    <div class="habilidad-item">
+        <h4>🌌 Colapso Estelar: El Fin de los Mundos</h4>
+        <p>Coste: 140 ck</p>
+        <p><strong>Alcance:</strong> Lanzamiento hasta 40 metros. Radio: 50 metros.</p>
+        <p>Alza sus manos y materializa un inmenso orbe de energía destructiva pura que puede lanzar hacia un punto del mapa.</p>
+        <p><strong>Efecto:</strong> Genera una gran expansión de energía que afecta fortificaciones y altera profundamente el terreno. Su activación requiere una canalización prolongada y puede ser interrumpida.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🕳️ Haz de Ejecución Umbría: Devastador de la Nada</h4>
+        <p>Coste: 130 ck</p>
+        <p><strong>Alcance:</strong> Lineal de hasta 60 metros. Velocidad: instantánea.</p>
+        <p>Comprime su energía destructiva en un punto microscópico y la libera en un rayo lineal de oscuridad absoluta.</p>
+        <p><strong>Efecto:</strong> Puede atravesar defensas de gran resistencia en su trayectoria, aunque puede ser contrarrestado por técnicas de rango equivalente.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🧠 Asfixia Espiritual: Cortocircuito Entrópico Celular</h4>
+        <p>Coste: 125 ck</p>
+        <p><strong>Alcance:</strong> Visual directo, hasta 30 metros. Duración: 1 post.</p>
+        <p>Sincroniza su firma mágica con la energía del objetivo para interferir con sus canales internos.</p>
+        <p><strong>Efecto:</strong> Interrumpe canalizaciones y provoca una parálisis temporal que puede resistirse mediante defensas mágicas equivalentes.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🔄 Contraataque Definitivo: Reflejo del Vacío (Revenge Counter)</h4>
+        <p>Coste: 160 ck</p>
+        <p><strong>Alcance:</strong> Personal. Duración: 1 post.</p>
+        <p>Absorbe y almacena parte de la energía de los ataques recibidos durante el combate.</p>
+        <p><strong>Efecto:</strong> Al liberar la técnica, devuelve la energía acumulada en una gran descarga de oscuridad. La cantidad devuelta depende de la energía efectivamente absorbida.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>🕳️ Singularidad Terminal: El Tragar de los Cielos</h4>
+        <p>Coste: 160 ck</p>
+        <p><strong>Alcance:</strong> Cono vertical desde el cénit. Radio de atracción: 40 metros.</p>
+        <p>Levanta ambas manos y abre una grieta cenicienta en el cielo que genera una poderosa corriente de succión hacia arriba.</p>
+        <p><strong>Efecto:</strong> Atrae objetos y adversarios dentro del área, altera el terreno y puede desestabilizar formaciones e invocaciones.</p>
+    </div>
+
+</section>
 
 <!-- SECCIÓN CONTINENTES -->
 <section id="vista-continentes" class="vista">
@@ -793,6 +2993,281 @@ h1{font-size:28px;letter-spacing:3px}
             <p>Reinos: Por definir</p>
         </div>
 
+    </div>
+
+</section>
+<!-- FICHA MEDICINA ARCANA -->
+<section id="vista-medicina" class="vista">
+
+    <button class="boton-volver" onclick="mostrarSeccion('elementos')">
+        ← Volver al catálogo
+    </button>
+
+    <div class="titulo-raza">
+        <h2>MEDICINA ARCANA</h2>
+        <p>Cirugía de Células Malditas y Tejido Oculto</p>
+        <span class="etiqueta">IRYŌ NINJUTSU — 医療忍術</span>
+    </div>
+
+    <div class="descripcion-elemental">
+        <h3>🏥 Filosofía de la Medicina Arcana</h3>
+        <p>
+            La Medicina Arcana es una disciplina especializada en la
+            manipulación del sistema biológico mediante maná médico.
+            Sus practicantes pueden estabilizar heridas, reconstruir
+            tejidos, alterar temporalmente funciones corporales y
+            realizar procedimientos de cirugía espiritual.
+        </p>
+        <p>
+            Su filosofía combina anatomía avanzada, sutura energética,
+            diagnóstico mágico y control de los procesos biológicos.
+            No se trata únicamente de sanar: también permite interferir
+            con las capacidades físicas y mágicas de un adversario.
+        </p>
+        <p>
+            Todos sus procedimientos consumen maná (mn), y sus efectos
+            dependen del rango, las condiciones de aplicación y la
+            resistencia del objetivo.
+        </p>
+    </div>
+
+    <!-- RANGO D -->
+    <h3 class="rango-titulo">RANGO D — INCISIONES INICIALES Y SUTURA CINÉTICA</h3>
+
+    <div class="habilidad-item">
+        <h4>Pulso de Seda Hemostática (止血の糸, Shiketsu no Ito)</h4>
+        <p>Coste: 15 mn</p>
+        <p><strong>Alcance:</strong> Contacto directo.</p>
+        <p>Libera filamentos microscópicos de energía médica que se introducen en heridas abiertas.</p>
+        <p><strong>Efecto:</strong> Detiene hemorragias superficiales y estabiliza heridas leves.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Infiltración de Cianoacrilato Arcano (魔術的接着剤, Majutsuteki Setchakuzai)</h4>
+        <p>Coste: 20 mn</p>
+        <p><strong>Alcance:</strong> Contacto directo.</p>
+        <p>Genera un adhesivo biológico de maná que permite unir temporalmente tejidos y estabilizar lesiones.</p>
+        <p><strong>Efecto:</strong> Estabiliza fracturas leves y cierra cortes, aunque no sustituye una recuperación completa.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Bisturí de Onda Subcutánea (皮下波長メス, Hika Hachō Mesu)</h4>
+        <p>Coste: 25 mn</p>
+        <p><strong>Alcance:</strong> 1 metro.</p>
+        <p>Proyecta una vibración de energía de alta frecuencia desde las uñas, capaz de realizar incisiones superficiales precisas.</p>
+        <p><strong>Efecto:</strong> Permite atravesar tejidos blandos sin afectar necesariamente la ropa o el equipo exterior.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Punción de Drenaje Rápido (急速排液穿刺, Kyūsoku Haieki Senshi)</h4>
+        <p>Coste: 15 mn</p>
+        <p><strong>Alcance:</strong> Contacto directo.</p>
+        <p>Manifiesta una aguja de energía pura para extraer acumulaciones anormales de líquidos o residuos mágicos.</p>
+        <p><strong>Efecto:</strong> Reduce los efectos de intoxicaciones leves y hematomas menores.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Sintonía de Pulso Vital (生命パルス同調, Seimei Parusu Dōchō)</h4>
+        <p>Coste: 10 mn</p>
+        <p><strong>Alcance:</strong> Contacto directo.</p>
+        <p>Coloca la palma sobre el pecho de un aliado y sincroniza su energía vital con la del usuario.</p>
+        <p><strong>Efecto:</strong> Estabiliza al objetivo frente a mareos, agotamiento y alteraciones leves del ritmo vital.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Tinta de Diagnóstico Cefálico (頭部診断インク, Tōbu Shindan Inku)</h4>
+        <p>Coste: 15 mn</p>
+        <p><strong>Alcance:</strong> Contacto directo.</p>
+        <p>Un toque en la frente introduce pigmentos de maná que permiten visualizar alteraciones energéticas en el sistema nervioso.</p>
+        <p><strong>Efecto:</strong> Detecta rastros de magia mental, ilusiones activas y bloqueos cognitivos.</p>
+    </div>
+
+    <!-- RANGO C -->
+    <h3 class="rango-titulo">RANGO C — DESGARRO ORGÁNICO, ANESTESIA Y PRESIÓN TISULAR</h3>
+
+    <div class="habilidad-item">
+        <h4>Sutura de Marioneta Nerviosa (神経人形の縫合, Shinkei Ningyō no Hōgō)</h4>
+        <p>Coste: 35 mn</p>
+        <p><strong>Alcance:</strong> 3 metros.</p>
+        <p>Envía hilos de energía que interfieren temporalmente con las señales musculares de una extremidad.</p>
+        <p><strong>Efecto:</strong> Puede provocar un movimiento involuntario breve o frenar una acción física. La resistencia del objetivo puede reducir su efecto.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Bisturí de Refracción: Corte Espejo (屈折メス：鏡面切断, Kyokusetsu Mesu: Kyōmen Setsudan)</h4>
+        <p>Coste: 40 mn</p>
+        <p><strong>Alcance:</strong> 1,5 metros.</p>
+        <p>Modela la luz y la energía alrededor de una incisión para duplicar visualmente su trayectoria.</p>
+        <p><strong>Efecto:</strong> Confunde la percepción del rival y dificulta identificar el punto real del corte.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Catarsis de Ácido Láctico (乳酸カタルシス, Nyūsan Katarushisu)</h4>
+        <p>Coste: 30 mn</p>
+        <p><strong>Alcance:</strong> Contacto directo.</p>
+        <p>Libera un pulso de energía médica que ayuda a eliminar la acumulación de fatiga muscular.</p>
+        <p><strong>Efecto:</strong> Recupera buena parte de la movilidad de un aliado fatigado, sin eliminar el cansancio general.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Fisura de Cartílago por Presión (圧迫軟骨裂傷, Appaku Nankotsu Resshō)</h4>
+        <p>Coste: 35 mn</p>
+        <p><strong>Alcance:</strong> Contacto directo.</p>
+        <p>Concentra maná en una articulación para generar una presión localizada que altera temporalmente su funcionamiento.</p>
+        <p><strong>Efecto:</strong> Reduce la movilidad de la extremidad afectada durante el resto del duelo, salvo tratamiento o recuperación apropiada.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Bruma de Oclusión Olfativa (嗅覚閉塞の霧, Kyūkaku Heisoku no Kiri)</h4>
+        <p>Coste: 30 mn</p>
+        <p><strong>Alcance:</strong> Radio de 5 metros.</p>
+        <p>Exhala un vapor mágico que interfiere temporalmente con los sentidos olfativos.</p>
+        <p><strong>Efecto:</strong> Dificulta el rastreo por olfato y la detección de sustancias mediante ese sentido.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Inyección de Necrotoxina Menor (軽度壊死毒注射, Keido Neshidoku Chūsha)</h4>
+        <p>Coste: 40 mn</p>
+        <p><strong>Alcance:</strong> Contacto directo.</p>
+        <p>Deposita una pequeña cantidad de energía contaminante sobre la superficie del objetivo.</p>
+        <p><strong>Efecto:</strong> Produce un deterioro mágico localizado que puede ser detenido mediante purificación o tratamiento médico.</p>
+    </div>
+
+    <!-- RANGO B -->
+    <h3 class="rango-titulo">RANGO B — RECONSTRUCCIÓN VISCERAL Y ASEDIO QUIRÚRGICO</h3>
+
+    <div class="habilidad-item">
+        <h4>Autopsia en Vivo: Extracción de Pulso (生体解剖：脈拍抽出, Seitai Kaibō: Myakuhaku Chūshutsu)</h4>
+        <p>Coste: 65 mn</p>
+        <p><strong>Alcance:</strong> Contacto directo.</p>
+        <p>Un golpe de palma libera una interferencia de energía médica que altera temporalmente el ritmo vital del objetivo.</p>
+        <p><strong>Efecto:</strong> Puede provocar mareos intensos y desorientación durante 1 turno. Su aplicación requiere contacto efectivo y puede ser resistida.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Sutura de Emergencia por Necrosis Acelerada (急速壊死緊急縫合, Kyūsoku Necro Kinkyū Hōgō)</h4>
+        <p>Coste: 50 mn</p>
+        <p><strong>Alcance:</strong> Contacto directo.</p>
+        <p>Sella heridas graves mediante una costra de energía médica cauterizante.</p>
+        <p><strong>Efecto:</strong> Detiene hemorragias importantes y estabiliza al herido, aunque requiere tratamiento posterior.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Transplante de Inercia Cinética (運動エネルギー移植, Undō Enerugī Ishoku)</h4>
+        <p>Coste: 55 mn</p>
+        <p><strong>Alcance:</strong> Personal.</p>
+        <p>Absorbe parte de la energía de un impacto mediante una membrana médica y la redirige a través de los dedos.</p>
+        <p><strong>Efecto:</strong> Reduce el daño recibido y permite devolver parte de la fuerza mediante un contraataque. No garantiza anular por completo un ataque.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Disección de Canales de Maná (マナ回路解剖, Mana Kairo Kaibō)</h4>
+        <p>Coste: 60 mn</p>
+        <p><strong>Alcance:</strong> 1,5 metros.</p>
+        <p>Proyecta hojas de energía muy delgadas que interfieren con los canales mágicos de las extremidades.</p>
+        <p><strong>Efecto:</strong> Dificulta el lanzamiento de hechizos que requieren las manos afectadas durante 2 turnos.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Fiebre Sunturial por Aceleración Mitótica (有糸分裂熱病, Yūshi Bunretsu Netsubō)</h4>
+        <p>Coste: 55 mn</p>
+        <p><strong>Alcance:</strong> Contacto directo.</p>
+        <p>Introduce una alteración mágica localizada que provoca una acumulación anormal de tejido energético.</p>
+        <p><strong>Efecto:</strong> Reduce considerablemente la movilidad de una extremidad durante el enfrentamiento.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Kinjutsu Menor: Falsificación de Signos Vitales (偽りの生命兆候, Itsuwari no Seimei Chōkō)</h4>
+        <p>Coste: 50 mn</p>
+        <p><strong>Alcance:</strong> Personal.</p>
+        <p>Modifica artificialmente las señales biológicas y la firma energética del usuario para simular un estado de inconsciencia profunda.</p>
+        <p><strong>Efecto:</strong> Puede engañar diagnósticos mágicos básicos y dificultar la detección de su presencia vital.</p>
+    </div>
+
+    <!-- RANGO A -->
+    <h3 class="rango-titulo">RANGO A — SUPREMACÍA DEL BISTURÍ Y COLAPSO SISTÉMICO</h3>
+
+    <div class="habilidad-item">
+        <h4>Teatro de Cirugía Absoluta: El Matadero del Cirujano (外科医の屠殺場, Gekai no Tosatsujō)</h4>
+        <p>Coste: 120 mn</p>
+        <p><strong>Alcance:</strong> Radio de 25 metros. Altura: 10 metros.</p>
+        <p>Crea una cúpula de maná quirúrgico dentro de la cual el usuario puede manipular objetos y estructuras biológicas mediante control energético.</p>
+        <p><strong>Efecto:</strong> Permite desplazar objetos, alterar estructuras superficiales y realizar procedimientos a distancia. La manipulación de seres vivos requiere superar su resistencia.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Inversión de Polaridad Celular: Necrosis Espejo (細胞極性反転：ミラー壊死, Saibō Kyokusei Hanten: Mirā Necro)</h4>
+        <p>Coste: 110 mn</p>
+        <p><strong>Alcance:</strong> Contacto directo.</p>
+        <p>Transmite un pulso invertido de energía que altera temporalmente el equilibrio mágico de los tejidos.</p>
+        <p><strong>Efecto:</strong> Produce un debilitamiento interno considerable y reduce la capacidad de recuperación del objetivo.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Extracción de Esencia y Sutura de Sombra (影の縫合と本質抽出, Kage no Hōgō to Honshitsu Chūshutsu)</h4>
+        <p>Coste: 130 mn</p>
+        <p><strong>Alcance:</strong> 5 metros.</p>
+        <p>Extrae parte de la firma energética y los reflejos mágicos del objetivo mediante un gancho espectral.</p>
+        <p><strong>Efecto:</strong> Reduce temporalmente sus reflejos y capacidad de reacción. La resistencia mágica puede limitar la duración.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Bisturí de Vacío: Decapitación Celular (真空メス：細胞斬首, Shinkū Mesu: Saibō Zanshu)</h4>
+        <p>Coste: 100 mn</p>
+        <p><strong>Alcance:</strong> 15 metros.</p>
+        <p>Libera una cuchilla de vacío estéril que avanza en línea recta y separa estructuras materiales mediante una vibración de alta precisión.</p>
+        <p><strong>Efecto:</strong> Puede atravesar defensas de gran resistencia, aunque las barreras de rango equivalente pueden detenerla o reducir su potencia.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Purificación de la Carne por Fuego Quirúrgico (外科的炎による肉体の浄化, Gekateki En ni yoru Nikutai no Jōka)</h4>
+        <p>Coste: 140 mn</p>
+        <p><strong>Alcance:</strong> Personal.</p>
+        <p>Envuelve al usuario en una llama blanca y fría que reconoce elementos extraños dentro de su organismo.</p>
+        <p><strong>Efecto:</strong> Elimina venenos, maldiciones y alteraciones de rango A o inferior, siempre que no sean permanentes o de naturaleza superior.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Ocaso del Organismo: Paro Multiorgánico Sincronizado (多臓器同時停止の黄昏, Tazōki Dōji Teishi no Tasogare)</h4>
+        <p>Coste: 150 mn</p>
+        <p><strong>Alcance:</strong> Contacto directo.</p>
+        <p>Concentra un pulso médico de alta precisión en varios puntos energéticos del torso del objetivo.</p>
+        <p><strong>Efecto:</strong> Interrumpe temporalmente sus funciones mágicas y provoca un colapso energético severo. Requiere contacto efectivo y puede ser resistido mediante defensas de rango equivalente.</p>
+    </div>
+
+    <!-- RANGO S -->
+    <h3 class="rango-titulo">RANGO S — KINJUTSU SUPREMO: DOMINIO SOBRE LA VIDA Y LA PUTREFACCIÓN</h3>
+
+    <div class="habilidad-item">
+        <h4>Kinjutsu: Resurrección por Intercambio de Alma y Carne (禁術：魂と肉体の等価交換復活, Kinjutsu: Tamashii to Nikutai no Tōka Kōkan Fukkatsu)</h4>
+        <p>Coste: 250 mn y sacrificio biológico.</p>
+        <p><strong>Alcance:</strong> Radio de 5 metros.</p>
+        <p>Realiza un ritual de cirugía espiritual que intenta recuperar el vínculo entre el alma y el cuerpo de un aliado fallecido.</p>
+        <p><strong>Efecto:</strong> Puede devolver la vida a un aliado bajo condiciones excepcionales. Requiere un sacrificio permanente, un cuerpo viable y la aceptación de las reglas del mundo sobre la muerte. No garantiza el regreso.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>El Jardín de la Putrefacción Eterna (永遠の腐敗の庭, Eien no Fuhai no Niwa)</h4>
+        <p>Coste: 220 mn</p>
+        <p><strong>Alcance:</strong> Radio de 100 metros. Altura: 30 metros.</p>
+        <p>Expande un territorio cubierto por esporas mágicas invisibles generadas mediante maná médico.</p>
+        <p><strong>Efecto:</strong> Debilita progresivamente la regeneración y la estabilidad biológica de quienes permanecen dentro. Los efectos pueden ser contrarrestados mediante purificación o defensas médicas avanzadas.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>Reestructuración Divina del Genoma: Forma del Dios Cirujano (神医の肉体再構築, Shinii no Nikutai Saikōchiku)</h4>
+        <p>Coste: 200 mn</p>
+        <p><strong>Alcance:</strong> Personal. Duración: 2 turnos.</p>
+        <p>El usuario transforma temporalmente su cuerpo en una estructura de filamentos de maná médico que puede reorganizar.</p>
+        <p><strong>Efecto:</strong> Obtiene una resistencia física extraordinaria y protección frente a cortes y venenos. No concede inmunidad absoluta ni impide ser contenido o contrarrestado.</p>
+    </div>
+
+    <div class="habilidad-item">
+        <h4>El Juicio del Reloj Biológico (生物学的時計の審判, Seibutsugakuteki Tokei no Shinpan)</h4>
+        <p>Coste: 230 mn</p>
+        <p><strong>Alcance:</strong> 20 metros.</p>
+        <p>Apunta al objetivo con un dedo cubierto de maná denso y altera temporalmente el ritmo de sus procesos biológicos.</p>
+        <p><strong>Efecto:</strong> Provoca un deterioro energético y físico progresivo que reduce su fuerza y velocidad. Puede resistirse mediante defensas mágicas de alto rango.</p>
     </div>
 
 </section>
@@ -2823,7 +5298,7 @@ function mostrarSeccion(seccion) {
         document.getElementById("btn-mapa").classList.add("activo");
     }
 
-  if (["catalogo","slime","serpiente","cocodrilo","lagarto","arpia","gyojin","demonios","dragonoid","angel","elementos","fuego"].includes(seccion)) {
+  if (["catalogo","slime","serpiente","cocodrilo","lagarto","arpia","gyojin","demonios","dragonoid","angel","elementos","fuego","viento","tierra","agua","ilusion","luz","oscuridad","medicina"].includes(seccion)) {
         document.getElementById("btn-catalogo").classList.add("activo");
     }
 
