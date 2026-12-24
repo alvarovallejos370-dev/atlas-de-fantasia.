@@ -349,14 +349,7 @@ h1{font-size:28px;letter-spacing:3px}
 
 <div class="contenedor">
 
-<aside class="panel">
-    <h2>Exploración</h2>
-    <nav>
-        <button id="btn-mapa" class="activo" onclick="mostrarSeccion('mapa')">Mapa del mundo</button>
-        <button onclick="mostrarSeccion('mapa')">Ciudades</button>
-        <button id="btn-catalogo" onclick="mostrarSeccion('catalogo')">Razas</button>
-    </nav>
-</aside>
+
 
 <main class="mapa">
 
@@ -390,7 +383,7 @@ h1{font-size:28px;letter-spacing:3px}
         'Región del noroeste. Una tierra marcada por territorios agrestes, montañas y asentamientos fronterizos.'
     )"
     title="Explorar Kaosu"
-    style="left: 21.8%; top: 14.6%;">
+    style="left: 6%; top: 35%;">
 </button>
 
 <!-- REGION AKAI YUKI -->
@@ -401,7 +394,7 @@ h1{font-size:28px;letter-spacing:3px}
         'Región del norte, conocida como la tierra de la nieve roja.'
     )"
     title="Explorar Akai Yuki"
-    style="left: 49.2%; top: 14.6%;">
+    style="left: 40%; top: 10%;">
 </button>
 <!-- REGION CHIJO NO SEITO -->
 <button
@@ -411,7 +404,7 @@ h1{font-size:28px;letter-spacing:3px}
         'Región occidental del mundo.'
     )"
     title="Explorar Chijō no Seito"
-   style="left: 21%; top: 38%;"></button>
+   style="left: 12%; top: 38%;"></button>
 </button>
 <!-- REGION MA NO TAIRIKU -->
 <button
@@ -421,7 +414,7 @@ h1{font-size:28px;letter-spacing:3px}
         'Continente del noreste, hogar de los demonios.'
     )"
     title="Explorar Ma no Tairiku"
-    style="left: 77%; top: 15%;">
+    style="left: 77%; top: 25%;">
 </button>
 <!-- REGION CHUO TAIRIKU -->
 <button
@@ -441,7 +434,7 @@ h1{font-size:28px;letter-spacing:3px}
         'Región del sur, conocida como el país del sol.'
     )"
     title="Explorar Taiyō no Kuni"
-  style="left: 50%; top: 72%;"></button>
+  style="left: 55%; top: 60%;"></button>
 </button>
 <!-- REGION RYU NO KASE -->
 <button
@@ -451,7 +444,7 @@ h1{font-size:28px;letter-spacing:3px}
         'Región del suroeste, conocida como el viento del dragón.'
     )"
     title="Explorar Ryū no Kase"
-  style="left: 35%; top: 77%;"></button>
+  style="left: 34%; top: 78%;"></button>
 </button>
 <!-- REGION ENRUI CHUSEKI-CHI -->
 <button
@@ -461,7 +454,7 @@ h1{font-size:28px;letter-spacing:3px}
         'Región insular ubicada al suroeste del mundo.'
     )"
     title="Explorar Enrui Chūseki-chi"
-  style="left: 17%; top: 80%;"></button>
+  style="left: 8%; top: 82%;"></button>
 </button>
 <!-- REGION KURAI MORI -->
 <button
@@ -471,7 +464,7 @@ h1{font-size:28px;letter-spacing:3px}
         'Región del sureste, conocida como el bosque oscuro.'
     )"
     title="Explorar Kurai Mori"
-    style="left: 82%; top: 65%;"></button>
+    style="left: 81%; top: 64%;"></button>
 </button>
 <!-- REGION SEICHI -->
 <button
@@ -577,7 +570,11 @@ h1{font-size:28px;letter-spacing:3px}
     <span>VER FICHA →</span>
 </button>
     </div>
-
+<button class="tarjeta-raza" onclick="mostrarSeccion('elfos')">
+    <h3>10. Elfos</h3>
+    <p>Guardianes de la silvicultura y tejedores de madera.</p>
+    <span>VER FICHA</span>
+</button>
 </section>
 <!-- CATÁLOGO DE ELEMENTOS -->
 <section id="vista-elementos" class="vista">
@@ -4239,6 +4236,7 @@ h1{font-size:28px;letter-spacing:3px}
         <p>La estirpe Arpía representa la libertad, la velocidad y la supremacía aérea. Sus individuos encuentran su mayor potencial en los cielos, donde pueden aprovechar las corrientes, controlar las alturas y desplazarse con una libertad que pocas razas pueden igualar.</p>
         <p class="nota-raza">Principio fundamental: dominar los cielos, controlar el viento y convertir la altura en una ventaja.</p>
     </div>
+
 </section>
 <!-- FICHA GYOJIN -->
 <section id="vista-gyojin" class="vista">
@@ -5413,6 +5411,211 @@ h1{font-size:28px;letter-spacing:3px}
     </div>
 
 </section>
+
+<!-- FICHA ELFOS -->
+<section id="vista-elfos" class="vista">
+
+    <button class="boton-volver" onclick="mostrarSeccion('catalogo')">← Volver al catálogo</button>
+
+    <div class="titulo-raza">
+        <h2>🌿 RAZA: ELFOS</h2>
+        <p>Guardianes de la Silvicultura y Tejedores de Madera</p>
+        <span class="etiqueta">ESTIRPE ARBÓREA</span>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>🌳 Filosofía y naturaleza</h3>
+        <p><strong>Filosofía:</strong> Crecimiento Orgánico, Simbiosis Vital, Ilusión Botánica y Dominio Leñoso.</p>
+        <p>Estirpe arbórea de sentidos agudos y vínculo ancestral con los ecosistemas vivos. Canalizan maná a través de savia, esporas, raíces y madera endurecida para imponer ilusiones sensoriales, invocar criaturas del bosque y controlar el campo.</p>
+    </div>
+
+    <div class="bloque-raza">
+        <h3>𓆤 Pasivas, invocación y debilidades</h3>
+
+        <div class="habilidad-item">
+            <strong>1. Resonancia Silvestre</strong>
+            <p>Sus sentidos leen vibraciones de raíces, brisa y follaje, detectando emboscadas o alteraciones del entorno antes de ver al rival.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>2. Afinidad de Invocación</strong>
+            <p>Pacto natural con criaturas del bosque y espíritus de flora; reduce la fricción de vínculo, facilita órdenes combinadas y sostiene invocaciones activas sin perder foco.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>3. Corteza de Savia</strong>
+            <p>Piel y tejidos reforzados con resina orgánica que amortiguan cortes superficiales y cierran rasguños menores con el tiempo.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>4. Fotosíntesis de Maná</strong>
+            <p>En bosques, luz solar directa o zonas con vegetación densa recupera estabilidad y fluidez de maná con mayor constancia.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>5. Invocación Inicial (Pacto de Entrada)</strong>
+            <p>Desde Rango D cuenta con un compañero menor vinculado (ej. Cervatillo de Esporas o Cuervo de Corteza): explorador, rastreador y hostigador ligero que obedece señales de maná sin requerir un gran despliegue inicial.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>6. Fragilidad Ígnea (Debilidad)</strong>
+            <p>El fuego sostenido, calor extremo o deforestación total carbonizan sus construcciones, agotan su reserva de maná y encarecen sus técnicas en +15mn.</p>
+        </div>
+    </div>
+
+    <!-- RANGO D -->
+    <div class="rango">
+        <h4>🍃 RANGO D — Brotes, Esporas y Pacto Inicial</h4>
+
+        <div class="habilidad-item">
+            <strong>Látigo de Enredadera (蔓鞭, Tsuru Muchi) [-5mn]</strong>
+            <p><b>Alcance:</b> Lineal (5 m).</p>
+            <p>Canaliza maná en lianas fibrosas que azotan, desarman o traban extremidades ligeras.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Velo de Pétalos (花弁幕, Kaben Maku) [-5mn]</strong>
+            <p><b>Alcance:</b> Área (4 m).</p>
+            <p>Libera una cortina de pétalos cargados de maná que bloquea líneas de visión y disipa polvo o humo.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ilusión de Rama Falsa (幻枝, Genshi) [-10mn]</strong>
+            <p><b>Alcance:</b> Lineal (6 m).</p>
+            <p>Proyecta una ilusión botánica que simula troncos, huecos o senderos inexistentes para forzar pasos en falso y desviar cargas.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Llamado de Pacto Menor (契約召喚・芽, Keiyaku Shōkan: Me) [-10mn]</strong>
+            <p><b>Alcance:</b> Cercano (4 m).</p>
+            <p>Materializa su invocación inicial de bosque para vigilar flancos, marcar huellas y hostigar retaguardias.</p>
+        </div>
+    </div>
+
+    <!-- RANGO C -->
+    <div class="rango">
+        <h4>🍃 RANGO C — Raíces, Ilusión Floral y Contención</h4>
+
+        <div class="habilidad-item">
+            <strong>Prisión de Raíces (根縛牢, Konbaku Rō) [-15mn]</strong>
+            <p><b>Alcance:</b> Área (7 m).</p>
+            <p>Hace brotar raíces trenzadas con maná desde el subsuelo para inmovilizar tobillos y cortar cargas.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ilusión de Floración Engañosa (惑華, Wakuka) [-20mn]</strong>
+            <p><b>Alcance:</b> Área (8 m).</p>
+            <p>Siembra un manto de flores ilusorias que superpone direcciones de ataque, duplica siluetas vegetales y retrasa la lectura visual.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Espinas de Resina (樹脂棘, Jushi Kyoku) [-15mn]</strong>
+            <p><b>Alcance:</b> Lineal (9 m).</p>
+            <p>Dispara dardos de savia endurecida con maná que se adhieren a armaduras y dificultan el movimiento.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Muro de Troncos (木壁陣, Mokubeijin) [-20mn]</strong>
+            <p><b>Alcance:</b> Personal / Frontal (5 m).</p>
+            <p>Levanta una empalizada de madera densa energizada para frenar proyectiles y embates medios.</p>
+        </div>
+    </div>
+
+    <!-- RANGO B -->
+    <div class="rango">
+        <h4>🍃 RANGO B — Madera Adaptable e Ilusión Arbórea</h4>
+
+        <div class="habilidad-item">
+            <strong>Manos de Corteza (樹皮手, Juhishu) [-30mn]</strong>
+            <p><b>Alcance:</b> Área (10 m).</p>
+            <p>Proyecta extremidades leñosas articuladas desde el suelo o árboles cercanos para sujetar, aplastar o desviar armas.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ilusión de Árbol de Cautiverio (樹縛, Jubaku) [-35mn]</strong>
+            <p><b>Alcance:</b> Lineal / Área (12 m).</p>
+            <p>Impone la ilusión sensorial de ramas y lianas que aprisionan al rival, saturando su percepción mientras el elfo se reposiciona.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Domo de Hiedra (蔦穹窿, Tsuta Kyūryū) [-35mn]</strong>
+            <p><b>Alcance:</b> Área (8 m).</p>
+            <p>Entreteje una cúpula vegetal con maná que absorbe impactos y aísla ondas explosivas moderadas.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Invocación de Manada Silvestre (森群召喚, Morigun Shōkan) [-40mn]</strong>
+            <p><b>Alcance:</b> Área (14 m).</p>
+            <p>Convoca bestias de afinidad arbórea (lobos de musgo, aves de copa) coordinadas con su invocación inicial para flanquear.</p>
+        </div>
+    </div>
+
+    <!-- RANGO A -->
+    <div class="rango">
+        <h4>🍃 RANGO A — Artes de Bosque y Dominio Leñoso</h4>
+
+        <div class="habilidad-item">
+            <strong>Nacimiento de Arboleda (樹海降誕, Jukai Kōtan) [-65mn]</strong>
+            <p><b>Alcance:</b> Área (22 m).</p>
+            <p>Hace germinar un bosque denso de troncos y ramas en segundos para romper visibilidad, elevar coberturas y restringir rutas.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ilusión de Jardín de Silencio (寂園, Jakuen) [-65mn]</strong>
+            <p><b>Alcance:</b> Área (18 m).</p>
+            <p>Envuelve el perímetro en una arboleda en flor ilusoria que apaga referencias auditivas y desfasa la coordinación rival.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Gólem de Corteza Ancestral (古木巨像, Koboku Kyozō) [-70mn]</strong>
+            <p><b>Alcance:</b> Área (16 m).</p>
+            <p>Ensambla un coloso de madera y raíz impulsado por maná para demoler defensas y sostener frentes.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Lluvia de Polen Letárgico (眠粉雨, Minpun Ame) [-55mn]</strong>
+            <p><b>Alcance:</b> Área (16 m).</p>
+            <p>Dispersa esporas cargadas de maná que embotan reflejos y vuelven pesada la respiración rival.</p>
+        </div>
+    </div>
+
+    <!-- RANGO S -->
+    <div class="rango">
+        <h4>🍃 RANGO S — Límite de Estirpe y Campo</h4>
+
+        <div class="habilidad-item">
+            <strong>Santuario del Árbol Madre (母樹領域, Boju Ryōiki) [-155mn] [CAMPO]</strong>
+            <p><b>Alcance:</b> Área (30 m).</p>
+            <p>Transforma el campo en un santuario vivo de raíces colosales y dosel cerrado; anula terrenos yermos y alimenta técnicas vegetales e invocaciones.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Dragones de Madera (木龍陣, Mokuryūjin) [-150mn]</strong>
+            <p><b>Alcance:</b> Área (26 m).</p>
+            <p>Despliega serpientes-dragón de madera energizada que rodean, aplastan y drenan el flujo de maná de objetivos atrapados.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Ilusión del Bosque de Mil Flores (千華林, Senkarin) [-150mn]</strong>
+            <p><b>Alcance:</b> Área (25 m).</p>
+            <p>Satura los sentidos con una selva en floración perpetua que fragmenta el horizonte, multiplica presencias y quiebra la orientación espacial.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Advenimiento del Coloso de Copa (冠樹神降, Kanju Shinkō) [-170mn]</strong>
+            <p><b>Alcance:</b> Área (28 m).</p>
+            <p>Erige un titán de madera y enredaderas blindadas con maná capaz de barrer fortificaciones y anclar el campo.</p>
+        </div>
+
+        <div class="habilidad-item">
+            <strong>Guardián Primigenio del Pacto (原初契約獣, Gensho Keiyakujū) [-160mn]</strong>
+            <p><b>Alcance:</b> Área (24 m).</p>
+            <p>Invoca una bestia ancestral de la arboleda en sincronía total con su invocación inicial para ejecutar emboscadas coordinadas.</p>
+        </div>
+    </div>
+
+</section>
+<!-- FIN FICHA ELFOS -->
 
 </section>
 
