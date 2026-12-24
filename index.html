@@ -94,6 +94,81 @@ h1{font-size:28px;letter-spacing:3px}
 .mapa{padding:10px}
 .zona-exploracion{height:500px}
 }
+
+/* VENTANA DE REGIONES */
+.ventana-region {
+    display: none;
+    position: absolute;
+    z-index: 100;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+    max-width: 90%;
+    padding: 28px;
+    background: #191d24;
+    color: #e0d6c3;
+    border: 2px solid #b99755;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+}
+
+.ventana-region.activa {
+    display: block;
+}
+
+.ventana-region h2 {
+    color: #d6b36a;
+    margin-bottom: 15px;
+    padding-right: 25px;
+}
+
+.ventana-region h3 {
+    color: #d6b36a;
+    margin-top: 22px;
+    margin-bottom: 8px;
+}
+
+.ventana-region p {
+    line-height: 1.6;
+}
+
+.cerrar-region {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: transparent;
+    color: #e0d6c3;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* MARCADORES DEL MAPA */
+.marcador-region {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #b99755;
+    border: 2px solid #fff0c5;
+    cursor: pointer;
+    box-shadow: 0 0 12px #b99755;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.marcador-region:hover {
+    transform: translate(-50%, -50%) scale(1.5);
+    box-shadow: 0 0 20px #e6c477;
+}
+
+
+.cerrar-region:hover {
+    color: #d6b36a;
+}
+
 </style>
 </head>
 
@@ -116,6 +191,7 @@ h1{font-size:28px;letter-spacing:3px}
     <button id="btn-ciudades" onclick="mostrarSeccion('ciudades')">Ciudades</button>
     <button id="btn-catalogo" onclick="mostrarSeccion('catalogo')">Razas</button>
     <button onclick="mostrarSeccion('bestiario')">Bestiario</button>
+    <button onclick="mostrarSeccion('elementos')">Elementos</button>
 </nav>
 
 </header>
@@ -156,7 +232,136 @@ h1{font-size:28px;letter-spacing:3px}
                 style="display: block; width: 1100px; max-width: none; height: auto;"
             >
 
+<!-- REGION KAOSU -->
+<button
+    class="marcador-region"
+    onclick="abrirRegion(
+        'KAOSU',
+        'Región del noroeste. Una tierra marcada por territorios agrestes, montañas y asentamientos fronterizos.'
+    )"
+    title="Explorar Kaosu"
+    style="left: 21.8%; top: 14.6%;">
+</button>
+
+<!-- REGION AKAI YUKI -->
+<button
+    class="marcador-region"
+    onclick="abrirRegion(
+        'AKAI YUKI',
+        'Región del norte, conocida como la tierra de la nieve roja.'
+    )"
+    title="Explorar Akai Yuki"
+    style="left: 49.2%; top: 14.6%;">
+</button>
+<!-- REGION CHIJO NO SEITO -->
+<button
+    class="marcador-region"
+    onclick="abrirRegion(
+        'CHIJŌ NO SEITO',
+        'Región occidental del mundo.'
+    )"
+    title="Explorar Chijō no Seito"
+   style="left: 21%; top: 38%;"></button>
+</button>
+<!-- REGION MA NO TAIRIKU -->
+<button
+    class="marcador-region"
+    onclick="abrirRegion(
+        'MA NO TAIRIKU',
+        'Continente del noreste, hogar de los demonios.'
+    )"
+    title="Explorar Ma no Tairiku"
+    style="left: 77%; top: 15%;">
+</button>
+<!-- REGION CHUO TAIRIKU -->
+<button
+    class="marcador-region"
+    onclick="abrirRegion(
+        'CHŪŌ TAIRIKU',
+        'Región central del mundo.'
+    )"
+    title="Explorar Chūō Tairiku"
+    style="left: 50%; top: 44%;"></button>
+</button>
+<!-- REGION TAIYO NO KUNI -->
+<button
+    class="marcador-region"
+    onclick="abrirRegion(
+        'TAIYŌ NO KUNI',
+        'Región del sur, conocida como el país del sol.'
+    )"
+    title="Explorar Taiyō no Kuni"
+  style="left: 50%; top: 72%;"></button>
+</button>
+<!-- REGION RYU NO KASE -->
+<button
+    class="marcador-region"
+    onclick="abrirRegion(
+        'RYŪ NO KASE',
+        'Región del suroeste, conocida como el viento del dragón.'
+    )"
+    title="Explorar Ryū no Kase"
+  style="left: 35%; top: 77%;"></button>
+</button>
+<!-- REGION ENRUI CHUSEKI-CHI -->
+<button
+    class="marcador-region"
+    onclick="abrirRegion(
+        'ENRUI CHŪSEKI-CHI',
+        'Región insular ubicada al suroeste del mundo.'
+    )"
+    title="Explorar Enrui Chūseki-chi"
+  style="left: 17%; top: 80%;"></button>
+</button>
+<!-- REGION KURAI MORI -->
+<button
+    class="marcador-region"
+    onclick="abrirRegion(
+        'KURAI MORI',
+        'Región del sureste, conocida como el bosque oscuro.'
+    )"
+    title="Explorar Kurai Mori"
+    style="left: 82%; top: 65%;"></button>
+</button>
+<!-- REGION SEICHI -->
+<button
+    class="marcador-region"
+    onclick="abrirRegion(
+        'SEICHI',
+        'Región del este, conocida como la tierra sagrada.'
+    )"
+    title="Explorar Seichi"
+    style="left: 87%; top: 43%;">
+</button>
+<!-- REGION SHINSEINA TOCHI -->
+<button
+    class="marcador-region"
+    onclick="abrirRegion(
+        'SHINSEINA TOCHI',
+        'Región marcada por una antigua ruina sagrada y un portal interdimensional.'
+    )"
+    title="Explorar Shinseina Tochi"
+  style="left: 68%; top: 10%;"></button>
+</button>
+
         </div>
+    </div>
+</div>
+
+<!-- VENTANA DE INFORMACIÓN DE REGIÓN -->
+<div id="ventana-region" class="ventana-region">
+    <button class="cerrar-region"
+            onclick="cerrarRegion()">✕</button>
+
+    <h2 id="region-titulo">Nombre de la región</h2>
+
+    <p id="region-descripcion">
+        Información de la región.
+    </p>
+
+    <div id="region-ciudades">
+        <h3>Asentamientos</h3>
+        <div id="region-lista"></div>
     </div>
 </div>
 
@@ -222,6 +427,340 @@ h1{font-size:28px;letter-spacing:3px}
     <span>VER FICHA →</span>
 </button>
     </div>
+
+</section>
+<!-- CATÁLOGO DE ELEMENTOS -->
+<section id="vista-elementos" class="vista">
+
+    <div class="titulo-raza">
+        <h2>CATÁLOGO DE ELEMENTOS</h2>
+        <p>Registro de las distintas naturalezas mágicas</p>
+        <span class="etiqueta">ARCHIVO ELEMENTAL</span>
+    </div>
+
+    <div class="catalogo">
+
+        <button class="tarjeta-raza" onclick="mostrarSeccion('fuego')">
+            <div class="icono-raza">🔥</div>
+            <h3>Magia de Fuego</h3>
+            <p>Kamigami</p>
+        </button>
+
+    </div>
+
+</section>
+<!-- FICHA MAGIA DE FUEGO -->
+<section id="vista-fuego" class="vista">
+
+    <button class="boton-volver" onclick="mostrarSeccion('elementos')">
+        ← Volver a Elementos
+    </button>
+
+    <div class="titulo-raza">
+        <h2>🔥 MAGIA DE FUEGO</h2>
+        <p>Kamigami — Naturaleza y Rangos</p>
+        <span class="etiqueta">ARCHIVO ELEMENTAL</span>
+    </div>
+
+    <div class="contenido-ficha">
+
+        <h3>Naturaleza</h3>
+
+        <p>
+            La Magia de Fuego proviene principalmente de los magos de Kamigami.
+            Se especializa en la combustión y la manipulación de la energía térmica,
+            transformando el maná en llamas, plasma o calor puro para el combate ofensivo.
+        </p>
+
+        <h3>Afinidades</h3>
+
+        <p>
+            Posee ventaja sobre el Viento, que realimenta sus llamas,
+            y debilidad ante el Agua, que sofoca sus altas temperaturas con facilidad.
+        </p>
+<h3>🔥 HECHIZOS — RANGO D</h3>
+
+<div class="habilidad-item">
+    <h4>🔥 Chispa Fugaz: Proyectil Ígneo</h4>
+    <p>Coste: 15 mn</p>
+    <p>Concentra una pequeña esfera de fuego en las yemas para dispararla en línea recta.</p>
+    <p><strong>Alcance:</strong> 10 m. | <strong>Dimensiones:</strong> 10 × 10 cm.</p>
+    <p><strong>Efecto:</strong> Hostiga al rival a media distancia.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Cauterización: Impulso Térmico</h4>
+    <p>Coste: 15 mn</p>
+    <p>Eleva el calor milimétricamente en la superficie de la piel afectada para sellar heridas.</p>
+    <p><strong>Alcance:</strong> Contacto (0 m). | <strong>Dimensiones:</strong> Grosor milimétrico.</p>
+    <p><strong>Efecto:</strong> Cierra vasos sanguíneos dañados.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Luz de Guía: Candela Flotante</h4>
+    <p>Coste: 10 mn</p>
+    <p>Externaliza energía interna en una flama constante que levita y sigue al usuario.</p>
+    <p><strong>Alcance:</strong> Seguimiento a 3 m. | <strong>Dimensiones:</strong> 15 × 15 cm.</p>
+    <p><strong>Efecto:</strong> Ilumina áreas oscuras.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Fuego Sordo: Ignición de Contacto</h4>
+    <p>Coste: 20 mn</p>
+    <p>Imbuye la palma con calor concentrado sin llamas visibles para calentar o quemar al tocar.</p>
+    <p><strong>Alcance:</strong> Contacto directo (0 m).</p>
+    <p><strong>Efecto:</strong> Quema al contacto o calienta metales.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Gran Esfera de Combustión Súbita</h4>
+    <p>Coste: 20 mn</p>
+    <p>Concentra maná en el pecho y expulsa una esfera de llamas comprimidas.</p>
+    <p><strong>Alcance:</strong> 4 m. | <strong>Diámetro:</strong> 1,2 m.</p>
+    <p><strong>Efecto:</strong> Destruye coberturas frontales en un radio cerrado.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Dardo de Fuego Estelar</h4>
+    <p>Coste: 15 mn</p>
+    <p>Reviste el filo de un arma o empuñadura con una estela de calor abrasivo.</p>
+    <p><strong>Alcance:</strong> Cuerpo a cuerpo / arma. | <strong>Grosor:</strong> 2 cm.</p>
+    <p><strong>Efecto:</strong> Incrementa el daño de corte y produce quemaduras superficiales.</p>
+</div>
+
+
+<h3>🔥 HECHIZOS — RANGO C</h3>
+
+<div class="habilidad-item">
+    <h4>🔥 Destello Lineal: Ráfaga de Asfalto</h4>
+    <p>Coste: 25 mn</p>
+    <p>Comprime el aire antes de liberarlo en un chorro continuo de llamas de alta presión.</p>
+    <p><strong>Alcance:</strong> 10 m. | <strong>Dimensiones:</strong> 60 × 60 cm.</p>
+    <p><strong>Efecto:</strong> Ataque continuo de fuego frontal.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Propulsión Menor: Escape Térmico</h4>
+    <p>Coste: 30 mn</p>
+    <p>Genera un impulso cinético mediante una ráfaga de calor hacia el suelo.</p>
+    <p><strong>Desplazamiento:</strong> 8 m.</p>
+    <p><strong>Efecto:</strong> Permite realizar un salto extendido para esquivar o reposicionarse.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Escudo Flasante: Muro de Combustión</h4>
+    <p>Coste: 30 mn</p>
+    <p>Crea una cortina de fuego denso frente al usuario.</p>
+    <p><strong>Alcance:</strong> 2 m. | <strong>Dimensiones:</strong> 15 cm de grosor y 2 m de altura.</p>
+    <p><strong>Efecto:</strong> Barrera defensiva contra ataques frontales.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Lazo Ígneo: Latigazo de Brasa</h4>
+    <p>Coste: 25 mn</p>
+    <p>Crea un hilo de fuego flexible que puede extenderse y ondear.</p>
+    <p><strong>Alcance:</strong> 7 m. | <strong>Grosor:</strong> 5 cm.</p>
+    <p><strong>Efecto:</strong> Permite enganchar extremidades o jalar objetos.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Ráfaga de Artillería Ígnea</h4>
+    <p>Coste: 30 mn</p>
+    <p>Lanza múltiples proyectiles esféricos de fuego en una ráfaga continua.</p>
+    <p><strong>Alcance:</strong> 14 m. | <strong>Diámetro:</strong> 30 cm por orbe.</p>
+    <p><strong>Efecto:</strong> Presiona al rival mediante múltiples impactos.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Embestida de Antorcha Humana</h4>
+    <p>Coste: 25 mn</p>
+    <p>Reviste la piel con una capa fina de llamas que no queman al usuario.</p>
+    <p><strong>Alcance:</strong> Personal (0 m). | <strong>Grosor:</strong> 5 cm.</p>
+    <p><strong>Efecto:</strong> Disuade ataques cuerpo a cuerpo directos.</p>
+</div>
+
+<h3>🔥 HECHIZOS — RANGO B</h3>
+
+<div class="habilidad-item">
+    <h4>🔥 Detonación de Impacto: Esferas de Concusión</h4>
+    <p>Coste: 35 mn</p>
+    <p>Crea hasta tres orbes de fuego denso guiados por la voluntad del mago.</p>
+    <p><strong>Alcance:</strong> 16 m. | <strong>Diámetro:</strong> 40 cm por orbe.</p>
+    <p><strong>Efecto:</strong> Explosión con onda expansiva al contacto.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Barrera Convectiva: Torbellino de Chispas</h4>
+    <p>Coste: 30 mn</p>
+    <p>Genera un cilindro defensivo mediante una espiral de aire caliente.</p>
+    <p><strong>Radio:</strong> 3 m. | <strong>Altura:</strong> 2,5 m.</p>
+    <p><strong>Efecto:</strong> Muro defensivo omnidireccional.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Erupción Menor: Pilares de Ignición</h4>
+    <p>Coste: 40 mn</p>
+    <p>Hace brotar dos columnas de fuego desde el subsuelo.</p>
+    <p><strong>Alcance:</strong> 12 m. | <strong>Altura:</strong> 2 m.</p>
+    <p><strong>Efecto:</strong> Dificulta el desplazamiento por el área.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Magia de Humo: Sofocación por Ceniza</h4>
+    <p>Coste: 35 mn</p>
+    <p>Expulsa una nube densa y gris de partículas.</p>
+    <p><strong>Radio:</strong> 10 m. | <strong>Altura:</strong> 3 m.</p>
+    <p><strong>Efecto:</strong> Reduce la visibilidad y obstaculiza la visión.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Espiral de Descenso Abrasivo</h4>
+    <p>Coste: 40 mn</p>
+    <p>Envuelve al usuario y al rival en una espiral descendente de llamas.</p>
+    <p><strong>Alcance:</strong> Cuerpo a cuerpo. | <strong>Elevación:</strong> 5 m.</p>
+    <p><strong>Efecto:</strong> Derriba al oponente.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Prisión de Magma Sólido</h4>
+    <p>Coste: 45 mn</p>
+    <p>Eleva muros de piedra semitérmica y magma viscoso para formar una celda.</p>
+    <p><strong>Alcance:</strong> 14 m. | <strong>Altura:</strong> 2 m.</p>
+    <p><strong>Efecto:</strong> Inmoviliza al objetivo.</p>
+</div>
+<h3>🔥 HECHIZOS — RANGO A</h3>
+
+<div class="habilidad-item">
+    <h4>🔥 Fisura Térmica: Estallido Terrestre</h4>
+    <p>Coste: 50 mn</p>
+    <p>Hace que el terreno bajo el objetivo irrumpa en una columna de fuego y escombros.</p>
+    <p><strong>Alcance:</strong> 35 m. | <strong>Dimensiones:</strong> 1,5 m de diámetro y 5 m de altura.</p>
+    <p><strong>Efecto:</strong> Provoca una explosión vertical desde el terreno.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Arco de Plasma: Saeta Incandescente</h4>
+    <p>Coste: 55 mn</p>
+    <p>Crea un proyectil de plasma extremadamente delgado y brillante.</p>
+    <p><strong>Alcance:</strong> 60 m. | <strong>Dimensiones:</strong> 5 cm de grosor.</p>
+    <p><strong>Efecto:</strong> Ataque de gran precisión contra defensas resistentes.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Furia Viviente: Bestias de Llama</h4>
+    <p>Coste: 60 mn</p>
+    <p>Modela el fuego con formas de felinos o lobos autónomos.</p>
+    <p><strong>Alcance:</strong> Invocación a 20 m. | <strong>Altura:</strong> 1,8 m por bestia.</p>
+    <p><strong>Efecto:</strong> Las bestias pueden asediar desde distintos flancos.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Ignición de Sangre: Purga Térmica</h4>
+    <p>Coste: 45 mn</p>
+    <p>Eleva la temperatura corporal interna para ayudar a neutralizar toxinas.</p>
+    <p><strong>Alcance:</strong> Personal (0 m).</p>
+    <p><strong>Efecto:</strong> Ayuda a liberar al usuario de ciertos venenos o efectos de parálisis.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Flecha de Fuego Inextinguible</h4>
+    <p>Coste: 60 mn</p>
+    <p>Concentra llamas persistentes en un proyectil punzante con forma de flecha.</p>
+    <p><strong>Alcance:</strong> 70 m. | <strong>Dimensiones:</strong> 15 cm de grosor y 2 m de longitud.</p>
+    <p><strong>Efecto:</strong> Perfora defensas y mantiene su combustión.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Purgatorio de Llama Radiante</h4>
+    <p>Coste: 65 mn</p>
+    <p>El usuario se desplaza dejando una silueta flamígera a su paso.</p>
+    <p><strong>Avance:</strong> 25 m. | <strong>Estela:</strong> 2 m de grosor y altura.</p>
+    <p><strong>Efecto:</strong> Devasta el terreno a lo largo de su trayectoria.</p>
+</div>
+<h3>🔥 HECHIZOS — RANGO S</h3>
+
+<div class="habilidad-item">
+    <h4>🔥 Ignición de Área: Domo de Incineración</h4>
+    <p>Coste: 85 mn</p>
+    <p>Libera una onda expansiva de calor acumulado que se propaga radialmente.</p>
+    <p><strong>Radio:</strong> 15 m. | <strong>Altura:</strong> 4 m.</p>
+    <p><strong>Efecto:</strong> Incinera el área y despeja el entorno cercano.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Crisol Absoluto: Armadura de Plasma</h4>
+    <p>Coste: 70 mn</p>
+    <p>Envuelve al usuario en un escudo de radiación térmica extrema de color blanquecino.</p>
+    <p><strong>Alcance:</strong> Personal (0 m). | <strong>Aura:</strong> 30 cm.</p>
+    <p><strong>Efecto:</strong> Genera una defensa térmica alrededor del usuario.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Llamado del Fénix: Calamidad Voladora</h4>
+    <p>Coste: 90 mn</p>
+    <p>Lanza una masa de fuego con forma de ave que asciende y luego desciende en picada.</p>
+    <p><strong>Alcance:</strong> 80 m. | <strong>Envergadura:</strong> 5 m. | <strong>Altura:</strong> 6 m.</p>
+    <p><strong>Efecto:</strong> Gran impacto elemental y ventaja contra magias de agua y hielo.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Vacío Térmico: Esfera de Convección Inversa</h4>
+    <p>Coste: 80 mn</p>
+    <p>Absorbe el calor de un área para concentrarlo en un punto central.</p>
+    <p><strong>Radio:</strong> 10 m. | <strong>Núcleo:</strong> 1 m.</p>
+    <p><strong>Efecto:</strong> Genera una implosión seguida de una liberación térmica.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Dominio de Calor Absoluto</h4>
+    <p>Coste: 95 mn</p>
+    <p>Crea un dominio térmico donde los objetos comienzan a fundirse progresivamente.</p>
+    <p><strong>Radio:</strong> 12 m. | <strong>Altura:</strong> 5 m.</p>
+    <p><strong>Efecto:</strong> Controla el entorno mediante temperaturas extremas.</p>
+</div>
+<h3>🔥 HECHIZOS — RANGO SS</h3>
+
+<div class="habilidad-item">
+    <h4>🔥 Estallido Solar: Núcleo de Presión</h4>
+    <p>Coste: 110 mn</p>
+    <p>Condensa oxígeno y calor en una esfera incandescente.</p>
+    <p><strong>Alcance:</strong> 150 m. | <strong>Diámetro:</strong> 8 m.</p>
+    <p><strong>Efecto:</strong> Gran liberación de energía térmica.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Juicio Planetario: Infierno Subterráneo</h4>
+    <p>Coste: 130 mn</p>
+    <p>Transforma una extensa zona del terreno en magma durante 3 posts.</p>
+    <p><strong>Radio:</strong> 50 m.</p>
+    <p><strong>Efecto:</strong> Altera profundamente el terreno de combate.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Juicio del Dragón Celeste: Torrente Cero</h4>
+    <p>Coste: 125 mn</p>
+    <p>Libera un torrente de plasma azul y blanco concentrado.</p>
+    <p><strong>Alcance:</strong> 500 m. | <strong>Grosor:</strong> 1,5 m.</p>
+    <p><strong>Efecto:</strong> Poder elemental de alcance extraordinario.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Ceniza Absoluta: Manto de la No-Existencia</h4>
+    <p>Coste: 140 mn</p>
+    <p>Genera un campo térmico omnidireccional que consume humedad y oxígeno.</p>
+    <p><strong>Radio:</strong> 40 m. | <strong>Altura:</strong> 10 m.</p>
+    <p><strong>Efecto:</strong> Disipa ataques de rango A o inferior, según las reglas del sistema.</p>
+</div>
+
+<div class="habilidad-item">
+    <h4>🔥 Gran Erupción del Sol Absoluto</h4>
+    <p>Coste: 150 mn</p>
+    <p>Reúne la energía térmica del campo de batalla en una esfera colosal de llamas blancas.</p>
+    <p><strong>Alcance:</strong> 300 m. | <strong>Diámetro:</strong> 25 m.</p>
+    <p><strong>Efecto:</strong> Manifestación máxima de la Magia de Fuego.</p>
+</div>
+    </div>
+
 </section>
 
 <!-- SECCIÓN CONTINENTES -->
@@ -2284,7 +2823,7 @@ function mostrarSeccion(seccion) {
         document.getElementById("btn-mapa").classList.add("activo");
     }
 
-    if (["catalogo","slime","serpiente","cocodrilo","lagarto","arpia","gyojin","demonios","dragonoid","angel"].includes(seccion)) {
+  if (["catalogo","slime","serpiente","cocodrilo","lagarto","arpia","gyojin","demonios","dragonoid","angel","elementos","fuego"].includes(seccion)) {
         document.getElementById("btn-catalogo").classList.add("activo");
     }
 
@@ -2350,6 +2889,205 @@ function reiniciarMapa() {
 function alternarPantallaCompleta() {
     visor.classList.toggle("ampliado");
 }
+
+// ASENTAMIENTOS DE LAS REGIONES
+const asentamientos = {
+
+    "AKAI YUKI": {
+        ciudades: [
+            "Kuroyuki no Miyako (Capital regional)",
+            "Shirokaze no Sato",
+            "Kaminokaze",
+            "Saki no Kawa",
+            "Ishikura no Jo",
+            "Fuyujin no Toride (Ruinas parciales)",
+            "Akeboshi"
+        ],
+        aldeas: [
+            "Kirisato",
+            "Hayabusa no Mori"
+        ]
+    },
+
+    "KAOSU": {
+        ciudades: [
+            "Onigashima no Minato (Capital regional)",
+            "Kage no Michi",
+            "Tsuno no Yama",
+            "Kita no Saki",
+            "Yabureta Kabuto",
+            "Toki no Hate",
+            "Jehana no Sato",
+            "Toi no Hashi",
+            "Bannin no Toride (Ciudad fronteriza)"
+        ],
+        aldeas: []
+    },
+
+    "CHIJŌ NO SEITO": {
+        ciudades: [
+            "Ryūjin no Minato",
+            "Kurogane",
+            "Akatsuki no Iwa",
+            "Shima no Kage",
+            "Kaze no Yari",
+            "Tatsu no Hoshi",
+            "Elin no Sato",
+            "Hegathe no Yama"
+        ],
+        aldeas: []
+    },
+
+    "MA NO TAIRIKU": {
+        ciudades: [
+            "Alderuhn no Hai (Ruinas)",
+            "Balmora no Kage (Capital)"
+        ],
+        aldeas: []
+    },
+
+    "CHŪŌ TAIRIKU": {
+        ciudades: [
+            "Kamigami no Shinen (Capital)",
+            "Kanazuchi",
+            "Kiri no Toshi",
+            "Cheydin no Sato",
+            "Chorrol no Yama",
+            "Bravil no Kawa",
+            "Leyawiin no Minato",
+            "Kvatch no Hai (Ruinas parciales)",
+            "Skingrad no Jo"
+        ],
+        aldeas: []
+    },
+
+    "TAIYŌ NO KUNI": {
+        ciudades: [
+            "Torval no Sato",
+            "Senchal no Minato (Puerto)",
+            "Suna no Toshi",
+            "Kin no Mine",
+            "Kawa no Toride",
+            "Korinto",
+            "Rimmen no Sato"
+        ],
+        aldeas: [
+            "Shiroishi"
+        ]
+    },
+
+    "RYŪ NO KASE": {
+        ciudades: [
+            "Idou no Miyako (Capital móvil)",
+            "Mori no Ie",
+            "Midori no Kokoro",
+            "Silvenar no Sato",
+            "Arenthia no Mori",
+            "Eien no Ne"
+        ],
+        aldeas: [
+            "Minami no Saki"
+        ]
+    },
+
+    "ENRUI CHŪSEKI-CHI": {
+        ciudades: [
+            "Reikai no Sato (Capital)",
+            "Hajime no Toride",
+            "Kumo no Yasuragi",
+            "Kagayaki no Sato",
+            "Lillandril no Umi",
+            "Sora no Bannin"
+        ],
+        aldeas: [
+            "Yūyake"
+        ]
+    },
+
+    "KURAI MORI": {
+        ciudades: [
+            "Kuroarashi",
+            "Gideon no Numa",
+            "Kurobara",
+            "Archon no Sato",
+            "Toge no Mura",
+            "Arashi no Jo"
+        ],
+        aldeas: [
+            "Tamashii no Yasuragi"
+        ]
+    },
+
+    "SEICHI": {
+        ciudades: [
+            "Nageki no Jo (Capital regional)",
+            "Kurohikari (Ruina)",
+            "Shi no Tera (Ruina)",
+            "Sadrith no Numa (Ruina)"
+        ],
+        aldeas: [],
+        lugares: [
+            "Namida no Mura (Lugar de combate / Ruina)",
+            "Narsis no Sato (Lugar de combate / Ruina)"
+        ]
+    },
+
+    "SHINSEINA TOCHI": {
+        ciudades: [],
+        aldeas: [],
+        lugares: [
+            "Kamigami no Haikyo (Ruina / Lugar sagrado / Portal interdimensional)"
+        ]
+    }
+
+};
+
+
+// ABRIR INFORMACIÓN DE UNA REGIÓN
+function abrirRegion(nombre, descripcion) {
+
+    document.getElementById("region-titulo").textContent = nombre;
+    document.getElementById("region-descripcion").textContent = descripcion;
+
+    const datos = asentamientos[nombre.toUpperCase()];
+    const lista = document.getElementById("region-lista");
+
+    lista.innerHTML = "";
+
+    if (!datos) {
+        lista.innerHTML = "<p>Sin asentamientos registrados.</p>";
+    } else {
+
+        function crearGrupo(titulo, elementos) {
+            if (elementos && elementos.length > 0) {
+                const encabezado = document.createElement("h4");
+                encabezado.textContent = titulo;
+                lista.appendChild(encabezado);
+
+                const ul = document.createElement("ul");
+
+                elementos.forEach(elemento => {
+                    const li = document.createElement("li");
+                    li.textContent = elemento;
+                    ul.appendChild(li);
+                });
+
+                lista.appendChild(ul);
+            }
+        }
+
+        crearGrupo("Ciudades", datos.ciudades);
+        crearGrupo("Aldeas", datos.aldeas);
+        crearGrupo("Otros lugares", datos.lugares);
+    }
+
+    document.getElementById("ventana-region").classList.add("activa");
+}
+// CERRAR INFORMACIÓN DE UNA REGIÓN
+function cerrarRegion() {
+    document.getElementById("ventana-region").classList.remove("activa");
+}
+
 </script>
 
 </body>
