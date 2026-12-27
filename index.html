@@ -8476,30 +8476,653 @@ const fichasCriaturas = {
     drops: "Núcleo S, Escamas endurecidas, Mithril, Zafiro",
     materiales: "Núcleo S, Escamas endurecidas, Colmillos"
 },
-"Goblin guerrero": {
-    nombre: "Goblin guerrero",
-    rango: "C", nivel: 23, limite: 575, xp: 115,
-    descripcion: "Combatiente con escudo y formaciones rudimentarias.",
-    habitats: "Aldea Goblin",
+"Orco novato": {
+    nombre: "Orco novato",
+    rango: "C", nivel: 24, limite: 600, xp: 120,
+    descripcion: "Humanoide corpulento de fuerza bruta en primeras incursiones.",
+habitats: "Aldea Orca, Montaña",
+    regiones: "Akai Yuki, Chijō no Seito",
+    tamano: "2.15 m", peso: "210 kg",
+    nucleo: "Naranja", mp: 200, stm: 380,
+    stats: {str: 582, dex: 396, int: 264, car: 278, res: 542},
+    drops: "Núcleo C, Pieles de bestia, Colmillos",
+    materiales: "Núcleo C, Pieles de bestia, Colmillos"
+},
+"Duende mago": {
+    nombre: "Duende mago",
+    rango: "C", nivel: 38, limite: 950, xp: 190,
+    descripcion: "Conjurador ágil de trampas arcanas y señuelos herbales.",
+    habitats: "Asentamiento Duende",
     regiones: "Ryū no Kase",
-    tamano: "1.35 m", peso: "62 kg",
-    nucleo: "Naranja", mp: 200, stm: 320,
-    stats: {str: 488, dex: 458, int: 298, car: 242, res: 502},
-    drops: "Núcleo C, Hierro, Cuero",
-    materiales: "Núcleo C, Cuero"
+    tamano: "1.25 m", peso: "42 kg",
+    nucleo: "Naranja claro", mp: 275, stm: 360,
+    stats: {str: 598, dex: 838, int: 928, car: 658, res: 728},
+    drops: "Núcleo C, Hierbas raras",
+    materiales: "Núcleo C"
+},
+"Araña de cristal": {
+    nombre: "Araña de cristal",
+    rango: "C", nivel: 39, limite: 975, xp: 195,
+    descripcion: "Arácnido refractor con exoesqueleto translúcido en cuevas.",
+    habitats: "Cuevas de Cristal, Nido de Arañas",
+    regiones: "Seichi, Akai Yuki",
+    tamano: "2.6 m", peso: "240 kg",
+    nucleo: "Naranja sólido", mp: 250, stm: 470,
+    stats: {str: 838, dex: 938, int: 838, car: 368, res: 878},
+    drops: "Núcleo C, Glándulas",
+    materiales: "Núcleo C, Glándulas"
 },
 
-"Rey goblin": {
-    nombre: "Rey goblin",
-    rango: "B", nivel: 50, limite: 1250, xp: 550,
-    descripcion: "Caudillo táctico que dirige oleadas y trampas coordinadas.",
-    habitats: "Aldea Goblin, Selva",
-    regiones: "Ryū no Kase",
-    tamano: "1.65 m", peso: "105 kg",
-    nucleo: "Rojo sólido", mp: 350, stm: 810,
-    stats: {str: 1080, dex: 1090, int: 1070, car: 1050, res: 1070},
-    drops: "Núcleo B, Oro, Plata",
+"Centinela de cristal": {
+    nombre: "Centinela de cristal",
+    rango: "B", nivel: 49, limite: 1225, xp: 539,
+    descripcion: "Guardián prismático que refracta haces luminosos y arcanos.",
+    habitats: "Cuevas de Cristal, Ceniza",
+    regiones: "Seichi, Akai Yuki",
+    tamano: "3.1 m", peso: "2.200 kg",
+    nucleo: "Rojo sólido", mp: 350, stm: 690,
+    stats: {str: 1010, dex: 1040, int: 1170, car: 570, res: 1190},
+    drops: "Núcleo B, Zafiro (baja), Amatista (baja)",
     materiales: "Núcleo B"
+},
+"Ninfa": {
+    nombre: "Ninfa",
+    rango: "C", nivel: 39, limite: 975, xp: 195,
+    descripcion: "Espíritu elemental leve de corrientes puras y bosques sagrados.",
+    habitats: "Río, Bosque",
+    regiones: "Ryū no Kase, Seichi",
+    tamano: "1.75 m", peso: "54 kg",
+    nucleo: "Naranja claro", mp: 275, stm: 380,
+    stats: {str: 618, dex: 868, int: 948, car: 938, res: 798},
+    drops: "Núcleo C, Esencias concentradas",
+    materiales: "Núcleo C"
+},
+
+"Sirena de río": {
+    nombre: "Sirena de río",
+    rango: "C", nivel: 37, limite: 925, xp: 185,
+    descripcion: "Criatura fluvial de canto leve que atrae viajeros a corrientes.",
+    habitats: "Río, Costa",
+    regiones: "Chūō Tairiku, Chijō no Seito",
+    tamano: "1.9 m", peso: "88 kg",
+    nucleo: "Naranja claro", mp: 275, stm: 360,
+    stats: {str: 568, dex: 808, int: 868, car: 888, res: 688},
+    drops: "Núcleo C, Escamas",
+    materiales: "Núcleo C, Escamas"
+},
+
+"Cocodrilo de fango": {
+    nombre: "Cocodrilo de fango",
+    rango: "C", nivel: 33, limite: 825, xp: 165,
+    descripcion: "Reptil acorazado de mordida hidráulica y giro letal en ríos turbios.",
+    habitats: "Río, Pantano",
+    regiones: "Kurai Mori, Chūō Tairiku",
+    tamano: "5.4 m", peso: "820 kg",
+    nucleo: "Naranja", mp: 200, stm: 510,
+    stats: {str: 810, dex: 620, int: 390, car: 160, res: 805},
+    drops: "Núcleo C, Escamas endurecidas, Colmillos, Cuero",
+    materiales: "Núcleo C, Escamas endurecidas, Colmillos, Cuero"
+},
+"Guardián de maná de ruinas": {
+    nombre: "Guardián de maná de ruinas",
+    rango: "B", nivel: 52, limite: 1300, xp: 572,
+    descripcion: "Autómata ancestral que activa trampas y escudos de runas.",
+    habitats: "Ruinas, Ceniza",
+    regiones: "Chūō Tairiku, Seichi",
+    tamano: "3.3 m", peso: "3.400 kg",
+    nucleo: "Rojo sólido", mp: 350, stm: 810,
+    stats: {str: 1190, dex: 1030, int: 1210, car: 640, res: 1290},
+    drops: "Núcleo B, Níquel",
+    materiales: "Núcleo B"
+},
+
+"Beholder menor": {
+    nombre: "Beholder menor",
+    rango: "A", nivel: 64, limite: 1600, xp: 1280,
+    descripcion: "Aberración ocular con campo antimagia débil y rayos focalizados.",
+    habitats: "Ceniza, Ruinas",
+    regiones: "Seichi",
+    tamano: "3.0 m", peso: "680 kg",
+    nucleo: "Amarillo claro", mp: 475, stm: 1090,
+    stats: {str: 1190, dex: 1390, int: 1595, car: 1240, res: 1460},
+    drops: "Núcleo A, Esencias concentradas",
+    materiales: "Núcleo A"
+},
+
+"Gólem ancestral": {
+    nombre: "Gólem ancestral",
+    rango: "A", nivel: 67, limite: 1675, xp: 1340,
+    descripcion: "Coloso de defensa extrema tallado en piedra y vetas raras.",
+    habitats: "Ceniza, Ruinas",
+    regiones: "Seichi",
+    tamano: "6.5 m", peso: "29.000 kg",
+    nucleo: "Amarillo sólido", mp: 450, stm: 1530,
+    stats: {str: 1670, dex: 1220, int: 1530, car: 1040, res: 1674},
+    drops: "Núcleo A, Adamantina, Mithril",
+    materiales: "Núcleo A"
+},
+"Imp menor": {
+    nombre: "Imp menor",
+    rango: "D", nivel: 5, limite: 125, xp: 10,
+    descripcion: "Demonio diminuto bromista y hostil de reflejos nerviosos.",
+    habitats: "Abismo, Volcán",
+    regiones: "Ma no Tairiku",
+    tamano: "0.9 m", peso: "22 kg",
+    nucleo: "Negro", mp: 100, stm: 55,
+    stats: {str: 72, dex: 104, int: 108, car: 56, res: 76},
+    drops: "Azufre, Cuernos",
+    materiales: "Cuernos"
+},
+
+"Escarabajo de fuego menor": {
+    nombre: "Escarabajo de fuego menor",
+    rango: "D", nivel: 6, limite: 150, xp: 12,
+    descripcion: "Insecto de caparazón cálido que expulsa chispas al verse amenazado.",
+    habitats: "Volcán, Ceniza",
+    regiones: "Ma no Tairiku, Seichi",
+    tamano: "1.0 m", peso: "48 kg",
+    nucleo: "Negro", mp: 100, stm: 75,
+    stats: {str: 112, dex: 88, int: 76, car: 22, res: 140},
+    drops: "Caparazones, Azufre",
+    materiales: "Caparazones"
+},
+
+"Calabacillo": {
+    nombre: "Calabacillo",
+    rango: "D", nivel: 14, limite: 350, xp: 28,
+    descripcion: "Ser vegetal infernal de detonación débil en suelos cenicientos.",
+    habitats: "Volcán, Ceniza",
+    regiones: "Ma no Tairiku, Seichi",
+    tamano: "1.1 m", peso: "52 kg",
+    nucleo: "Negro sólido", mp: 150, stm: 115,
+    stats: {str: 224, dex: 224, int: 256, car: 64, res: 258},
+    drops: "Azufre",
+    materiales: "Ninguno"
+},
+
+"Conejo demonio": {
+    nombre: "Conejo demonio",
+    rango: "D", nivel: 16, limite: 400, xp: 32,
+    descripcion: "Lagomorfo de reflejos extremos y mordida sorprendentemente letal.",
+    habitats: "Volcán, Ceniza",
+    regiones: "Ma no Tairiku, Seichi",
+    tamano: "1.2 m", peso: "44 kg",
+    nucleo: "Negro oscuro", mp: 125, stm: 175,
+    stats: {str: 312, dex: 392, int: 172, car: 96, res: 236},
+    drops: "Pieles normales, Colmillos",
+    materiales: "Pieles normales, Colmillos"
+},
+
+"Polilla de ceniza": {
+    nombre: "Polilla de ceniza",
+    rango: "D", nivel: 18, limite: 450, xp: 36,
+    descripcion: "Lepidóptero de polvo irritante en cráteres y bosques secos.",
+    habitats: "Volcán, Ceniza",
+    regiones: "Ma no Tairiku, Seichi",
+    tamano: "2.4 m", peso: "36 kg",
+    nucleo: "Negro sólido", mp: 150, stm: 145,
+    stats: {str: 214, dex: 398, int: 332, car: 112, res: 316},
+    drops: "Azufre",
+    materiales: "Ninguno"
+},
+
+"Perro maldito del infierno": {
+    nombre: "Perro maldito del infierno",
+    rango: "D", nivel: 20, limite: 500, xp: 40,
+    descripcion: "Sabueso de brasas que deja estelas incandescentes al correr.",
+    habitats: "Volcán, Ceniza",
+    regiones: "Ma no Tairiku, Seichi",
+    tamano: "2.1 m", peso: "165 kg",
+    nucleo: "Negro sólido", mp: 150, stm: 205,
+    stats: {str: 458, dex: 446, int: 328, car: 218, res: 406},
+    drops: "Pieles de bestia, Colmillos",
+    materiales: "Pieles de bestia, Colmillos"
+},
+"Limo de fuego": {
+    nombre: "Limo de fuego",
+    rango: "C", nivel: 25, limite: 625, xp: 125,
+    descripcion: "Entidad ígnea viscosa (distinta al Slime) que funde escoria.",
+    habitats: "Volcán",
+    regiones: "Ma no Tairiku",
+    tamano: "2.0 m", peso: "340 kg",
+    nucleo: "Naranja oscuro", mp: 225, stm: 270,
+    stats: {str: 456, dex: 386, int: 526, car: 96, res: 556},
+    drops: "Núcleo C, Azufre, Vesículas",
+    materiales: "Núcleo C, Vesículas"
+},
+
+"Imp mayor": {
+    nombre: "Imp mayor",
+    rango: "C", nivel: 27, limite: 675, xp: 135,
+    descripcion: "Demonio táctico con hechizos menores y astucia de emboscada.",
+    habitats: "Mazmorra, Volcán",
+    regiones: "Ma no Tairiku, Seichi",
+    tamano: "1.3 m", peso: "48 kg",
+    nucleo: "Naranja sólido", mp: 250, stm: 310,
+    stats: {str: 478, dex: 588, int: 614, car: 346, res: 522},
+    drops: "Núcleo C, Cuernos de bestia, Azufre",
+    materiales: "Núcleo C, Cuernos de bestia"
+},
+"Tortuga de magma": {
+    nombre: "Tortuga de magma",
+    rango: "C", nivel: 39, limite: 975, xp: 195,
+    descripcion: "Quelonío volcánico de caparazón incandescente y paso lento.",
+    habitats: "Volcán",
+    regiones: "Ma no Tairiku",
+    tamano: "3.8 m", peso: "1.900 kg",
+    nucleo: "Naranja oscuro", mp: 225, stm: 520,
+    stats: {str: 888, dex: 568, int: 728, car: 318, res: 974},
+    drops: "Núcleo C, Caparazones, Obsidiana",
+    materiales: "Núcleo C, Caparazones"
+},
+"Sabueso infernal acorazado": {
+    nombre: "Sabueso infernal acorazado",
+    rango: "B", nivel: 50, limite: 1250, xp: 550,
+    descripcion: "Bestia de placas ígneas que embiste muros de ceniza.",
+    habitats: "Volcán, Ceniza",
+    regiones: "Ma no Tairiku, Seichi",
+    tamano: "2.9 m", peso: "640 kg",
+    nucleo: "Rojo oscuro", mp: 325, stm: 850,
+    stats: {str: 1200, dex: 1140, int: 910, car: 710, res: 1210},
+    drops: "Núcleo B, Caparazones, Colmillos",
+    materiales: "Núcleo B, Caparazones, Colmillos"
+},
+
+"Guiverno rojo joven": {
+    nombre: "Guiverno rojo joven",
+    rango: "B", nivel: 51, limite: 1275, xp: 561,
+    descripcion: "Dracónido bípedo de cola venenosa y vuelos rasantes.",
+    habitats: "Volcán, Montaña",
+    regiones: "Ma no Tairiku, Seichi",
+    tamano: "7.2 m", peso: "1.850 kg",
+    nucleo: "Rojo oscuro", mp: 325, stm: 830,
+    stats: {str: 1230, dex: 1190, int: 1010, car: 730, res: 1160},
+    drops: "Núcleo B, Escamas, Cuernos de bestia",
+    materiales: "Núcleo B, Escamas, Cuernos de bestia"
+},
+
+"Elemental de fuego": {
+    nombre: "Elemental de fuego",
+    rango: "B", nivel: 52, limite: 1300, xp: 572,
+    descripcion: "Espíritu ígneo puro que eleva la temperatura ambiental.",
+    habitats: "Volcán, Umbral",
+    regiones: "Ma no Tairiku, Shinseina Tochi",
+    tamano: "3.4 m", peso: "0 kg (plasma)",
+    nucleo: "Rojo claro", mp: 375, stm: 720,
+    stats: {str: 1160, dex: 1220, int: 1285, car: 710, res: 1150},
+    drops: "Núcleo B, Azufre, Esencias concentradas",
+    materiales: "Núcleo B"
+},
+
+"Ángel caído menor": {
+    nombre: "Ángel caído menor",
+    rango: "B", nivel: 53, limite: 1325, xp: 583,
+    descripcion: "Ser alado corrompido con lanzas de energía oscura.",
+    habitats: "Mazmorra, Volcán",
+    regiones: "Ma no Tairiku",
+    tamano: "2.5 m", peso: "130 kg",
+    nucleo: "Rojo claro", mp: 375, stm: 770,
+    stats: {str: 1190, dex: 1270, int: 1305, car: 1130, res: 1200},
+    drops: "Núcleo B, Plumas, Esencias concentradas",
+    materiales: "Núcleo B, Plumas"
+},
+
+"Quimera de ceniza": {
+    nombre: "Quimera de ceniza",
+    rango: "B", nivel: 53, limite: 1325, xp: 583,
+    descripcion: "Variante humeante que ciega y quema en zonas volcánicas.",
+    habitats: "Volcán, Ceniza",
+    regiones: "Ma no Tairiku, Seichi",
+    tamano: "4.9 m", peso: "1.290 kg",
+    nucleo: "Rojo sólido", mp: 350, stm: 800,
+    stats: {str: 1240, dex: 1230, int: 1230, car: 740, res: 1220},
+    drops: "Núcleo B, Obsidiana",
+    materiales: "Núcleo B, Cuernos de bestia"
+},
+"Demonio mayor": {
+    nombre: "Demonio mayor",
+    rango: "A", nivel: 63, limite: 1575, xp: 1260,
+    descripcion: "Comandante infernal de legiones y armas de fuego negro.",
+    habitats: "Volcán, Caldera",
+    regiones: "Ma no Tairiku",
+    tamano: "3.6 m", peso: "920 kg",
+    nucleo: "Amarillo oscuro", mp: 425, stm: 1280,
+    stats: {str: 1510, dex: 1410, int: 1460, car: 1250, res: 1490},
+    drops: "Núcleo A, Cuernos, Rubí, Azufre",
+    materiales: "Núcleo A, Cuernos"
+},
+
+"Dragón de fuego": {
+    nombre: "Dragón de fuego",
+    rango: "A", nivel: 64, limite: 1600, xp: 1280,
+    descripcion: "Dragón de llamas devastadoras y escamas termo-resistentes.",
+    habitats: "Volcán, Caldera",
+    regiones: "Ma no Tairiku",
+    tamano: "19.0 m", peso: "21.500 kg",
+    nucleo: "Amarillo sólido", mp: 450, stm: 1280,
+    stats: {str: 1550, dex: 1440, int: 1560, car: 1310, res: 1530},
+    drops: "Núcleo A, Escamas, Rubí, Esencias concentradas",
+    materiales: "Núcleo A, Escamas"
+},
+
+"Dragón de hierro y ceniza": {
+    nombre: "Dragón de hierro y ceniza",
+    rango: "A", nivel: 67, limite: 1675, xp: 1340,
+    descripcion: "Dragón de escamas ferruginosas que anida en calderas y escoria.",
+    habitats: "Volcán, Ceniza",
+    regiones: "Ma no Tairiku, Seichi",
+    tamano: "21.0 m", peso: "29.500 kg",
+    nucleo: "Amarillo sólido", mp: 450, stm: 1460,
+    stats: {str: 1655, dex: 1360, int: 1470, car: 1240, res: 1668},
+    drops: "Núcleo A, Escamas endurecidas, Hierro/Acero, Obsidiana",
+    materiales: "Núcleo A, Escamas endurecidas"
+},
+"Demonio mayor": {
+    nombre: "Demonio mayor",
+    rango: "A", nivel: 63, limite: 1575, xp: 1260,
+    descripcion: "Comandante infernal de legiones y armas de fuego negro.",
+    habitats: "Volcán, Caldera",
+    regiones: "Ma no Tairiku",
+    tamano: "3.6 m", peso: "920 kg",
+    nucleo: "Amarillo oscuro", mp: 425, stm: 1280,
+    stats: {str: 1510, dex: 1410, int: 1460, car: 1250, res: 1490},
+    drops: "Núcleo A, Cuernos, Rubí, Azufre",
+    materiales: "Núcleo A, Cuernos"
+},
+
+"Dragón de fuego": {
+    nombre: "Dragón de fuego",
+    rango: "A", nivel: 64, limite: 1600, xp: 1280,
+    descripcion: "Dragón de llamas devastadoras y escamas termo-resistentes.",
+    habitats: "Volcán, Caldera",
+    regiones: "Ma no Tairiku",
+    tamano: "19.0 m", peso: "21.500 kg",
+    nucleo: "Amarillo sólido", mp: 450, stm: 1280,
+    stats: {str: 1550, dex: 1440, int: 1560, car: 1310, res: 1530},
+    drops: "Núcleo A, Escamas, Rubí, Esencias concentradas",
+    materiales: "Núcleo A, Escamas"
+},
+
+"Dragón de hierro y ceniza": {
+    nombre: "Dragón de hierro y ceniza",
+    rango: "A", nivel: 67, limite: 1675, xp: 1340,
+    descripcion: "Dragón de escamas ferruginosas que anida en calderas y escoria.",
+    habitats: "Volcán, Ceniza",
+    regiones: "Ma no Tairiku, Seichi",
+    tamano: "21.0 m", peso: "29.500 kg",
+    nucleo: "Amarillo sólido", mp: 450, stm: 1460,
+    stats: {str: 1655, dex: 1360, int: 1470, car: 1240, res: 1668},
+    drops: "Núcleo A, Escamas endurecidas, Hierro/Acero, Obsidiana",
+    materiales: "Núcleo A, Escamas endurecidas"
+},
+"Rey demonio menor": {
+    nombre: "Rey demonio menor",
+    rango: "A", nivel: 66, limite: 1650, xp: 1320,
+    descripcion: "Gobernante regional infernal con decretos de fuego y corrupción.",
+    habitats: "Volcán, Caldera",
+    regiones: "Ma no Tairiku",
+    tamano: "4.0 m", peso: "1.450 kg",
+    nucleo: "Amarillo claro", mp: 475, stm: 1290,
+    stats: {str: 1590, dex: 1500, int: 1645, car: 1540, res: 1570},
+    drops: "Núcleo A, Cuernos, Rubí",
+    materiales: "Núcleo A, Cuernos"
+},
+
+"Ángel caído": {
+    nombre: "Ángel caído",
+    rango: "A", nivel: 67, limite: 1675, xp: 1340,
+    descripcion: "Celestial corrompido de alas carbonizadas y juicio destructivo.",
+    habitats: "Volcán, Caldera",
+    regiones: "Ma no Tairiku",
+    tamano: "3.4 m", peso: "240 kg",
+    nucleo: "Amarillo claro", mp: 475, stm: 1340,
+    stats: {str: 1590, dex: 1640, int: 1670, car: 1610, res: 1600},
+    drops: "Núcleo A, Plumas, Esencias concentradas",
+    materiales: "Núcleo A, Plumas"
+},
+
+"Fénix oscuro": {
+    nombre: "Fénix oscuro",
+    rango: "A", nivel: 67, limite: 1675, xp: 1340,
+    descripcion: "Ave de cenizas malditas que arde con llamas violetas.",
+    habitats: "Volcán, Ceniza",
+    regiones: "Ma no Tairiku, Seichi",
+    tamano: "7.5 m", peso: "420 kg",
+    nucleo: "Amarillo claro", mp: 475, stm: 1290,
+    stats: {str: 1530, dex: 1665, int: 1672, car: 1510, res: 1560},
+    drops: "Núcleo A, Plumas",
+    materiales: "Núcleo A, Plumas"
+},
+
+"Caballero del apocalipsis": {
+    nombre: "Caballero del apocalipsis",
+    rango: "A", nivel: 68, limite: 1700, xp: 1360,
+    descripcion: "Jinete de calamidad con aura que corroe armas y moral.",
+    habitats: "Volcán, Caldera",
+    regiones: "Ma no Tairiku",
+    tamano: "2.8 m", peso: "650 kg",
+    nucleo: "Amarillo sólido", mp: 450, stm: 1510,
+    stats: {str: 1680, dex: 1620, int: 1610, car: 1530, res: 1675},
+    drops: "Núcleo A, Adamantina (baja)",
+    materiales: "Núcleo A"
+},
+"Coloso de obsidiana viviente": {
+    nombre: "Coloso de obsidiana viviente",
+    rango: "S", nivel: 74, limite: 1850, xp: 2590,
+    descripcion: "Titán de vidrio volcánico con defensa casi absoluta.",
+    habitats: "Volcán, Caldera",
+    regiones: "Ma no Tairiku",
+    tamano: "12.0 m", peso: "95.000 kg",
+    nucleo: "Azul", mp: 500, stm: 2280,
+    stats: {str: 1830, dex: 1380, int: 1620, car: 1180, res: 1848},
+    drops: "Núcleo S, Obsidiana, Adamantina",
+    materiales: "Núcleo S"
+},
+
+"Señor del abismo": {
+    nombre: "Señor del abismo",
+    rango: "S", nivel: 77, limite: 1925, xp: 2695,
+    descripcion: "Soberano de fosas y corrupción que altera la gravedad local.",
+    habitats: "Volcán, Abismo",
+    regiones: "Ma no Tairiku",
+    tamano: "6.5 m", peso: "4.200 kg",
+    nucleo: "Azul sólido", mp: 550, stm: 2140,
+    stats: {str: 1860, dex: 1760, int: 1880, car: 1750, res: 1840},
+    drops: "Núcleo S, Valirium (evento)",
+    materiales: "Núcleo S, Cuernos de bestia"
+},
+
+"Archidiablo de forja": {
+    nombre: "Archidiablo de forja",
+    rango: "S", nivel: 77, limite: 1925, xp: 2695,
+    descripcion: "Maestro infernal de armas y fuego divino en fraguas abisales.",
+    habitats: "Volcán, Caldera",
+    regiones: "Ma no Tairiku",
+    tamano: "5.2 m", peso: "3.100 kg",
+    nucleo: "Azul oscuro", mp: 525, stm: 2260,
+    stats: {str: 1900, dex: 1720, int: 1820, car: 1710, res: 1890},
+    drops: "Núcleo S, Adamantina, Rubí",
+    materiales: "Núcleo S, Cuernos de bestia"
+},
+
+"Fénix eterno": {
+    nombre: "Fénix eterno",
+    rango: "S", nivel: 78, limite: 1950, xp: 2730,
+    descripcion: "Ave primordial en ciclo ígneo continuo de renacimiento.",
+    habitats: "Volcán, Umbral",
+    regiones: "Ma no Tairiku, Shinseina Tochi",
+    tamano: "14.0 m", peso: "1.100 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2040,
+    stats: {str: 1790, dex: 1935, int: 1948, car: 1790, res: 1830},
+    drops: "Núcleo S, Plumas, Esencias concentradas",
+    materiales: "Núcleo S, Plumas"
+},
+
+"Dragón ancestral de fuego": {
+    nombre: "Dragón ancestral de fuego",
+    rango: "S", nivel: 80, limite: 2000, xp: 2800,
+    descripcion: "Dragón de llamas primordiales que vitrifica campos enteros.",
+    habitats: "Volcán, Caldera",
+    regiones: "Ma no Tairiku",
+    tamano: "34.0 m", peso: "88.000 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2320,
+    stats: {str: 1980, dex: 1830, int: 1990, car: 1760, res: 1960},
+    drops: "Núcleo S, Escamas, Rubí, Diamante",
+    materiales: "Núcleo S, Escamas endurecidas"
+},
+
+"Dragón de obsidiana y abismo": {
+    nombre: "Dragón de obsidiana y abismo",
+    rango: "S", nivel: 81, limite: 2025, xp: 2835,
+    descripcion: "Dragón acorazado en vidrio volcánico negro con aliento gravitatorio.",
+    habitats: "Volcán, Caldera",
+    regiones: "Ma no Tairiku",
+    tamano: "33.0 m", peso: "105.000 kg",
+    nucleo: "Azul sólido", mp: 550, stm: 2420,
+    stats: {str: 2015, dex: 1780, int: 1960, car: 1740, res: 2020},
+    drops: "Núcleo S, Obsidiana, Adamantina, Diamante",
+    materiales: "Núcleo S, Escamas endurecidas"
+},
+
+"Rey demonio": {
+    nombre: "Rey demonio",
+    rango: "S", nivel: 81, limite: 2025, xp: 2835,
+    descripcion: "Monarca infernal de dominios volcánicos y legiones.",
+    habitats: "Volcán, Caldera",
+    regiones: "Ma no Tairiku",
+    tamano: "6.0 m", peso: "3.800 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2380,
+    stats: {str: 2005, dex: 1900, int: 2015, car: 1950, res: 1970},
+    drops: "Núcleo S, Cuernos, Valirium (evento)",
+    materiales: "Núcleo S, Cuernos de bestia"
+},
+
+"Dios caído": {
+    nombre: "Dios caído",
+    rango: "S", nivel: 82, limite: 2050, xp: 2870,
+    descripcion: "Deidad menor corrupta de poder residual devastador.",
+    habitats: "Volcán, Caldera",
+    regiones: "Ma no Tairiku",
+    tamano: "7.5 m", peso: "5.500 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2340,
+    stats: {str: 2000, dex: 1950, int: 2048, car: 1940, res: 2000},
+    drops: "Núcleo S, Componentes alquímicos raros",
+    materiales: "Núcleo S"
+},
+
+"Rey del inframundo": {
+    nombre: "Rey del inframundo",
+    rango: "S", nivel: 82, limite: 2050, xp: 2870,
+    descripcion: "Señor de dominios de ultratumba y cosecha espectral.",
+    habitats: "Volcán, Pantano",
+    regiones: "Ma no Tairiku, Kurai Mori",
+    tamano: "5.8 m", peso: "2.900 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2400,
+    stats: {str: 2010, dex: 1920, int: 2040, car: 2015, res: 2005},
+    drops: "Núcleo S, Obsidiana",
+    materiales: "Núcleo S"
+},
+
+"Soberano de ceniza y éter": {
+    nombre: "Soberano de ceniza y éter",
+    rango: "S", nivel: 81, limite: 2025, xp: 2835,
+    descripcion: "Entidad de pulso arcano volcánico en ruinas malditas.",
+    habitats: "Volcán, Ceniza",
+    regiones: "Ma no Tairiku, Seichi",
+    tamano: "9.0 m", peso: "12.000 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2330,
+    stats: {str: 1950, dex: 1930, int: 2022, car: 1810, res: 1970},
+    drops: "Núcleo S, Esencias concentradas, Valirium (evento)",
+    materiales: "Núcleo S"
+},
+
+"Serafín de ceniza": {
+    nombre: "Serafín de ceniza",
+    rango: "S", nivel: 82, limite: 2050, xp: 2870,
+    descripcion: "Ser alado de seis alas carbonizadas que emite ondas de choque.",
+    habitats: "Volcán, Umbral",
+    regiones: "Ma no Tairiku, Shinseina Tochi",
+    tamano: "6.2 m", peso: "890 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2290,
+    stats: {str: 1930, dex: 2010, int: 2045, car: 2000, res: 1950},
+    drops: "Núcleo S, Plumas, Esencias concentradas",
+    materiales: "Núcleo S, Plumas"
+},
+
+"Dragón de adamantina y núcleo": {
+    nombre: "Dragón de adamantina y núcleo",
+    rango: "S", nivel: 82, limite: 2050, xp: 2870,
+    descripcion: "Dragón de placas ultradensas que resiste artillería y colapsos.",
+    habitats: "Subsuelo Profundo, Ceniza, Volcán",
+    regiones: "Seichi, Ma no Tairiku",
+    tamano: "35.0 m", peso: "145.000 kg",
+    nucleo: "Azul sólido", mp: 550, stm: 2580,
+    stats: {str: 2042, dex: 1710, int: 1940, car: 1650, res: 2048},
+    drops: "Núcleo S, Escamas endurecidas, Adamantina, Mithril",
+    materiales: "Núcleo S, Escamas endurecidas"
+},
+"Dragón pequeño": {
+    nombre: "Dragón pequeño",
+    rango: "B", nivel: 49, limite: 1225, xp: 539,
+    descripcion: "Cría dracónica con alas funcionales y aliento abrasador corto.",
+    habitats: "Valle, Montaña",
+    regiones: "Akai Yuki, Kaosu",
+    tamano: "6.5 m", peso: "1.900 kg",
+    nucleo: "Rojo sólido", mp: 350, stm: 760,
+    stats: {str: 1130, dex: 1060, int: 1050, car: 890, res: 1140},
+    drops: "Núcleo B, Escamas endurecidas, Huesos de bestia",
+    materiales: "Núcleo B, Escamas endurecidas, Huesos de bestia"
+},
+"Araña gigante pequeña": {
+    nombre: "Araña gigante pequeña",
+    rango: "D", nivel: 7, limite: 175, xp: 14,
+    descripcion: "Arácnido tejedor de emboscada en grietas y nidos húmedos.",
+    habitats: "Cueva, Nido de Arañas",
+    regiones: "Kurai Mori, Kaosu",
+    tamano: "1.6 m", peso: "65 kg",
+    nucleo: "Negro", mp: 100, stm: 85,
+    stats: {str: 128, dex: 152, int: 76, car: 24, res: 120},
+    drops: "Tendones, Glándulas",
+    materiales: "Tendones, Glándulas"
+},
+
+"Tarántula de las cuevas": {
+    nombre: "Tarántula de las cuevas",
+    rango: "D", nivel: 19, limite: 475, xp: 38,
+    descripcion: "Arácnido pesado de emboscada en galerías profundas.",
+    habitats: "Cueva, Nido de Arañas",
+    regiones: "Kaosu, Kurai Mori",
+    tamano: "2.7 m", peso: "195 kg",
+    nucleo: "Negro oscuro", mp: 125, stm: 195,
+    stats: {str: 408, dex: 394, int: 236, car: 72, res: 398},
+    drops: "Glándulas, Garras",
+    materiales: "Glándulas, Garras"
+},
+
+"Araña venenosa": {
+    nombre: "Araña venenosa",
+    rango: "C", nivel: 29, limite: 725, xp: 145,
+    descripcion: "Depredador neurotóxico de telas reforzadas.",
+    habitats: "Cueva, Nido de Arañas",
+    regiones: "Kurai Mori",
+    tamano: "2.8 m", peso: "220 kg",
+    nucleo: "Naranja oscuro", mp: 225, stm: 380,
+    stats: {str: 608, dex: 684, int: 448, car: 128, res: 598},
+    drops: "Núcleo C, Glándulas, Caparazones",
+    materiales: "Núcleo C, Glándulas, Caparazones"
+},
+
+"Reina araña": {
+    nombre: "Reina araña",
+    rango: "B", nivel: 51, limite: 1275, xp: 561,
+    descripcion: "Matriarca de nido que invoca crías y teje trampas letales.",
+    habitats: "Nido de Arañas, Cueva",
+    regiones: "Kurai Mori, Kaosu",
+    tamano: "5.2 m", peso: "1.450 kg",
+    nucleo: "Rojo sólido", mp: 350, stm: 780,
+    stats: {str: 1130, dex: 1140, int: 1140, car: 990, res: 1190},
+    drops: "Núcleo B, Glándulas, Caparazones",
+    materiales: "Núcleo B, Glándulas, Caparazones"
 },
 };
 // Crear las vistas que todavía no existen
