@@ -653,11 +653,11 @@ h1{font-size:28px;letter-spacing:3px}
             <span>EXPLORAR →</span>
         </button>
 
-        <button class="tarjeta-raza">
-            <h3>03. Mazmorra</h3>
-            <p>Monstruos de antiguas estructuras y ruinas subterráneas.</p>
-            <span>EXPLORAR →</span>
-        </button>
+    <button class="tarjeta-raza" onclick="mostrarSeccion('mazmorra')">
+    <h3>03. Mazmorra</h3>
+    <p>Monstruos de antiguas estructuras y ruinas subterráneas.</p>
+    <span>EXPLORAR →</span>
+</button>
 
         <button class="tarjeta-raza">
             <h3>04. Cementerio</h3>
@@ -812,25 +812,75 @@ h1{font-size:28px;letter-spacing:3px}
         <span class="etiqueta">HÁBITAT 01</span>
     </div>
 
-    <div class="catalogo">
+   <div class="catalogo">
 
-        <button class="tarjeta-raza"><h3>Slime</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Goblin</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Hongo Venenoso</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Lobo Gris</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Duende de bosque</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Perro salvaje</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Babosa acida</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Jabalí salvaje</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Sapo venenoso</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Hormiga gigante</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Armadirata</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Jabalí grande</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Tokorg</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Rata Gigante</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Lobo Alfa</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Planta Espinosa</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Espíritu del Bosque</h3><span>VER FICHA →</span></button>
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Slime')">
+        <h3>Slime</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Goblin')">
+        <h3>Goblin</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Hongo Venenoso')">
+        <h3>Hongo Venenoso</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Lobo Gris')">
+        <h3>Lobo Gris</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Duende de bosque')">
+        <h3>Duende de bosque</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Perro salvaje')">
+        <h3>Perro salvaje</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Babosa acida')">
+        <h3>Babosa acida</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Jabalí salvaje')">
+        <h3>Jabalí salvaje</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Sapo venenoso')">
+        <h3>Sapo venenoso</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Hormiga gigante')">
+        <h3>Hormiga gigante</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Armadirata')">
+        <h3>Armadirata</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Jabalí grande')">
+        <h3>Jabalí grande</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Tokorg')">
+        <h3>Tokorg</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Rata Gigante')">
+        <h3>Rata Gigante</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Lobo Alfa')">
+        <h3>Lobo Alfa</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Planta Espinosa')">
+        <h3>Planta Espinosa</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Espíritu del Bosque')">
+        <h3>Espíritu del Bosque</h3><span>VER FICHA →</span>
+    </button>
 
     </div>
 
@@ -850,22 +900,59 @@ h1{font-size:28px;letter-spacing:3px}
 
     <div class="catalogo">
 
-        <button class="tarjeta-raza"><h3>Kobold</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Rata Gigante</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Araña Gigante Pequeña</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Murciélago gigante</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Tarantula de las cuevas</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Araña Venenosa</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Vampiro Novato</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Murciélago Vampiro</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Hombre Lobo Alfa</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Serpiente Gigante</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Vampiro Ancestral</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Rey Lobo de las Sombras</h3><span>VER FICHA →</span></button>
-        <button class="tarjeta-raza"><h3>Señor Vampiro</h3><span>VER FICHA →</span></button>
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Kobold')">
+        <h3>Kobold</h3><span>VER FICHA →</span>
+    </button>
 
-    </div>
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Rata Gigante')">
+        <h3>Rata Gigante</h3><span>VER FICHA →</span>
+    </button>
 
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Araña Gigante Pequeña')">
+        <h3>Araña Gigante Pequeña</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Murciélago gigante')">
+        <h3>Murciélago gigante</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Tarantula de las cuevas')">
+        <h3>Tarantula de las cuevas</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Araña Venenosa')">
+        <h3>Araña Venenosa</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Vampiro Novato')">
+        <h3>Vampiro Novato</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Murciélago Vampiro')">
+        <h3>Murciélago Vampiro</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Hombre Lobo Alfa')">
+        <h3>Hombre Lobo Alfa</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Serpiente Gigante')">
+        <h3>Serpiente Gigante</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Vampiro Ancestral')">
+        <h3>Vampiro Ancestral</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Rey Lobo de las Sombras')">
+        <h3>Rey Lobo de las Sombras</h3><span>VER FICHA →</span>
+    </button>
+
+    <button class="tarjeta-raza" onclick="abrirFichaCriatura('Señor Vampiro')">
+        <h3>Señor Vampiro</h3><span>VER FICHA →</span>
+    </button>
+
+</div>
 </section>
 
 <!-- FICHA MAGIA DE FUEGO -->
@@ -6298,7 +6385,2400 @@ function abrirRegion(nombre, descripcion) {
 function cerrarRegion() {
     document.getElementById("ventana-region").classList.remove("activa");
 }
+// ==================================
+// SISTEMA DE NAVEGACIÓN DEL BESTIARIO
+// ==================================
 
+const habitatsBestiario = [
+    ["Bosque", "bosque"],
+    ["Cueva", "cueva"],
+    ["Mazmorra", "mazmorra"],
+    ["Cementerio", "cementerio"],
+    ["Abismo", "abismo"],
+    ["Pradera", "pradera"],
+    ["Montaña", "montana"],
+    ["Campamento Desconocido", "campamento"],
+    ["Bosque Oscuro", "bosque-oscuro"],
+    ["Pantano", "pantano"],
+    ["Desierto", "desierto"],
+    ["Playa", "playa"],
+    ["Mar", "mar"],
+    ["Infierno", "infierno"],
+    ["Nieve", "nieve"],
+    ["Tundra", "tundra"],
+    ["Aldea Goblin", "aldea-goblin"],
+    ["Aldea Orca", "aldea-orca"],
+    ["Asentamiento Duende", "asentamiento-duende"],
+    ["Cuevas de Cristal", "cuevas-cristal"],
+    ["Río", "rio"],
+    ["Ruinas", "ruinas"],
+    ["Volcán", "volcan"],
+    ["Valle", "valle"],
+    ["Nido de Arañas", "nido-aranas"],
+    ["Lugar Especial", "lugar-especial"]
+];
+
+// ==================================
+// SISTEMA DE FICHAS DE CRIATURAS
+// ==================================
+
+
+const fichasCriaturas = {
+
+    "Slime": {
+        nombre: "Slime",
+        rango: "D", nivel: 1, limite: 25, xp: 2,
+        descripcion: "Masa gelatinosa neutra de maná débil que absorbe residuos orgánicos.",
+        habitats: "Bosque, Pradera",
+        regiones: "Chūō Tairiku, Ryū no Kase",
+        tamano: "0.6 m", peso: "18 kg",
+        nucleo: "Negro (destruido al extraer)", mp: 100,
+        stm: 30, stats: {str:12, dex:6, int:8, car:4, res:20},
+        drops: "Grasa, Resina",
+        materiales: "Ninguno"
+    },
+
+    "Goblin": {
+        nombre: "Goblin",
+        rango: "D", nivel: 2, limite: 50, xp: 4,
+        descripcion: "Humanoide carroñero pequeño, astuto y agresivo en manada.",
+        habitats: "Bosque, Aldea Goblin",
+        regiones: "Ryū no Kase, Chijō no Seito",
+        tamano: "1.1 m", peso: "35 kg",
+        nucleo: "Negro (destruido al extraer)", mp: 100,
+        stm: 40, stats: {str:34, dex:40, int:22, car:18, res:28},
+        drops: "Huesos, Pieles normales",
+        materiales: "Huesos, Pieles normales"
+    },
+
+    "Hongo Venenoso": {
+        nombre: "Hongo venenoso",
+        rango: "D", nivel: 6, limite: 150, xp: 12,
+        descripcion: "Criatura fúngica inmóvil o de desplazamiento lento que libera esporas tóxicas.",
+        habitats: "Bosque",
+        regiones: "Kurai Mori, Ryū no Kase",
+        tamano: "1.3 m", peso: "60 kg",
+        nucleo: "Negro (destruido al extraer)", mp: 100,
+        stm: 50, stats: {str:52, dex:38, int:118, car:24, res:132},
+        drops: "Hongos especiales, Vesículas",
+        materiales: "Vesículas"
+    },
+
+    "Lobo Gris": {
+        nombre: "Lobo gris",
+        rango: "D", nivel: 7, limite: 175, xp: 14,
+        descripcion: "Cánido cazador coordinado en manada con gran resistencia de marcha.",
+        habitats: "Bosque",
+        regiones: "Akai Yuki, Ryū no Kase",
+        tamano: "1.7 m", peso: "75 kg",
+        nucleo: "Negro (destruido al extraer)", mp: 100,
+        stm: 95, stats: {str:136, dex:156, int:84, car:92, res:116},
+        drops: "Pieles normales, Colmillos, Tendones",
+        materiales: "Pieles normales, Colmillos, Tendones"
+    },
+
+    "Duende de bosque": {
+        nombre: "Duende de bosque",
+        rango: "D", nivel: 8, limite: 200, xp: 16,
+        descripcion: "Espíritu travieso ligado a árboles viejos y senderos ocultos.",
+        habitats: "Bosque",
+        regiones: "Ryū no Kase",
+        tamano: "1.0 m", peso: "25 kg",
+        nucleo: "Negro oscuro (destruido al extraer)", mp: 125,
+        stm: 70, stats: {str:92, dex:172, int:168, car:126, res:112},
+        drops: "Corteza, Hierbas comunes, Resina de pino",
+        materiales: "Ninguno"
+    },
+
+    "Perro salvaje": {
+        nombre: "Perro salvaje",
+        rango: "D", nivel: 10, limite: 250, xp: 20,
+        descripcion: "Canino asilvestrado de mordida rápida y persecución constante.",
+        habitats: "Bosque",
+        regiones: "Chijō no Seito, Ryū no Kase",
+        tamano: "1.4 m", peso: "52 kg",
+        nucleo: "Negro (destruido al extraer)", mp: 100,
+        stm: 115, stats: {str:182, dex:222, int:86, car:102, res:148},
+        drops: "Pieles normales, Carne, Colmillos",
+        materiales: "Pieles normales, Carne, Colmillos"
+    },
+
+    "Babosa acida": {
+        nombre: "Babosa ácida",
+        rango: "D", nivel: 10, limite: 250, xp: 20,
+        descripcion: "Gasterópodo con secreción corrosiva capaz de picar hierro débil.",
+        habitats: "Bosque, Pantano",
+        regiones: "Kurai Mori",
+        tamano: "1.2 m", peso: "70 kg",
+        nucleo: "Negro (destruido al extraer)", mp: 100,
+        stm: 95, stats: {str:142, dex:94, int:134, car:28, res:218},
+        drops: "Vesículas",
+        materiales: "Vesículas"
+    },
+
+    "Jabalí salvaje": {
+        nombre: "Jabalí salvaje",
+        rango: "D", nivel: 12, limite: 300, xp: 24,
+        descripcion: "Suido de carga frontal con piel gruesa y colmillos defensivos.",
+        habitats: "Bosque",
+        regiones: "Ryū no Kase, Chūō Tairiku",
+        tamano: "2.0 m", peso: "240 kg",
+        nucleo: "Negro (destruido al extraer)", mp: 100,
+        stm: 145, stats: {str:268, dex:178, int:78, car:56, res:256},
+        drops: "Carne, Grasa, Colmillos",
+        materiales: "Carne, Grasa, Colmillos"
+    },
+
+    "Sapo venenoso": {
+        nombre: "Sapo venenoso",
+        rango: "D", nivel: 13, limite: 325, xp: 26,
+        descripcion: "Anfibio de piel tóxica al contacto y salto sorpresivo.",
+        habitats: "Bosque, Pantano",
+        regiones: "Kurai Mori",
+        tamano: "1.2 m", peso: "62 kg",
+        nucleo: "Negro oscuro (destruido al extraer)", mp: 125,
+        stm: 120, stats: {str:198, dex:268, int:178, car:56, res:238},
+        drops: "Glándulas",
+        materiales: "Glándulas"
+    },
+
+    "Hormiga gigante": {
+        nombre: "Hormiga gigante",
+        rango: "D", nivel: 14, limite: 350, xp: 28,
+        descripcion: "Obrera blindada de mandíbulas potentes y defensa de túnel.",
+        habitats: "Bosque, Sabana",
+        regiones: "Ryū no Kase, Taiyō no Kuni",
+        tamano: "2.3 m", peso: "145 kg",
+        nucleo: "Negro (destruido al extraer)", mp: 100,
+        stm: 165, stats: {str:318, dex:244, int:94, car:58, res:308},
+        drops: "Caparazones, Tendones",
+        materiales: "Caparazones, Tendones"
+    },
+
+    "Armadirata": {
+        nombre: "Armadirata",
+        rango: "D", nivel: 18, limite: 450, xp: 36,
+        descripcion: "Mamífero acorazado rodante que embiste en espiral.",
+        habitats: "Bosque, Meseta",
+        regiones: "Ryū no Kase, Chijō no Seito",
+        tamano: "1.8 m", peso: "210 kg",
+        nucleo: "Negro (destruido al extraer)", mp: 100,
+        stm: 195, stats: {str:378, dex:324, int:154, car:88, res:426},
+        drops: "Caparazones, Huesos",
+        materiales: "Caparazones, Huesos"
+    },
+
+    "Jabalí grande": {
+        nombre: "Jabalí grande",
+        rango: "D", nivel: 18, limite: 450, xp: 36,
+        descripcion: "Macho dominante de colmillos reforzados y carga destructiva.",
+        habitats: "Bosque, Montaña",
+        regiones: "Ryū no Kase, Akai Yuki",
+        tamano: "2.6 m", peso: "410 kg",
+        nucleo: "Negro (destruido al extraer)", mp: 100,
+        stm: 210, stats: {str:436, dex:296, int:138, car:112, res:404},
+        drops: "Carne, Colmillos, Cuero",
+        materiales: "Carne, Colmillos, Cuero"
+    },
+
+    "Tokorg": {
+        nombre: "Tokorg",
+        rango: "D", nivel: 15, limite: 375, xp: 30,
+        descripcion: "Bestia robusta de embestida torpe y piel fibrosa.",
+        habitats: "Bosque",
+        regiones: "Ryū no Kase",
+        tamano: "2.2 m", peso: "310 kg",
+        nucleo: "Negro (destruido al extraer)", mp: 100,
+        stm: 170, stats: {str:336, dex:172, int:118, car:84, res:326},
+        drops: "Pieles normales, Huesos",
+        materiales: "Pieles normales, Huesos"
+    },
+
+    "Rata Gigante": {
+        nombre: "Rata gigante",
+        rango: "D", nivel: 5, limite: 125, xp: 10,
+        descripcion: "Roedor de gran tamaño portador de infecciones en túneles y bosques.",
+        habitats: "Bosque, Cueva",
+        regiones: "Chijō no Seito, Kaosu",
+        tamano: "1.4 m", peso: "55 kg",
+        nucleo: "Negro (destruido al extraer)", mp: 100,
+        stm: 70, stats: {str:92, dex:106, int:36, car:20, res:82},
+        drops: "Pieles normales, Colmillos, Carne",
+        materiales: "Pieles normales, Colmillos, Carne"
+    },
+
+    "Lobo Alfa": {
+        nombre: "Lobo alfa",
+        rango: "C", nivel: 28, limite: 700, xp: 140,
+        descripcion: "Líder de manada veloz que coordina flanqueos y acoso.",
+        habitats: "Bosque",
+        regiones: "Akai Yuki, Ryū no Kase",
+        tamano: "2.2 m", peso: "145 kg",
+        nucleo: "Naranja", mp: 200,
+        stm: 410, stats: {str:628, dex:682, int:398, car:468, res:568},
+        drops: "Núcleo C, Pieles de bestia, Colmillos",
+        materiales: "Núcleo C, Pieles de bestia, Colmillos"
+    },
+
+    "Planta Espinosa": {
+        nombre: "Planta espinosa",
+        rango: "C", nivel: 35, limite: 875, xp: 175,
+        descripcion: "Flora carnívora con púas retráctiles y raíces prensiles.",
+        habitats: "Bosque, Pantano",
+        regiones: "Kurai Mori, Ryū no Kase",
+        tamano: "3.0 m", peso: "410 kg",
+        nucleo: "Naranja oscuro", mp: 225,
+        stm: 430, stats: {str:758, dex:538, int:568, car:198, res:828},
+        drops: "Núcleo C, Resina",
+        materiales: "Núcleo C"
+    },
+
+    "Espíritu del Bosque": {
+        nombre: "Espíritu del bosque",
+        rango: "C", nivel: 38, limite: 950, xp: 190,
+        descripcion: "Guardián vegetal de corteza dura y aura regeneradora.",
+        habitats: "Bosque, Ruinas",
+        regiones: "Ryū no Kase, Seichi",
+        tamano: "3.1 m", peso: "640 kg",
+        nucleo: "Naranja claro", mp: 275,
+        stm: 410, stats: {str:718, dex:758, int:898, car:758, res:898},
+        drops: "Núcleo C, Madera de calidad, Musgo luminoso",
+        materiales: "Núcleo C"
+    },
+    "Kobold": {
+        nombre: "Kobold",
+        rango: "D", nivel: 3, limite: 75, xp: 6,
+        descripcion: "Reptiliano excavador de túneles estrechos con sentido del olfato agudo.",
+        habitats: "Cueva",
+        regiones: "Akai Yuki, Kaosu",
+        tamano: "1.0 m", peso: "30 kg",
+        nucleo: "Negro", mp: 100,
+        stm: 50,
+        stats: { str: 50, dex: 54, int: 42, car: 22, res: 48 },
+        drops: "Piedra común, Huesos, Cuarzo",
+        materiales: "Huesos"
+    },
+
+    "Araña Gigante Pequeña": {
+        nombre: "Araña gigante pequeña",
+        rango: "D", nivel: 7, limite: 175, xp: 14,
+        descripcion: "Arácnido tejedor de emboscada en grietas y nidos húmedos.",
+        habitats: "Cueva, Nido de Arañas",
+        regiones: "Kurai Mori, Kaosu",
+        tamano: "1.6 m", peso: "65 kg",
+        nucleo: "Negro", mp: 100,
+        stm: 85,
+        stats: { str: 128, dex: 152, int: 76, car: 24, res: 120 },
+        drops: "Tendones, Glándulas",
+        materiales: "Tendones, Glándulas"
+    },
+
+    "Murciélago gigante": {
+        nombre: "Murciélago gigante",
+        rango: "D", nivel: 8, limite: 200, xp: 16,
+        descripcion: "Mamífero alado nocturno de ecolocalización en bóvedas rocosas.",
+        habitats: "Cueva",
+        regiones: "Akai Yuki, Kaosu",
+        tamano: "2.2 m (envergadura)", peso: "40 kg",
+        nucleo: "Negro", mp: 100,
+        stm: 95,
+        stats: { str: 124, dex: 184, int: 72, car: 28, res: 114 },
+        drops: "Pieles normales, Grasa, Huesos",
+        materiales: "Pieles normales, Grasa, Huesos"
+    },
+
+    "Rata de maná": {
+        nombre: "Rata de maná",
+        rango: "D", nivel: 10, limite: 250, xp: 20,
+        descripcion: "Roedor que mordisquea cristales y acumula chispas en su pelaje.",
+        habitats: "Cueva",
+        regiones: "Seichi, bordes de Kaosu",
+        tamano: "1.3 m", peso: "48 kg",
+        nucleo: "Negro oscuro", mp: 125,
+        stm: 95,
+        stats: { str: 138, dex: 214, int: 204, car: 52, res: 136 },
+        drops: "Cuarzo, Colmillos",
+        materiales: "Colmillos"
+    },
+
+    "Tarantula de las cuevas": {
+        nombre: "Tarántula de las cuevas",
+        rango: "D", nivel: 19, limite: 475, xp: 38,
+        descripcion: "Arácnido pesado de emboscada en galerías profundas.",
+        habitats: "Cueva, Nido de Arañas",
+        regiones: "Kaosu, Kurai Mori",
+        tamano: "2.7 m", peso: "195 kg",
+        nucleo: "Negro oscuro", mp: 125,
+        stm: 195,
+        stats: { str: 408, dex: 394, int: 236, car: 72, res: 398 },
+        drops: "Glándulas, Garras",
+        materiales: "Glándulas, Garras"
+    },
+        "Araña Venenosa": {
+        nombre: "Araña venenosa",
+        rango: "C", nivel: 29, limite: 725, xp: 145,
+        descripcion: "Depredador neurotóxico de telas reforzadas.",
+        habitats: "Cueva, Nido de Arañas",
+        regiones: "Kurai Mori",
+        tamano: "2.8 m", peso: "220 kg",
+        nucleo: "Naranja oscuro", mp: 225,
+        stm: 380,
+        stats: { str: 608, dex: 684, int: 448, car: 128, res: 598 },
+        drops: "Núcleo C, Glándulas, Caparazones",
+        materiales: "Núcleo C, Glándulas, Caparazones"
+    },
+
+    "Vampiro Novato": {
+        nombre: "Vampiro novato",
+        rango: "C", nivel: 38, limite: 950, xp: 190,
+        descripcion: "No muerto superior de reflejos rápidos y colmillos afilados.",
+        habitats: "Cueva, Mazmorra",
+        regiones: "Kurai Mori",
+        tamano: "1.85 m", peso: "86 kg",
+        nucleo: "Naranja sólido", mp: 250,
+        stm: 450,
+        stats: { str: 818, dex: 898, int: 778, car: 738, res: 808 },
+        drops: "Núcleo C, Colmillos",
+        materiales: "Núcleo C, Colmillos"
+    },
+
+    "Hombre Lobo Alfa": {
+        nombre: "Hombre lobo alfa",
+        rango: "C", nivel: 47, limite: 1175, xp: 517,
+        descripcion: "Licántropo dominante que somete manadas y resiste plata débil.",
+        habitats: "Cueva, Bosque Oscuro",
+        regiones: "Kurai Mori, Akai Yuki",
+        tamano: "2.6 m", peso: "360 kg",
+        nucleo: "Rojo", mp: 300,
+        stm: 840,
+        stats: { str: 1130, dex: 1110, int: 740, car: 840, res: 1050 },
+        drops: "Núcleo B, Pieles de bestia, Garras",
+        materiales: "Núcleo B, Pieles de bestia, Garras"
+    },
+
+    "Serpiente Gigante": {
+        nombre: "Serpiente gigante",
+        rango: "C", nivel: 50, limite: 1250, xp: 550,
+        descripcion: "Constrictor colosal capaz de aplastar placas de hierro.",
+        habitats: "Cueva, Selva",
+        regiones: "Kurai Mori, Ryū no Kase",
+        tamano: "14.0 m", peso: "2600 kg",
+        nucleo: "Rojo", mp: 300,
+        stm: 900,
+        stats: { str: 1245, dex: 1070, int: 790, car: 550, res: 1180 },
+        drops: "Núcleo B, Escamas endurecidas, Colmillos",
+        materiales: "Núcleo B, Escamas endurecidas, Colmillos"
+    },
+        "Vampiro Ancestral": {
+        nombre: "Vampiro ancestral",
+        rango: "B", nivel: 65, limite: 1625, xp: 1300,
+        descripcion: "Señor no muerto con dominio de sangre y reflejos sobrenaturales.",
+        habitats: "Bosque Oscuro, Mazmorra",
+        regiones: "Kurai Mori",
+        tamano: "2.0 m", peso: "115 kg",
+        nucleo: "Amarillo sólido", mp: 450,
+        stm: 1270,
+        stats: { str: 1520, dex: 1580, int: 1570, car: 1540, res: 1500 },
+        drops: "Núcleo A, Colmillos",
+        materiales: "Núcleo A, Colmillos"
+    },
+
+    "Rey Lobo de las Sombras": {
+        nombre: "Rey lobo de las sombras",
+        rango: "B", nivel: 63, limite: 1575, xp: 1260,
+        descripcion: "Monarca cánido espectral capaz de dividir su sombra en combate.",
+        habitats: "Tundra, Bosque Oscuro",
+        regiones: "Akai Yuki, Kurai Mori",
+        tamano: "3.9 m", peso: "620 kg",
+        nucleo: "Amarillo oscuro", mp: 425,
+        stm: 1310,
+        stats: { str: 1490, dex: 1560, int: 1410, car: 1340, res: 1440 },
+        drops: "Núcleo A, Pieles de bestia, Colmillos",
+        materiales: "Núcleo A, Pieles de bestia, Colmillos"
+    },
+
+    "Señor Vampiro": {
+        nombre: "Señor vampiro",
+        rango: "B", nivel: 66, limite: 1650, xp: 1320,
+        descripcion: "Aristócrata no muerto con control mental y dominio de linajes.",
+        habitats: "Bosque Oscuro, Mazmorra",
+        regiones: "Kurai Mori",
+        tamano: "2.05 m", peso: "120 kg",
+        nucleo: "Amarillo sólido", mp: 450,
+        stm: 1310,
+        stats: { str: 1550, dex: 1600, int: 1630, car: 1610, res: 1550 },
+        drops: "Núcleo A, Colmillos",
+        materiales: "Núcleo A, Colmillos"
+    },
+        "Esqueleto": {
+        nombre: "Esqueleto",
+        rango: "D", nivel: 4, limite: 100, xp: 8,
+        descripcion: "Restos óseos reanimados sin instinto táctico ni dolor.",
+        habitats: "Mazmorra, Cementerio",
+        regiones: "Chūō Tairiku, Kurai Mori",
+        tamano: "1.8 m", peso: "45 kg",
+        nucleo: "Negro", mp: 100,
+        stm: 65,
+        stats: {str: 72, dex: 56, int: 18, car: 12, res: 68},
+        drops: "Huesos",
+        materiales: "Huesos"
+    },
+
+    "Cultista novato": {
+        nombre: "Cultista novato",
+        rango: "D", nivel: 12, limite: 300, xp: 24,
+        descripcion: "Iniciado fanático con conjuros básicos y tintas rituales.",
+        habitats: "Mazmorra",
+        regiones: "Kurai Mori, Seichi",
+        tamano: "1.75 m", peso: "74 kg",
+        nucleo: "Negro sólido", mp: 150,
+        stm: 90,
+        stats: {str: 132, dex: 162, int: 268, car: 158, res: 156},
+        drops: "Cuarzo, Hierbas comunes",
+        materiales: "Ninguno"
+    },
+
+    "Esqueleto guerrero": {
+        nombre: "Esqueleto guerrero",
+        rango: "C", nivel: 25, limite: 625, xp: 125,
+        descripcion: "No muerto con armadura oxidada y guardia disciplinada.",
+        habitats: "Mazmorra, Cementerio",
+        regiones: "Chūō Tairiku, Kurai Mori",
+        tamano: "1.9 m", peso: "95 kg",
+        nucleo: "Naranja", mp: 200,
+        stm: 360,
+        stats: {str: 556, dex: 456, int: 256, car: 116, res: 582},
+        drops: "Núcleo C, Huesos de bestia, Hierro",
+        materiales: "Núcleo C, Huesos de bestia"
+    },
+
+    "Imp mayor": {
+        nombre: "Imp mayor",
+        rango: "C", nivel: 27, limite: 675, xp: 135,
+        descripcion: "Demonio táctico con hechizos menores y astucia de emboscada.",
+        habitats: "Mazmorra, Volcán",
+        regiones: "Ma no Tairiku, Seichi",
+        tamano: "1.3 m", peso: "48 kg",
+        nucleo: "Naranja sólido", mp: 250,
+        stm: 310,
+        stats: {str: 478, dex: 588, int: 614, car: 346, res: 522},
+        drops: "Núcleo C, Cuernos de bestia, Azufre",
+        materiales: "Núcleo C, Cuernos de bestia"
+    },
+
+    "Gólem de piedra pequeño": {
+        nombre: "Gólem de piedra pequeño",
+        rango: "C", nivel: 32, limite: 800, xp: 160,
+        descripcion: "Constructo rocoso de golpes contundentes y baja movilidad.",
+        habitats: "Mazmorra, Cueva",
+        regiones: "Akai Yuki, Chūō Tairiku",
+        tamano: "2.8 m", peso: "1.800 kg",
+        nucleo: "Naranja", mp: 200,
+        stm: 490,
+        stats: {str: 772, dex: 388, int: 376, car: 118, res: 792},
+        drops: "Núcleo C, Piedra de calidad, Cuarzo",
+        materiales: "Núcleo C"
+    },
+
+    "Caballero caído": {
+        nombre: "Caballero caído",
+        rango: "C", nivel: 33, limite: 825, xp: 165,
+        descripcion: "Espectro/armadura maldita con técnica marcial residual.",
+        habitats: "Mazmorra",
+        regiones: "Chūō Tairiku, Kurai Mori",
+        tamano: "2.0 m", peso: "160 kg",
+        nucleo: "Naranja oscuro", mp: 225,
+        stm: 450,
+        stats: {str: 762, dex: 688, int: 588, car: 388, res: 752},
+        drops: "Núcleo C, Plata, Huesos de bestia",
+        materiales: "Núcleo C, Huesos de bestia"
+    },
+
+    "Gárgola de piedra": {
+        nombre: "Gárgola de piedra",
+        rango: "C", nivel: 33, limite: 825, xp: 165,
+        descripcion: "Centinela alado camuflado en cornisas y ruinas.",
+        habitats: "Mazmorra, Ruinas",
+        regiones: "Chūō Tairiku, Kaosu",
+        tamano: "2.4 m", peso: "620 kg",
+        nucleo: "Naranja oscuro", mp: 225,
+        stm: 460,
+        stats: {str: 738, dex: 698, int: 508, car: 188, res: 798},
+        drops: "Núcleo C, Piedra de calidad",
+        materiales: "Núcleo C"
+    },
+
+    "Mímico de cofre": {
+        nombre: "Mímico de cofre",
+        rango: "C", nivel: 36, limite: 900, xp: 180,
+        descripcion: "Depredador disfrazado de cofre en cámaras selladas.",
+        habitats: "Mazmorra, Ruinas",
+        regiones: "Chūō Tairiku, Seichi",
+        tamano: "1.5 m", peso: "390 kg",
+        nucleo: "Naranja oscuro", mp: 225,
+        stm: 480,
+        stats: {str: 818, dex: 628, int: 608, car: 468, res: 868},
+        drops: "Núcleo C, Madera de calidad",
+        materiales: "Núcleo C"
+    },
+
+    "Mago aprendiz oscuro": {
+        nombre: "Mago aprendiz oscuro",
+        rango: "C", nivel: 38, limite: 950, xp: 190,
+        descripcion: "Hechicero de maldiciones y extractos tóxicos en criptas.",
+        habitats: "Mazmorra, Pantano",
+        regiones: "Kurai Mori",
+        tamano: "1.8 m", peso: "76 kg",
+        nucleo: "Naranja claro", mp: 275,
+        stm: 330,
+        stats: {str: 558, dex: 718, int: 946, car: 618, res: 718},
+        drops: "Núcleo C, Belladona",
+        materiales: "Núcleo C"
+    },
+
+    "Cazador fantasma": {
+        nombre: "Cazador fantasma",
+        rango: "C", nivel: 38, limite: 950, xp: 190,
+        descripcion: "Espectro rastreador que atraviesa muros y embosca rezagados.",
+        habitats: "Mazmorra, Ruinas",
+        regiones: "Kurai Mori, Seichi",
+        tamano: "2.0 m", peso: "10 kg (etéreo)",
+        nucleo: "Naranja sólido", mp: 250,
+        stm: 430,
+        stats: {str: 728, dex: 942, int: 828, car: 438, res: 768},
+        drops: "Núcleo C, Esencias concentradas",
+        materiales: "Núcleo C"
+    },
+
+    "Esqueleto caballero de mazmorra": {
+        nombre: "Esqueleto caballero de mazmorra",
+        rango: "C", nivel: 38, limite: 950, xp: 190,
+        descripcion: "Guardia óseo disciplinado con armas de guardia antiguas.",
+        habitats: "Mazmorra",
+        regiones: "Chūō Tairiku",
+        tamano: "2.05 m", peso: "170 kg",
+        nucleo: "Naranja oscuro", mp: 225,
+        stm: 560,
+        stats: {str: 908, dex: 788, int: 558, car: 328, res: 928},
+        drops: "Núcleo C, Huesos de bestia, Plata",
+        materiales: "Núcleo C, Huesos de bestia"
+    },
+
+    "Minotauro joven": {
+        nombre: "Minotauro joven",
+        rango: "C", nivel: 40, limite: 1000, xp: 200,
+        descripcion: "Bestia taurina de carga frontal y cuernos de alto impacto.",
+        habitats: "Mazmorra, Ruinas",
+        regiones: "Chūō Tairiku, Chijō no Seito",
+        tamano: "2.9 m", peso: "760 kg",
+        nucleo: "Naranja", mp: 200,
+        stm: 620,
+        stats: {str: 994, dex: 798, int: 588, car: 538, res: 958},
+        drops: "Núcleo C, Cuernos de bestia, Pieles de bestia",
+        materiales: "Núcleo C, Cuernos de bestia, Pieles de bestia"
+    },
+
+    "Marioneta humana": {
+        nombre: "Marioneta humana",
+        rango: "C", nivel: 40, limite: 1000, xp: 200,
+        descripcion: "Títere articulado por hilos mágicos con golpes coordinados.",
+        habitats: "Mazmorra",
+        regiones: "Kurai Mori",
+        tamano: "1.85 m", peso: "110 kg",
+        nucleo: "Naranja sólido", mp: 250,
+        stm: 470,
+        stats: {str: 838, dex: 958, int: 878, car: 568, res: 858},
+        drops: "Núcleo C, Madera oscura",
+        materiales: "Núcleo C"
+    },
+        "Zombi": {
+        nombre: "Zombi",
+        rango: "D", nivel: 5, limite: 125, xp: 10,
+        descripcion: "No muerto de movimientos lentos que persigue a los seres vivos por instinto.",
+        habitats: "Cementerio, Mazmorra",
+        regiones: "Chūō Tairiku, Kurai Mori",
+        tamano: "1.8 m", peso: "82 kg",
+        nucleo: "Negro", mp: 100,
+        stm: 85,
+        stats: {str: 112, dex: 38, int: 12, car: 8, res: 142},
+        drops: "Carne putrefacta, Huesos",
+        materiales: "Huesos"
+    },
+
+    "Cuervo de tumba": {
+        nombre: "Cuervo de tumba",
+        rango: "D", nivel: 8, limite: 200, xp: 16,
+        descripcion: "Ave carroñera que ronda sepulturas y se alimenta de restos de maná.",
+        habitats: "Cementerio, Bosque Oscuro",
+        regiones: "Kurai Mori, Chūō Tairiku",
+        tamano: "0.9 m", peso: "12 kg",
+        nucleo: "Negro", mp: 100,
+        stm: 95,
+        stats: {str: 82, dex: 218, int: 88, car: 54, res: 96},
+        drops: "Plumas oscuras, Huesos pequeños",
+        materiales: "Plumas oscuras"
+    },
+
+    "Perro de hueso": {
+        nombre: "Perro de hueso",
+        rango: "D", nivel: 13, limite: 325, xp: 26,
+        descripcion: "Canino no muerto reconstruido con huesos y energía residual.",
+        habitats: "Cementerio",
+        regiones: "Kurai Mori, Chūō Tairiku",
+        tamano: "1.5 m", peso: "48 kg",
+        nucleo: "Negro oscuro", mp: 125,
+        stm: 145,
+        stats: {str: 218, dex: 288, int: 72, car: 48, res: 258},
+        drops: "Huesos, Colmillos",
+        materiales: "Huesos, Colmillos"
+    },
+
+    "Zombi putrefacto": {
+        nombre: "Zombi putrefacto",
+        rango: "C", nivel: 26, limite: 650, xp: 130,
+        descripcion: "No muerto hinchado por gases y residuos mágicos que resiste golpes físicos.",
+        habitats: "Cementerio, Pantano",
+        regiones: "Kurai Mori",
+        tamano: "2.1 m", peso: "190 kg",
+        nucleo: "Naranja", mp: 200,
+        stm: 390,
+        stats: {str: 628, dex: 288, int: 218, car: 48, res: 768},
+        drops: "Núcleo C, Carne putrefacta, Vesículas",
+        materiales: "Núcleo C, Vesículas"
+    },
+
+    "Fantasma llorón": {
+        nombre: "Fantasma llorón",
+        rango: "C", nivel: 29, limite: 725, xp: 145,
+        descripcion: "Espíritu errante cuyo lamento altera la percepción y desorienta a sus presas.",
+        habitats: "Cementerio, Ruinas",
+        regiones: "Kurai Mori, Seichi",
+        tamano: "1.7 m", peso: "6 kg (etéreo)",
+        nucleo: "Naranja claro", mp: 275,
+        stm: 310,
+        stats: {str: 188, dex: 658, int: 748, car: 628, res: 558},
+        drops: "Núcleo C, Esencias concentradas",
+        materiales: "Núcleo C"
+    },
+
+    "Momia": {
+        nombre: "Momia",
+        rango: "C", nivel: 32, limite: 800, xp: 160,
+        descripcion: "No muerto envuelto en vendas antiguas que conserva una resistencia sobrenatural.",
+        habitats: "Cementerio, Mazmorra",
+        regiones: "Chūō Tairiku, Kurai Mori",
+        tamano: "1.9 m", peso: "92 kg",
+        nucleo: "Naranja oscuro", mp: 225,
+        stm: 470,
+        stats: {str: 628, dex: 428, int: 518, car: 238, res: 828},
+        drops: "Núcleo C, Vendas antiguas, Polvo funerario",
+        materiales: "Núcleo C, Vendas antiguas"
+    },
+
+    "Banshee": {
+        nombre: "Banshee",
+        rango: "B", nivel: 52, limite: 1300, xp: 1040,
+        descripcion: "Espíritu de alto rango cuyo grito concentra energía maldita y paraliza a sus víctimas.",
+        habitats: "Cementerio, Bosque Oscuro",
+        regiones: "Kurai Mori",
+        tamano: "1.8 m", peso: "8 kg (etéreo)",
+        nucleo: "Amarillo claro", mp: 450,
+        stm: 920,
+        stats: {str: 488, dex: 1280, int: 1480, car: 1420, res: 1180},
+        drops: "Núcleo A, Esencias concentradas, Fragmentos espectrales",
+        materiales: "Núcleo A, Fragmentos espectrales"
+    },
+
+    "Rey de los muertos": {
+        nombre: "Rey de los muertos",
+        rango: "A", nivel: 75, limite: 1875, xp: 3750,
+        descripcion: "Señor de las criptas capaz de comandar criaturas no muertas y fortalecer sus cuerpos.",
+        habitats: "Cementerio",
+        regiones: "Kurai Mori, Chūō Tairiku",
+        tamano: "2.3 m", peso: "135 kg",
+        nucleo: "Rojo sólido", mp: 600,
+        stm: 1650,
+        stats: {str: 1780, dex: 1480, int: 1920, car: 1860, res: 1740},
+        drops: "Núcleo S, Corona funeraria, Esencia de muerte",
+        materiales: "Núcleo S, Corona funeraria"
+    },
+        "Larva abisal": {
+        nombre: "Larva abisal",
+        rango: "D", nivel: 6, limite: 150, xp: 12,
+        descripcion: "Criatura subterránea de cuerpo blando que se alimenta de residuos de maná oscuro.",
+        habitats: "Abismo",
+        regiones: "Kaosu, Ma no Tairiku",
+        tamano: "0.8 m", peso: "22 kg",
+        nucleo: "Negro", mp: 100,
+        stm: 65,
+        stats: {str: 48, dex: 72, int: 96, car: 18, res: 108},
+        drops: "Fluidos abisales, Vesículas",
+        materiales: "Vesículas"
+    },
+
+    "Murciélago abisal": {
+        nombre: "Murciélago abisal",
+        rango: "D", nivel: 14, limite: 350, xp: 28,
+        descripcion: "Depredador alado adaptado a la oscuridad absoluta que localiza presas mediante ondas de maná.",
+        habitats: "Abismo",
+        regiones: "Kaosu, Ma no Tairiku",
+        tamano: "2.1 m (envergadura)", peso: "38 kg",
+        nucleo: "Negro oscuro", mp: 125,
+        stm: 165,
+        stats: {str: 258, dex: 348, int: 168, car: 78, res: 278},
+        drops: "Pieles normales, Huesos, Colmillos",
+        materiales: "Pieles normales, Colmillos"
+    },
+
+    "Devorador de sombras": {
+        nombre: "Devorador de sombras",
+        rango: "C", nivel: 27, limite: 675, xp: 135,
+        descripcion: "Bestia oscura que absorbe la energía de las sombras cercanas para ocultar su presencia.",
+        habitats: "Abismo, Bosque Oscuro",
+        regiones: "Kaosu, Kurai Mori",
+        tamano: "2.0 m", peso: "115 kg",
+        nucleo: "Naranja oscuro", mp: 225,
+        stm: 350,
+        stats: {str: 568, dex: 748, int: 628, car: 218, res: 618},
+        drops: "Núcleo C, Esencia oscura, Garras",
+        materiales: "Núcleo C, Esencia oscura"
+    },
+
+    "Ciempiés abisal": {
+        nombre: "Ciempiés abisal",
+        rango: "C", nivel: 34, limite: 850, xp: 170,
+        descripcion: "Artrópodo acorazado de múltiples segmentos que se desplaza por paredes y grietas profundas.",
+        habitats: "Abismo, Cueva",
+        regiones: "Kaosu, Ma no Tairiku",
+        tamano: "6.5 m", peso: "480 kg",
+        nucleo: "Naranja", mp: 200,
+        stm: 520,
+        stats: {str: 788, dex: 728, int: 328, car: 128, res: 868},
+        drops: "Núcleo C, Caparazones, Glándulas",
+        materiales: "Núcleo C, Caparazones"
+    },
+
+    "Caballero del abismo": {
+        nombre: "Caballero del abismo",
+        rango: "B", nivel: 53, limite: 1325, xp: 1060,
+        descripcion: "Guerrero corrompido por energía abisal que conserva técnicas de combate y una armadura endurecida.",
+        habitats: "Abismo",
+        regiones: "Ma no Tairiku, Kaosu",
+        tamano: "2.2 m", peso: "280 kg",
+        nucleo: "Amarillo oscuro", mp: 425,
+        stm: 1120,
+        stats: {str: 1480, dex: 1280, int: 1180, car: 980, res: 1560},
+        drops: "Núcleo A, Hierro oscuro, Huesos de bestia",
+        materiales: "Núcleo A, Hierro oscuro"
+    },
+
+    "Hidra abisal": {
+        nombre: "Hidra abisal",
+        rango: "B", nivel: 61, limite: 1525, xp: 1220,
+        descripcion: "Monstruo reptiliano de varias cabezas que regenera tejidos mediante energía oscura.",
+        habitats: "Abismo",
+        regiones: "Kaosu, Ma no Tairiku",
+        tamano: "9.5 m", peso: "4.800 kg",
+        nucleo: "Amarillo sólido", mp: 475,
+        stm: 1450,
+        stats: {str: 1680, dex: 1180, int: 1480, car: 1080, res: 1780},
+        drops: "Núcleo A, Escamas endurecidas, Colmillos, Glándulas",
+        materiales: "Núcleo A, Escamas endurecidas, Colmillos"
+    },
+
+    "Señor de las profundidades": {
+        nombre: "Señor de las profundidades",
+        rango: "A", nivel: 72, limite: 1800, xp: 3600,
+        descripcion: "Entidad dominante del abismo que controla las corrientes de maná oscuro y somete a otras criaturas.",
+        habitats: "Abismo",
+        regiones: "Kaosu, Ma no Tairiku",
+        tamano: "4.8 m", peso: "1.900 kg",
+        nucleo: "Rojo sólido", mp: 650,
+        stm: 1750,
+        stats: {str: 1880, dex: 1580, int: 1980, car: 1860, res: 1920},
+        drops: "Núcleo S, Fragmentos abisales, Cristal oscuro",
+        materiales: "Núcleo S, Fragmentos abisales"
+    },
+        "Gusano de tierra gigante": {
+        nombre: "Gusano de tierra gigante",
+        rango: "D", nivel: 9, limite: 225, xp: 18,
+        descripcion: "Anélido excavador que emerge tras vibraciones en suelos blandos.",
+        habitats: "Pradera, Montaña",
+        regiones: "Chūō Tairiku, Akai Yuki",
+        tamano: "5.5 m", peso: "420 kg",
+        nucleo: "Negro (destruido al extraer)", mp: 100,
+        stm: 120,
+        stats: {str: 202, dex: 76, int: 46, car: 24, res: 196},
+        drops: "Grasa, Arcilla",
+        materiales: "Grasa"
+    },
+
+    "Slime gigante": {
+        nombre: "Slime gigante",
+        rango: "C", nivel: 22, limite: 550, xp: 110,
+        descripcion: "Masa coloidal de gran volumen capaz de engullir presas medianas.",
+        habitats: "Pradera, Bosque",
+        regiones: "Chūō Tairiku, Ryū no Kase",
+        tamano: "2.2 m", peso: "480 kg",
+        nucleo: "Naranja", mp: 200,
+        stm: 320,
+        stats: {str: 468, dex: 248, int: 318, car: 88, res: 536},
+        drops: "Núcleo C, Resina",
+        materiales: "Núcleo C"
+    },
+
+    "Grifo real": {
+        nombre: "Grifo real",
+        rango: "A", nivel: 61, limite: 1525, xp: 1220,
+        descripcion: "Cazador aéreo dominante de territorios montañosos y ruinas.",
+        habitats: "Pradera, Costa",
+        regiones: "Chūō Tairiku, Enrui Chūseki-chi",
+        tamano: "6.2 m", peso: "1.480 kg",
+        nucleo: "Amarillo", mp: 400,
+        stm: 1260,
+        stats: {str: 1420, dex: 1495, int: 1230, car: 1210, res: 1360},
+        drops: "Núcleo A, Plumas, Garras, Oro",
+        materiales: "Núcleo A, Plumas, Garras"
+    },
+
+    "Quimera adulta": {
+        nombre: "Quimera adulta",
+        rango: "A", nivel: 62, limite: 1550, xp: 1240,
+        descripcion: "Quimera letal con dominio combinado de fuego, toxina y garra.",
+        habitats: "Pradera, Desierto",
+        regiones: "Chūō Tairiku, Taiyō no Kuni",
+        tamano: "6.8 m", peso: "2.650 kg",
+        nucleo: "Amarillo oscuro", mp: 425,
+        stm: 1250,
+        stats: {str: 1470, dex: 1420, int: 1390, car: 1020, res: 1440},
+        drops: "Núcleo A, Pieles de bestia, Cuernos, Glándulas",
+        materiales: "Núcleo A, Pieles de bestia, Cuernos, Glándulas"
+    },
+
+    "Caballero de ébano": {
+        nombre: "Caballero de ébano",
+        rango: "A", nivel: 64, limite: 1600, xp: 1280,
+        descripcion: "Espadachín blindado en armadura oscura de alta tenacidad.",
+        habitats: "Pradera, Ruinas",
+        regiones: "Chūō Tairiku",
+        tamano: "2.2 m", peso: "310 kg",
+        nucleo: "Amarillo", mp: 400,
+        stm: 1390,
+        stats: {str: 1570, dex: 1500, int: 1350, car: 1220, res: 1560},
+        drops: "Núcleo A, Obsidiana, Mithril (baja)",
+        materiales: "Núcleo A"
+    },
+
+    "Señor de la guerra": {
+        nombre: "Señor de la guerra",
+        rango: "A", nivel: 65, limite: 1625, xp: 1300,
+        descripcion: "Estratega marcial de presencia intimidante y golpes de ruptura.",
+        habitats: "Meseta, Pradera",
+        regiones: "Chijō no Seito, Chūō Tairiku",
+        tamano: "2.4 m", peso: "360 kg",
+        nucleo: "Amarillo oscuro", mp: 425,
+        stm: 1420,
+        stats: {str: 1610, dex: 1510, int: 1410, car: 1500, res: 1580},
+        drops: "Núcleo A, Oro",
+        materiales: "Núcleo A"
+    },
+
+    "Archiliche de ruinas": {
+        nombre: "Archiliche de ruinas",
+        rango: "A", nivel: 68, limite: 1700, xp: 1360,
+        descripcion: "Custodio arcano no muerto que preserva reliquias y conjuros.",
+        habitats: "Ceniza, Pradera",
+        regiones: "Seichi, Chūō Tairiku",
+        tamano: "2.2 m", peso: "110 kg",
+        nucleo: "Amarillo claro", mp: 475,
+        stm: 1210,
+        stats: {str: 1390, dex: 1510, int: 1698, car: 1540, res: 1620},
+        drops: "Núcleo A, Esencias concentradas, Amatista",
+        materiales: "Núcleo A"
+    },
+
+    "Titán de guerra": {
+        nombre: "Titán de guerra",
+        rango: "S", nivel: 79, limite: 1975, xp: 2765,
+        descripcion: "Coloso de asedio capaz de derribar murallas de un impacto.",
+        habitats: "Pradera, Montaña",
+        regiones: "Chūō Tairiku, Akai Yuki",
+        tamano: "15.0 m", peso: "130.000 kg",
+        nucleo: "Azul oscuro", mp: 525,
+        stm: 2560,
+        stats: {str: 1972, dex: 1640, int: 1750, car: 1620, res: 1970},
+        drops: "Núcleo S, Adamantina, Mithril",
+        materiales: "Núcleo S"
+    },
+    "Cría de draco de escamas": {
+    nombre: "Cría de draco de escamas",
+    rango: "D", nivel: 18, limite: 450, xp: 36,
+    descripcion: "Lagarto dracónico joven sin alas desarrolladas, de mordida áspera.",
+    habitats: "Montaña",
+    regiones: "Akai Yuki, Kaosu",
+    tamano: "2.9 m", peso: "290 kg",
+    nucleo: "Negro oscuro (destruido al extraer)", mp: 125, stm: 185,
+    stats: {str:378, dex:348, int:286, car:178, res:378},
+    drops: "Escamas, Huesos de bestia",
+    materiales: "Escamas, Huesos de bestia"
+},
+
+"Lagarto de escamas de roca": {
+    nombre: "Lagarto de escamas de roca",
+    rango: "C", nivel: 35, limite: 875, xp: 175,
+    descripcion: "Reptil pétreo de camuflaje y placas dorsales endurecidas.",
+    habitats: "Montaña",
+    regiones: "Akai Yuki, Kaosu",
+    tamano: "3.4 m", peso: "560 kg",
+    nucleo: "Naranja", mp: 200, stm: 490,
+    stats: {str:798, dex:678, int:508, car:238, res:858},
+    drops: "Núcleo C, Escamas endurecidas",
+    materiales: "Núcleo C, Escamas endurecidas"
+},
+
+"Troll joven": {
+    nombre: "Troll joven",
+    rango: "C", nivel: 36, limite: 900, xp: 180,
+    descripcion: "Regenerador de alta resistencia y extremidades desproporcionadas.",
+    habitats: "Montaña",
+    regiones: "Akai Yuki",
+    tamano: "3.3 m", peso: "880 kg",
+    nucleo: "Naranja", mp: 200, stm: 560,
+    stats: {str:888, dex:568, int:478, car:318, res:896},
+    drops: "Núcleo C, Pieles de bestia, Huesos de bestia",
+    materiales: "Núcleo C, Pieles de bestia, Huesos de bestia"
+},
+
+"Harpía menor": {
+    nombre: "Harpía menor",
+    rango: "C", nivel: 36, limite: 900, xp: 180,
+    descripcion: "Ave humanoide de acantilados con cantos de alerta.",
+    habitats: "Montaña, Meseta",
+    regiones: "Akai Yuki, Chijō no Seito",
+    tamano: "2.3 m", peso: "76 kg",
+    nucleo: "Naranja oscuro", mp: 225, stm: 460,
+    stats: {str:698, dex:888, int:638, car:538, res:698},
+    drops: "Núcleo C, Plumas, Garras",
+    materiales: "Núcleo C, Plumas, Garras"
+},
+
+"Lagarto eléctrico": {
+    nombre: "Lagarto eléctrico",
+    rango: "C", nivel: 36, limite: 900, xp: 180,
+    descripcion: "Reptil de descargas en cresta que aturde antes de morder.",
+    habitats: "Montaña, Desierto",
+    regiones: "Kaosu, Taiyō no Kuni",
+    tamano: "2.9 m", peso: "310 kg",
+    nucleo: "Naranja sólido", mp: 250, stm: 410,
+    stats: {str:688, dex:838, int:788, car:338, res:738},
+    drops: "Núcleo C, Escamas, Glándulas",
+    materiales: "Núcleo C, Escamas, Glándulas"
+},
+
+"Arpía de acantilado": {
+    nombre: "Arpía de acantilado",
+    rango: "C", nivel: 36, limite: 900, xp: 180,
+    descripcion: "Variante especializada en ataques en picada y desarme.",
+    habitats: "Montaña, Acantilado",
+    regiones: "Akai Yuki",
+    tamano: "2.4 m", peso: "82 kg",
+    nucleo: "Naranja oscuro", mp: 225, stm: 490,
+    stats: {str:748, dex:896, int:568, car:448, res:718},
+    drops: "Núcleo C, Plumas, Garras",
+    materiales: "Núcleo C, Plumas, Garras"
+},
+
+"Hombre lobo joven": {
+    nombre: "Hombre lobo joven",
+    rango: "C", nivel: 37, limite: 925, xp: 185,
+    descripcion: "Licántropo inestable de furia desatada y garras largas.",
+    habitats: "Montaña, Bosque Oscuro",
+    regiones: "Kurai Mori, Akai Yuki",
+    tamano: "2.35 m", peso: "250 kg",
+    nucleo: "Naranja oscuro", mp: 225, stm: 530,
+    stats: {str:878, dex:878, int:518, car:438, res:808},
+    drops: "Núcleo C, Pieles de bestia, Garras",
+    materiales: "Núcleo C, Pieles de bestia, Garras"
+},
+
+"Carnero de cumbre": {
+    nombre: "Carnero de cumbre",
+    rango: "C", nivel: 38, limite: 950, xp: 190,
+    descripcion: "Caprino de cornamenta maciza que domina pasos rocosos.",
+    habitats: "Montaña",
+    regiones: "Akai Yuki, Chijō no Seito",
+    tamano: "2.5 m", peso: "430 kg",
+    nucleo: "Naranja", mp: 200, stm: 550,
+    stats: {str:930, dex:740, int:420, car:290, res:915},
+    drops: "Núcleo C, Cuernos de bestia, Pieles de bestia",
+    materiales: "Núcleo C, Cuernos de bestia, Pieles de bestia"
+},
+"Orco guerrero": {
+    nombre: "Orco guerrero",
+    rango: "B", nivel: 42, limite: 1050, xp: 462,
+    descripcion: "Veterano de choque con armadura parcial y disciplina de asalto.",
+    habitats: "Aldea Orca, Montaña",
+    regiones: "Akai Yuki, Chijō no Seito",
+    tamano: "2.3 m", peso: "290 kg",
+    nucleo: "Rojo", mp: 300, stm: 760,
+    stats: {str:1020, dex:760, int:580, car:620, res:960},
+    drops: "Núcleo B, Plata, Pieles de bestia",
+    materiales: "Núcleo B, Pieles de bestia"
+},
+
+"Troll de montaña": {
+    nombre: "Troll de montaña",
+    rango: "B", nivel: 45, limite: 1125, xp: 495,
+    descripcion: "Coloso de regeneración acelerada capaz de cerrar cortes en segundos.",
+    habitats: "Montaña, Glaciar",
+    regiones: "Akai Yuki",
+    tamano: "4.1 m", peso: "1550 kg",
+    nucleo: "Rojo", mp: 300, stm: 860,
+    stats: {str:1110, dex:740, int:610, car:520, res:1090},
+    drops: "Núcleo B, Pieles de bestia, Huesos de bestia",
+    materiales: "Núcleo B, Pieles de bestia, Huesos de bestia"
+},
+
+"Elemental de tierra": {
+    nombre: "Elemental de tierra",
+    rango: "B", nivel: 52, limite: 1300, xp: 572,
+    descripcion: "Núcleo telúrico rodeado de roca y vetas metálicas.",
+    habitats: "Montaña, Ceniza",
+    regiones: "Akai Yuki, Seichi",
+    tamano: "4.0 m", peso: "5800 kg",
+    nucleo: "Rojo sólido", mp: 350, stm: 920,
+    stats: {str:1290, dex:900, int:1100, car:620, res:1298},
+    drops: "Núcleo B, Mithril (baja), Adamantina (baja)",
+    materiales: "Núcleo B"
+},
+
+"Roc de tormenta": {
+    nombre: "Roc de tormenta",
+    rango: "B", nivel: 54, limite: 1350, xp: 594,
+    descripcion: "Rapaz colosal de nidos en picos expuestos a rayos.",
+    habitats: "Montaña, Acantilado",
+    regiones: "Akai Yuki, Enrui Chūseki-chi",
+    tamano: "12.0 m de envergadura", peso: "2100 kg",
+    nucleo: "Rojo oscuro", mp: 325, stm: 890,
+    stats: {str:1280, dex:1340, int:1040, car:810, res:1220},
+    drops: "Núcleo B, Plumas, Garras, Huesos de bestia",
+    materiales: "Núcleo B, Plumas, Garras, Huesos de bestia"
+},
+
+"Dragón de roca": {
+    nombre: "Dragón de roca",
+    rango: "A", nivel: 63, limite: 1575, xp: 1260,
+    descripcion: "Dragón acorazado de placas minerales y embestida sísmica.",
+    habitats: "Montaña, Volcán",
+    regiones: "Akai Yuki, Ma no Tairiku",
+    tamano: "18.0 m", peso: "24000 kg",
+    nucleo: "Amarillo", mp: 400, stm: 1440,
+    stats: {str:1565, dex:1220, int:1320, car:1130, res:1570},
+    drops: "Núcleo A, Escamas endurecidas, Adamantina (baja)",
+    materiales: "Núcleo A, Escamas endurecidas"
+},
+"Bandido novato": {
+    nombre: "Bandido novato",
+    rango: "D", nivel: 9, limite: 225, xp: 18,
+    descripcion: "Salteador sin entrenamiento formal que asalta caminos secundarios.",
+    habitats: "Campamento Desconocido",
+    regiones: "Chijō no Seito, Chūō Tairiku",
+    tamano: "1.75 m", peso: "78 kg",
+    nucleo: "Negro (destruido al extraer)", mp: 100, stm: 105,
+    stats: {str:158, dex:162, int:114, car:108, res:138},
+    drops: "Cuero, Hierro",
+    materiales: "Cuero"
+},
+
+"Bandido experto": {
+    nombre: "Bandido experto",
+    rango: "C", nivel: 29, limite: 725, xp: 145,
+    descripcion: "Mercenario veterano con armas de hierro/acero y emboscadas.",
+    habitats: "Campamento Desconocido",
+    regiones: "Chijō no Seito, Taiyō no Kuni",
+    tamano: "1.8 m", peso: "92 kg",
+    nucleo: "Naranja oscuro", mp: 225, stm: 390,
+    stats: {str:636, dex:666, int:478, car:418, res:608},
+    drops: "Núcleo C, Hierro, Cuero",
+    materiales: "Núcleo C, Cuero"
+},
+"Cuervo de tumba": {
+    nombre: "Cuervo de tumba",
+    rango: "D", nivel: 20, limite: 500, xp: 40,
+    descripcion: "Ave carroñera de plumaje aceitoso que hostiga en bandadas.",
+    habitats: "Cementerio, Bosque Oscuro",
+    regiones: "Kurai Mori",
+    tamano: "1.7 m de envergadura", peso: "28 kg",
+    nucleo: "Negro sólido (destruido al extraer)", mp: 150, stm: 150,
+    stats: {str:250, dex:455, int:340, car:120, res:310},
+    drops: "Plumas, Garras",
+    materiales: "Plumas, Garras"
+},
+
+"Sombra errante menor": {
+    nombre: "Sombra errante menor",
+    rango: "D", nivel: 13, limite: 325, xp: 26,
+    descripcion: "Masa oscura fragmentada que acosa viajeros en la penumbra.",
+    habitats: "Bosque Oscuro, Pantano",
+    regiones: "Kurai Mori",
+    tamano: "1.9 m", peso: "15 kg (etéreo)",
+    nucleo: "Negro sólido (destruido al extraer)", mp: 150, stm: 105,
+    stats: {str:186, dex:276, int:248, car:62, res:212},
+    drops: "Hierbas raras (baja)",
+    materiales: "Ninguno"
+},
+
+"Wakitichulin": {
+    nombre: "Wakitichulin",
+    rango: "D", nivel: 17, limite: 425, xp: 34,
+    descripcion: "Depredador nocturno de emboscada arbórea en copa baja.",
+    habitats: "Bosque Oscuro, Selva",
+    regiones: "Kurai Mori, Ryū no Kase",
+    tamano: "1.9 m", peso: "88 kg",
+    nucleo: "Negro oscuro (destruido al extraer)", mp: 125, stm: 170,
+    stats: {str:328, dex:398, int:236, car:118, res:298},
+    drops: "Garras, Pieles normales",
+    materiales: "Garras, Pieles normales"
+},
+
+"Búhos fantasmas": {
+    nombre: "Búhos fantasmas",
+    rango: "D", nivel: 18, limite: 450, xp: 36,
+    descripcion: "Bandada espectral de vuelo silencioso y hostigamiento aéreo.",
+    habitats: "Bosque Oscuro, Pantano",
+    regiones: "Kurai Mori",
+    tamano: "1.8 m", peso: "24 kg",
+    nucleo: "Negro claro (destruido al extraer)", mp: 175, stm: 135,
+    stats: {str:228, dex:422, int:378, car:142, res:304},
+    drops: "Plumas",
+    materiales: "Plumas"
+},
+
+"Murciezapo": {
+    nombre: "Murciezapo",
+    rango: "D", nivel: 18, limite: 450, xp: 36,
+    descripcion: "Híbrido alado de salto y planeo corto en claros húmedos.",
+    habitats: "Bosque Oscuro, Pantano",
+    regiones: "Kurai Mori",
+    tamano: "2.0 m", peso: "92 kg",
+    nucleo: "Negro oscuro (destruido al extraer)", mp: 125, stm: 180,
+    stats: {str:332, dex:416, int:216, car:88, res:336},
+    drops: "Pieles normales, Glándulas",
+    materiales: "Pieles normales, Glándulas"
+},
+"Phillipsia subpurpurea": {
+    nombre: "Phillipsia subpurpurea",
+    rango: "D", nivel: 19, limite: 475, xp: 38,
+    descripcion: "Hongo bioluminiscente de esporas alucinógenas en troncos viejos.",
+    habitats: "Bosque Oscuro, Pantano",
+    regiones: "Kurai Mori",
+    tamano: "1.7 m", peso: "85 kg",
+    nucleo: "Negro claro (destruido al extraer)", mp: 175, stm: 130,
+    stats: {str:198, dex:218, int:452, car:134, res:386},
+    drops: "Hongos especiales, Musgo luminoso",
+    materiales: "Ninguno"
+},
+
+"Ciempiés gigante": {
+    nombre: "Ciempiés gigante",
+    rango: "D", nivel: 11, limite: 275, xp: 22,
+    descripcion: "Artrópodo veloz de múltiples patas con picadura paralizante.",
+    habitats: "Bosque Oscuro, Pantano",
+    regiones: "Kurai Mori",
+    tamano: "3.4 m", peso: "115 kg",
+    nucleo: "Negro (destruido al extraer)", mp: 100, stm: 125,
+    stats: {str:212, dex:244, int:92, car:34, res:192},
+    drops: "Caparazones, Glándulas",
+    materiales: "Caparazones, Glándulas"
+},
+"Hongo explosivo": {
+    nombre: "Hongo explosivo",
+    rango: "C", nivel: 30, limite: 750, xp: 150,
+    descripcion: "Organismo volátil que detona gases inflamables al dañarse.",
+    habitats: "Bosque Oscuro, Pantano",
+    regiones: "Kurai Mori",
+    tamano: "1.9 m", peso: "130 kg",
+    nucleo: "Naranja sólido", mp: 250, stm: 300,
+    stats: {str:488, dex:398, int:688, car:108, res:668},
+    drops: "Núcleo C, Hongos especiales, Azufre",
+    materiales: "Núcleo C"
+},
+
+"Serpiente venenosa": {
+    nombre: "Serpiente venenosa",
+    rango: "C", nivel: 31, limite: 775, xp: 155,
+    descripcion: "Ofidio constrictor y ponzoñoso en ramas bajas y ruinas.",
+    habitats: "Bosque Oscuro, Pantano",
+    regiones: "Kurai Mori",
+    tamano: "6.5 m", peso: "190 kg",
+    nucleo: "Naranja oscuro", mp: 225, stm: 430,
+    stats: {str:692, dex:752, int:438, car:168, res:642},
+    drops: "Núcleo C, Escamas, Glándulas",
+    materiales: "Núcleo C, Escamas, Glándulas"
+},
+
+"Abeja reina": {
+    nombre: "Abeja reina",
+    rango: "C", nivel: 37, limite: 925, xp: 185,
+    descripcion: "Líder de enjambre tóxico que coordina colmenas agresivas.",
+    habitats: "Bosque Oscuro, Selva",
+    regiones: "Kurai Mori, Ryū no Kase",
+    tamano: "2.0 m", peso: "140 kg",
+    nucleo: "Naranja sólido", mp: 250, stm: 420,
+    stats: {str:658, dex:838, int:738, car:708, res:748},
+    drops: "Núcleo C, Miel, Glándulas",
+    materiales: "Núcleo C, Glándulas"
+},
+
+"Gata sombra": {
+    nombre: "Gata sombra",
+    rango: "C", nivel: 37, limite: 925, xp: 185,
+    descripcion: "Felino sigiloso que se funde con sombras de bosque cerrado.",
+    habitats: "Bosque Oscuro, Pantano",
+    regiones: "Kurai Mori",
+    tamano: "2.2 m", peso: "135 kg",
+    nucleo: "Naranja oscuro", mp: 225, stm: 470,
+    stats: {str:758, dex:922, int:658, car:478, res:718},
+    drops: "Núcleo C, Pieles de bestia, Garras",
+    materiales: "Núcleo C, Pieles de bestia, Garras"
+},
+"Pantera sombría": {
+    nombre: "Pantera sombría",
+    rango: "A", nivel: 60, limite: 1500, xp: 1200,
+    descripcion: "Depredador de sigilo absoluto que caza sin emitir sonido.",
+    habitats: "Bosque Oscuro, Selva",
+    regiones: "Kurai Mori, Ryū no Kase",
+    tamano: "3.2 m", peso: "410 kg",
+    nucleo: "Amarillo", mp: 400, stm: 1180,
+    stats: {str:1320, dex:1490, int:1240, car:960, res:1260},
+    drops: "Núcleo A, Pieles de bestia, Garras",
+    materiales: "Núcleo A, Pieles de bestia, Garras"
+},
+
+"Reina de las sombras": {
+    nombre: "Reina de las sombras",
+    rango: "A", nivel: 66, limite: 1650, xp: 1320,
+    descripcion: "Soberana de ilusiones y cuchillas etéreas en cámaras oscuras.",
+    habitats: "Bosque Oscuro, Pantano",
+    regiones: "Kurai Mori",
+    tamano: "2.1 m", peso: "95 kg",
+    nucleo: "Amarillo claro", mp: 475, stm: 1280,
+    stats: {str:1480, dex:1645, int:1640, car:1570, res:1510},
+    drops: "Núcleo A, Amatista, Esencias concentradas",
+    materiales: "Núcleo A"
+},
+
+"Vampiro ancestral": {
+    nombre: "Vampiro ancestral",
+    rango: "A", nivel: 65, limite: 1625, xp: 1300,
+    descripcion: "Señor no muerto con dominio de sangre y reflejos sobrenaturales.",
+    habitats: "Bosque Oscuro, Mazmorra",
+    regiones: "Kurai Mori",
+    tamano: "2.0 m", peso: "115 kg",
+    nucleo: "Amarillo sólido", mp: 450, stm: 1270,
+    stats: {str:1520, dex:1580, int:1570, car:1540, res:1500},
+    drops: "Núcleo A, Colmillos",
+    materiales: "Núcleo A, Colmillos"
+},
+"Glóbulo sanguíneo": {
+    nombre: "Glóbulo sanguíneo",
+    rango: "D", nivel: 14, limite: 350, xp: 28,
+    descripcion: "Entidad coagulada de corrupción menor en fosas húmedas.",
+    habitats: "Pantano, Cueva",
+    regiones: "Kurai Mori",
+    tamano: "1.5 m", peso: "110 kg",
+    nucleo: "Negro sólido (destruido al extraer)", mp: 150, stm: 130,
+    stats: {str:244, dex:204, int:232, car:44, res:312},
+    drops: "Vesículas",
+    materiales: "Vesículas"
+},
+
+"Wasauski": {
+    nombre: "Wasauski",
+    rango: "D", nivel: 16, limite: 400, xp: 32,
+    descripcion: "Criatura ocular bípeda de salto rápido y finta errática.",
+    habitats: "Pantano",
+    regiones: "Kurai Mori",
+    tamano: "1.5 m", peso: "68 kg",
+    nucleo: "Negro oscuro (destruido al extraer)", mp: 125, stm: 155,
+    stats: {str:248, dex:352, int:224, car:168, res:266},
+    drops: "Vesículas, Pieles normales",
+    materiales: "Vesículas, Pieles normales"
+},
+
+"Wakaracola": {
+    nombre: "Wakaracola",
+    rango: "D", nivel: 17, limite: 425, xp: 34,
+    descripcion: "Bestia anfibia de cola látigo para derribar presas en el lodo.",
+    habitats: "Pantano",
+    regiones: "Kurai Mori",
+    tamano: "2.7 m", peso: "165 kg",
+    nucleo: "Negro (destruido al extraer)", mp: 100, stm: 175,
+    stats: {str:344, dex:360, int:178, car:98, res:314},
+    drops: "Tendones, Pieles normales",
+    materiales: "Tendones, Pieles normales"
+},
+
+"Tortuga ácida": {
+    nombre: "Tortuga ácida",
+    rango: "D", nivel: 17, limite: 425, xp: 34,
+    descripcion: "Quelonio blindado con regurgitación ácida en ciénagas.",
+    habitats: "Pantano",
+    regiones: "Kurai Mori",
+    tamano: "2.4 m", peso: "460 kg",
+    nucleo: "Negro oscuro (destruido al extraer)", mp: 125, stm: 165,
+    stats: {str:314, dex:156, int:218, car:62, res:412},
+    drops: "Caparazones, Vesículas",
+    materiales: "Caparazones, Vesículas"
+},
+"Cuervo oscuro": {
+    nombre: "Cuervo oscuro",
+    rango: "C", nivel: 35, limite: 875, xp: 175,
+    descripcion: "Carroñero con magia de sombra y ataques de hostigamiento.",
+    habitats: "Bosque Oscuro, Pantano",
+    regiones: "Kurai Mori",
+    tamano: "2.0 m", peso: "38 kg",
+    nucleo: "Naranja sólido", mp: 250, stm: 400,
+    stats: {str:588, dex:848, int:758, car:388, res:658},
+    drops: "Núcleo C, Plumas, Garras",
+    materiales: "Núcleo C, Plumas, Garras"
+},
+
+"Sapo gigante": {
+    nombre: "Sapo gigante",
+    rango: "C", nivel: 34, limite: 850, xp: 170,
+    descripcion: "Anfibio de salto largo y lengua prensil en pantanos.",
+    habitats: "Pantano",
+    regiones: "Kurai Mori",
+    tamano: "2.5 m", peso: "320 kg",
+    nucleo: "Naranja", mp: 200, stm: 470,
+    stats: {str:748, dex:772, int:498, car:228, res:748},
+    drops: "Núcleo C, Pieles de bestia, Vesículas",
+    materiales: "Núcleo C, Pieles de bestia, Vesículas"
+},
+
+"Mago aprendiz oscuro": {
+    nombre: "Mago aprendiz oscuro",
+    rango: "C", nivel: 38, limite: 950, xp: 190,
+    descripcion: "Hechicero de maldiciones y extractos tóxicos en criptas.",
+    habitats: "Mazmorra, Pantano",
+    regiones: "Kurai Mori",
+    tamano: "1.8 m", peso: "76 kg",
+    nucleo: "Naranja claro", mp: 275, stm: 330,
+    stats: {str:558, dex:718, int:946, car:618, res:718},
+    drops: "Núcleo C, Belladona",
+    materiales: "Núcleo C"
+},
+
+"Espectro de pantano": {
+    nombre: "Espectro de pantano",
+    rango: "C", nivel: 39, limite: 975, xp: 195,
+    descripcion: "Fuego fatuo que drena maná y desvía brújulas en nieblas.",
+    habitats: "Pantano",
+    regiones: "Kurai Mori",
+    tamano: "2.2 m", peso: "8 kg (etéreo)",
+    nucleo: "Naranja claro", mp: 275, stm: 410,
+    stats: {str:648, dex:878, int:928, car:438, res:838},
+    drops: "Núcleo C, Esencias concentradas",
+    materiales: "Núcleo C"
+},
+
+"Cocodrilo de fango": {
+    nombre: "Cocodrilo de fango",
+    rango: "C", nivel: 33, limite: 825, xp: 165,
+    descripcion: "Reptil acorazado de mordida hidráulica y giro letal en ríos turbios.",
+    habitats: "Río, Pantano",
+    regiones: "Kurai Mori, Chūō Tairiku",
+    tamano: "5.4 m", peso: "820 kg",
+    nucleo: "Naranja", mp: 200, stm: 510,
+    stats: {str:810, dex:620, int:390, car:160, res:805},
+    drops: "Núcleo C, Escamas endurecidas, Colmillos, Cuero",
+    materiales: "Núcleo C, Escamas endurecidas, Colmillos, Cuero"
+},
+"Hidra joven": {
+    nombre: "Hidra joven",
+    rango: "B", nivel: 50, limite: 1250, xp: 550,
+    descripcion: "Reptil multicéfalo de pantano con mordidas escalonadas.",
+    habitats: "Pantano, Delta",
+    regiones: "Kurai Mori",
+    tamano: "9.0 m", peso: "3.100 kg",
+    nucleo: "Rojo oscuro", mp: 325, stm: 890,
+    stats: {str:1220, dex:990, int:930, car:650, res:1240},
+    drops: "Núcleo B, Escamas endurecidas, Vesículas",
+    materiales: "Núcleo B, Escamas endurecidas, Vesículas"
+},
+
+"Mago oscuro": {
+    nombre: "Mago oscuro",
+    rango: "B", nivel: 50, limite: 1250, xp: 550,
+    descripcion: "Conjurador de maldiciones, barreras y venenos concentrados.",
+    habitats: "Mazmorra, Pantano",
+    regiones: "Kurai Mori",
+    tamano: "1.85 m", peso: "80 kg",
+    nucleo: "Rojo claro", mp: 375, stm: 600,
+    stats: {str:810, dex:1000, int:1245, car:890, res:1020},
+    drops: "Núcleo B, Belladona, Acónito",
+    materiales: "Núcleo B"
+},
+
+"Hidra adulta": {
+    nombre: "Hidra adulta",
+    rango: "A", nivel: 62, limite: 1550, xp: 1240,
+    descripcion: "Reptil multicéfalo de regeneración agresiva y veneno múltiple.",
+    habitats: "Pantano, Delta",
+    regiones: "Kurai Mori",
+    tamano: "15.0 m", peso: "7.800 kg",
+    nucleo: "Amarillo", mp: 400, stm: 1340,
+    stats: {str:1510, dex:1250, int:1290, car:950, res:1500},
+    drops: "Núcleo A, Escamas endurecidas, Vesículas",
+    materiales: "Núcleo A, Escamas endurecidas, Vesículas"
+},
+
+"Guiverno de sombra": {
+    nombre: "Guiverno de sombra",
+    rango: "A", nivel: 62, limite: 1550, xp: 1240,
+    descripcion: "Dracónido crepuscular que ataca desde brumas y eclipses.",
+    habitats: "Bosque Oscuro, Pantano",
+    regiones: "Kurai Mori",
+    tamano: "9.8 m", peso: "3.200 kg",
+    nucleo: "Amarillo", mp: 400, stm: 1290,
+    stats: {str:1450, dex:1510, int:1330, car:1040, res:1390},
+    drops: "Núcleo A, Escamas, Garras",
+    materiales: "Núcleo A, Escamas, Garras"
+},
+
+"Hidra abisal ancestral": {
+    nombre: "Hidra abisal ancestral",
+    rango: "S", nivel: 75, limite: 1875, xp: 2625,
+    descripcion: "Hidra de fosas con venenos raros y regeneración multi-cabeza.",
+    habitats: "Mar, Pantano",
+    regiones: "Enrui Chūseki-chi, Kurai Mori",
+    tamano: "26.0 m", peso: "48.000 kg",
+    nucleo: "Azul oscuro", mp: 525, stm: 2210,
+    stats: {str:1820, dex:1610, int:1720, car:1320, res:1830},
+    drops: "Núcleo S, Escamas, Vesículas",
+    materiales: "Núcleo S, Escamas, Vesículas"
+},
+"Mantis de cañaveral": {
+    nombre: "Mantis de cañaveral",
+    rango: "D", nivel: 16, limite: 400, xp: 32,
+    descripcion: "Insecto depredador de emboscada con guadañas quitinosas en humedales.",
+    habitats: "Pantano, Selva",
+    regiones: "Kurai Mori, Ryū no Kase",
+    tamano: "2.1 m", peso: "72 kg",
+    nucleo: "Negro oscuro", mp: 125, stm: 160,
+    stats: {str:310, dex:388, int:180, car:60, res:270},
+    drops: "Caparazones, Garras, Tendones",
+    materiales: "Caparazones, Garras, Tendones"
+},
+
+"Wasauski": {
+    nombre: "Wasauski",
+    rango: "D", nivel: 16, limite: 400, xp: 32,
+    descripcion: "Criatura ocular bípeda de salto rápido y finta errática.",
+    habitats: "Pantano",
+    regiones: "Kurai Mori",
+    tamano: "1.5 m", peso: "68 kg",
+    nucleo: "Negro oscuro", mp: 125, stm: 155,
+    stats: {str:248, dex:352, int:224, car:168, res:266},
+    drops: "Vesículas, Pieles normales",
+    materiales: "Vesículas, Pieles normales"
+},
+
+"Wakaracola": {
+    nombre: "Wakaracola",
+    rango: "D", nivel: 17, limite: 425, xp: 34,
+    descripcion: "Bestia anfibia de cola látigo para derribar presas en el lodo.",
+    habitats: "Pantano",
+    regiones: "Kurai Mori",
+    tamano: "2.7 m", peso: "165 kg",
+    nucleo: "Negro", mp: 100, stm: 175,
+    stats: {str:344, dex:360, int:178, car:98, res:314},
+    drops: "Tendones, Pieles normales",
+    materiales: "Tendones, Pieles normales"
+},
+
+"Tortuga ácida": {
+    nombre: "Tortuga ácida",
+    rango: "D", nivel: 17, limite: 425, xp: 34,
+    descripcion: "Quelonio blindado con regurgitación ácida en ciénagas.",
+    habitats: "Pantano",
+    regiones: "Kurai Mori",
+    tamano: "2.4 m", peso: "460 kg",
+    nucleo: "Negro oscuro", mp: 125, stm: 165,
+    stats: {str:314, dex:156, int:218, car:62, res:412},
+    drops: "Caparazones, Vesículas",
+    materiales: "Caparazones, Vesículas"
+},
+"Glóbulo sanguíneo": {
+    nombre: "Glóbulo sanguíneo",
+    rango: "D", nivel: 14, limite: 350, xp: 28,
+    descripcion: "Entidad coagulada de corrupción menor en fosas húmedas.",
+    habitats: "Pantano, Cueva",
+    regiones: "Kurai Mori",
+    tamano: "1.5 m", peso: "110 kg",
+    nucleo: "Negro sólido (MP 150, destruido al extraer)",
+    mp: 150, stm: 130,
+    stats: {str: 244, dex: 204, int: 232, car: 44, res: 312},
+    drops: "Vesículas",
+    materiales: "Vesículas"
+},
+
+"Caballero oscuro": {
+    nombre: "Caballero oscuro",
+    rango: "B", nivel: 44, limite: 1100, xp: 484,
+    descripcion: "Combatiente corrupto que combina estocadas con pulsos necróticos.",
+    habitats: "Mazmorra, Pantano",
+    regiones: "Kurai Mori",
+    tamano: "2.05 m", peso: "210 kg",
+    nucleo: "Rojo oscuro (MP 325)",
+    mp: 325, stm: 720,
+    stats: {str: 1010, dex: 890, int: 840, car: 680, res: 980},
+    drops: "Núcleo B, Plata, Huesos de bestia",
+    materiales: "Núcleo B, Huesos de bestia"
+},
+"Carroñero de dunas": {
+    nombre: "Carroñero de dunas",
+    rango: "D", nivel: 19, limite: 475, xp: 38,
+    descripcion: "Depredador desértico de pico cortante y planeo térmico.",
+    habitats: "Desierto, Dunas",
+    regiones: "Taiyō no Kuni",
+    tamano: "2.5 m", peso: "68 kg",
+    nucleo: "Negro (MP 100, destruido al extraer)",
+    mp: 100, stm: 190,
+    stats: {str: 366, dex: 436, int: 236, car: 116, res: 356},
+    drops: "Plumas, Garras",
+    materiales: "Plumas, Garras"
+},
+
+"Hiena de ceniza": {
+    nombre: "Hiena de ceniza",
+    rango: "D", nivel: 14, limite: 350, xp: 28,
+    descripcion: "Carroñera de mandíbula trituradora en llanuras secas y bordes volcánicos.",
+    habitats: "Estepa, Desierto",
+    regiones: "Taiyō no Kuni, Chijō no Seito",
+    tamano: "1.6 m", peso: "95 kg",
+    nucleo: "Negro (MP 100, destruido al extraer)",
+    mp: 100, stm: 155,
+    stats: {str: 275, dex: 290, int: 130, car: 110, res: 250},
+    drops: "Pieles normales, Colmillos, Huesos",
+    materiales: "Pieles normales, Colmillos, Huesos"
+},
+
+"Alacrán de piedra": {
+    nombre: "Alacrán de piedra",
+    rango: "D", nivel: 18, limite: 450, xp: 36,
+    descripcion: "Escorpión de corteza caliza que se oculta bajo lajas en desfiladeros.",
+    habitats: "Cañón, Desierto",
+    regiones: "Taiyō no Kuni",
+    tamano: "1.9 m", peso: "185 kg",
+    nucleo: "Negro (MP 100, destruido al extraer)",
+    mp: 100, stm: 190,
+    stats: {str: 390, dex: 250, int: 120, car: 50, res: 425},
+    drops: "Caparazones, Glándulas",
+    materiales: "Caparazones, Glándulas"
+},
+
+"Gecko de cola trampa": {
+    nombre: "Gecko de cola trampa",
+    rango: "D", nivel: 19, limite: 475, xp: 38,
+    descripcion: "Reptil desértico con señuelos caudales para cazar en dunas.",
+    habitats: "Desierto, Dunas",
+    regiones: "Taiyō no Kuni",
+    tamano: "2.0 m", peso: "64 kg",
+    nucleo: "Negro oscuro", mp: 125, stm: 185,
+    stats: {str:334, dex:446, int:286, car:116, res:356},
+    drops: "Escamas",
+    materiales: "Escamas"
+},
+
+"Escorpión del desierto": {
+    nombre: "Escorpión del desierto",
+    rango: "C", nivel: 35, limite: 875, xp: 175,
+    descripcion: "Arácnido blindado de aguijón venenoso en dunas rocosas.",
+    habitats: "Desierto, Dunas",
+    regiones: "Taiyō no Kuni",
+    tamano: "3.2 m", peso: "490 kg",
+    nucleo: "Naranja", mp: 200, stm: 500,
+    stats: {str:818, dex:748, int:498, car:178, res:838},
+    drops: "Núcleo C, Caparazones, Glándulas",
+    materiales: "Núcleo C, Caparazones, Glándulas"
+},
+
+"Lagarto eléctrico": {
+    nombre: "Lagarto eléctrico",
+    rango: "C", nivel: 36, limite: 900, xp: 180,
+    descripcion: "Reptil de descargas en cresta que aturde antes de morder.",
+    habitats: "Montaña, Desierto",
+    regiones: "Kaosu, Taiyō no Kuni",
+    tamano: "2.9 m", peso: "310 kg",
+    nucleo: "Naranja sólido", mp: 250, stm: 410,
+    stats: {str:688, dex:838, int:788, car:338, res:738},
+    drops: "Núcleo C, Escamas, Glándulas",
+    materiales: "Núcleo C, Escamas, Glándulas"
+},
+
+"Gusano de arena": {
+    nombre: "Gusano de arena",
+    rango: "C", nivel: 39, limite: 975, xp: 195,
+    descripcion: "Depredador subterráneo de dunas con anillos quitinosos.",
+    habitats: "Desierto, Dunas",
+    regiones: "Taiyō no Kuni",
+    tamano: "12.0 m", peso: "4.800 kg",
+    nucleo: "Naranja", mp: 200, stm: 600,
+    stats: {str:968, dex:738, int:528, car:268, res:948},
+    drops: "Núcleo C, Caparazones, Grasa",
+    materiales: "Núcleo C, Caparazones, Grasa"
+},
+
+"Guardián de dunas": {
+    nombre: "Guardián de dunas",
+    rango: "C", nivel: 38, limite: 950, xp: 190,
+    descripcion: "Autómata de arenisca compactada que custodia oasis y ruinas.",
+    habitats: "Desierto, Dunas",
+    regiones: "Taiyō no Kuni",
+    tamano: "3.0 m", peso: "1.650 kg",
+    nucleo: "Naranja oscuro", mp: 225, stm: 510,
+    stats: {str:868, dex:758, int:718, car:308, res:928},
+    drops: "Núcleo C, Piedra de calidad, Cuarzo",
+    materiales: "Núcleo C"
+},
+
+"Rinoceronte de basalto": {
+    nombre: "Rinoceronte de basalto",
+    rango: "B", nivel: 51, limite: 1275, xp: 561,
+    descripcion: "Mamífero de placas minerales y cuerno perforante en llanuras áridas.",
+    habitats: "Estepa, Desierto",
+    regiones: "Taiyō no Kuni, Chijō no Seito",
+    tamano: "5.0 m", peso: "5.400 kg",
+    nucleo: "Rojo", mp: 300, stm: 920,
+    stats: {str:1265, dex:820, int:580, car:420, res:1270},
+    drops: "Núcleo B, Cuernos de bestia, Pieles de bestia",
+    materiales: "Núcleo B, Cuernos de bestia, Pieles de bestia"
+},
+
+"Quimera adulta": {
+    nombre: "Quimera adulta",
+    rango: "A", nivel: 62, limite: 1550, xp: 1240,
+    descripcion: "Quimera letal con dominio combinado de fuego, toxina y garra.",
+    habitats: "Pradera, Desierto",
+    regiones: "Chūō Tairiku, Taiyō no Kuni",
+    tamano: "6.8 m", peso: "2.650 kg",
+    nucleo: "Amarillo oscuro", mp: 425, stm: 1250,
+    stats: {str:1470, dex:1420, int:1390, car:1020, res:1440},
+    drops: "Núcleo A, Pieles de bestia, Cuernos, Glándulas",
+    materiales: "Núcleo A, Pieles de bestia, Cuernos, Glándulas"
+},
+
+"Dragón de arena": {
+    nombre: "Dragón de arena",
+    rango: "A", nivel: 66, limite: 1650, xp: 1320,
+    descripcion: "Dragón de dunas que excava bajo tormentas secas y ciega con sílice.",
+    habitats: "Desierto, Dunas",
+    regiones: "Taiyō no Kuni",
+    tamano: "19.0 m", peso: "23.400 kg",
+    nucleo: "Amarillo", mp: 400, stm: 1380,
+    stats: {str:1590, dex:1510, int:1480, car:1260, res:1600},
+    drops: "Núcleo A, Escamas, Salitre, Amatista",
+    materiales: "Núcleo A, Escamas"
+},
+
+"Tarrasque menor": {
+    nombre: "Tarrasque menor",
+    rango: "S", nivel: 82, limite: 2050, xp: 2870,
+    descripcion: "Bestia colosal de caparazón reflectante y devastación territorial.",
+    habitats: "Desierto, Cañón",
+    regiones: "Taiyō no Kuni",
+    tamano: "24.0 m", peso: "310.000 kg",
+    nucleo: "Azul oscuro", mp: 525, stm: 2740,
+    stats: {str:2046, dex:1660, int:1780, car:1490, res:2049},
+    drops: "Núcleo S, Caparazones, Adamantina",
+    materiales: "Núcleo S, Caparazones"
+},
+"Cangrejo gigante": {
+    nombre: "Cangrejo gigante",
+    rango: "D", nivel: 15, limite: 375, xp: 30,
+    descripcion: "Crustáceo de tenazas pesadas que patrulla costas y arrecifes.",
+    habitats: "Playa, Costa",
+    regiones: "Kaosu, Chijō no Seito, Enrui Chūseki-chi",
+    tamano: "2.5 m", peso: "280 kg",
+    nucleo: "Negro", mp: 100, stm: 175,
+    stats: {str: 348, dex: 184, int: 86, car: 64, res: 362},
+    drops: "Caparazones, Pescado",
+    materiales: "Caparazones"
+},
+
+"Cangrejo acorazado": {
+    nombre: "Cangrejo acorazado",
+    rango: "C", nivel: 37, limite: 925, xp: 185,
+    descripcion: "Crustáceo reforzado con caparazón casi impermeable en costa.",
+    habitats: "Playa, Costa",
+    regiones: "Kaosu, Enrui Chūseki-chi",
+    tamano: "3.4 m", peso: "790 kg",
+    nucleo: "Naranja", mp: 200, stm: 560,
+    stats: {str: 904, dex: 538, int: 418, car: 238, res: 922},
+    drops: "Núcleo C, Caparazones, Pescado",
+    materiales: "Núcleo C, Caparazones"
+},
+"Hombre pez": {
+    nombre: "Hombre pez",
+    rango: "D", nivel: 16, limite: 400, xp: 32,
+    descripcion: "Anfibio armado con lanzas rudimentarias en costas y ríos.",
+    habitats: "Mar, Costa",
+    regiones: "Kaosu, Enrui Chūseki-chi",
+    tamano: "1.9 m", peso: "110 kg",
+    nucleo: "Negro oscuro", mp: 125, stm: 165,
+    stats: {str: 324, dex: 308, int: 208, car: 138, res: 294},
+    drops: "Escamas, Pescado",
+    materiales: "Escamas"
+},
+
+"Medusa eléctrica": {
+    nombre: "Medusa eléctrica",
+    rango: "D", nivel: 17, limite: 425, xp: 34,
+    descripcion: "Cnidario pelágico con tentáculos de descarga estática.",
+    habitats: "Mar, Archipiélago",
+    regiones: "Kaosu, Enrui Chūseki-chi",
+    tamano: "2.8 m", peso: "85 kg",
+    nucleo: "Negro claro", mp: 175, stm: 120,
+    stats: {str: 194, dex: 296, int: 358, car: 46, res: 302},
+    drops: "Glándulas",
+    materiales: "Glándulas"
+},
+
+"Diez pies baboso": {
+    nombre: "Diez pies baboso",
+    rango: "D", nivel: 19, limite: 475, xp: 38,
+    descripcion: "Criatura tentacular viscosa de agarre en mareas y manglares.",
+    habitats: "Mar, Manglar",
+    regiones: "Enrui Chūseki-chi, Kurai Mori",
+    tamano: "3.1 m", peso: "260 kg",
+    nucleo: "Negro oscuro", mp: 125, stm: 185,
+    stats: {str: 378, dex: 324, int: 268, car: 68, res: 408},
+    drops: "Tendones, Vesículas",
+    materiales: "Tendones, Vesículas"
+},
+
+"Narwalis": {
+    nombre: "Narwalis",
+    rango: "D", nivel: 19, limite: 475, xp: 38,
+    descripcion: "Cetáceo cornudo subacuático de embestida perforante.",
+    habitats: "Mar, Costa",
+    regiones: "Akai Yuki, Kaosu",
+    tamano: "5.2 m", peso: "1.450 kg",
+    nucleo: "Negro oscuro", mp: 125, stm: 210,
+    stats: {str: 452, dex: 366, int: 236, car: 154, res: 422},
+    drops: "Cuernos, Grasa",
+    materiales: "Cuernos, Grasa"
+},
+"Pez espada gigante": {
+    nombre: "Pez espada gigante",
+    rango: "C", nivel: 35, limite: 875, xp: 175,
+    descripcion: "Depredador marino perforante que embiste embarcaciones ligeras.",
+    habitats: "Mar, Archipiélago",
+    regiones: "Kaosu, Enrui Chūseki-chi",
+    tamano: "6.8 m", peso: "1.150 kg",
+    nucleo: "Naranja", mp: 200, stm: 520,
+    stats: {str: 858, dex: 828, int: 448, car: 238, res: 768},
+    drops: "Núcleo C, Pescado, Colmillos",
+    materiales: "Núcleo C, Colmillos"
+},
+
+"Mantarraya abisal menor": {
+    nombre: "Mantarraya abisal menor",
+    rango: "C", nivel: 40, limite: 1000, xp: 200,
+    descripcion: "Elasmobranquio de cola urticante que planea en corrientes profundas.",
+    habitats: "Mar, Archipiélago",
+    regiones: "Enrui Chūseki-chi, Kaosu",
+    tamano: "6.2 m", peso: "1.950 kg",
+    nucleo: "Naranja claro", mp: 275, stm: 530,
+    stats: {str: 820, dex: 920, int: 790, car: 260, res: 870},
+    drops: "Núcleo C, Cartílago/Tendones, Glándulas",
+    materiales: "Núcleo C, Tendones, Glándulas"
+},
+
+"Elemental de agua": {
+    nombre: "Elemental de agua",
+    rango: "B", nivel: 52, limite: 1300, xp: 572,
+    descripcion: "Entidad hidráulica de presión variable y corrientes cortantes.",
+    habitats: "Mar, Ceniza/Manantiales",
+    regiones: "Enrui Chūseki-chi, Seichi",
+    tamano: "3.6 m", peso: "1.900 kg",
+    nucleo: "Rojo claro", mp: 375, stm: 740,
+    stats: {str: 1130, dex: 1240, int: 1270, car: 740, res: 1190},
+    drops: "Núcleo B, Esencias concentradas",
+    materiales: "Núcleo B"
+},
+
+"Kraken bebé": {
+    nombre: "Kraken bebé",
+    rango: "B", nivel: 53, limite: 1325, xp: 583,
+    descripcion: "Cefalópodo abisal de tentáculos constrictores en fosas costeras.",
+    habitats: "Mar, Archipiélago",
+    regiones: "Kaosu, Enrui Chūseki-chi",
+    tamano: "11.0 m", peso: "7.200 kg",
+    nucleo: "Rojo oscuro", mp: 325, stm: 910,
+    stats: {str: 1320, dex: 1130, int: 1090, car: 680, res: 1280},
+    drops: "Núcleo B, Tendones, Vesículas",
+    materiales: "Núcleo B, Tendones, Vesículas"
+},
+"Tiburón martillo abisal": {
+    nombre: "Tiburón martillo abisal",
+    rango: "B", nivel: 47, limite: 1175, xp: 517,
+    descripcion: "Escualo de cabeza sensorial reforzada que detecta latidos en fosas.",
+    habitats: "Mar, Fosa",
+    regiones: "Enrui Chūseki-chi, Kaosu",
+    tamano: "7.4 m", peso: "2.350 kg",
+    nucleo: "Rojo", mp: 300, stm: 880,
+    stats: {str: 1160, dex: 1140, int: 720, car: 480, res: 1090},
+    drops: "Núcleo B, Colmillos, Escamas, Tendones",
+    materiales: "Núcleo B, Colmillos, Escamas, Tendones"
+},
+
+"Naga de tormenta": {
+    nombre: "Naga de tormenta",
+    rango: "A", nivel: 62, limite: 1550, xp: 1240,
+    descripcion: "Ser ofidio con control de rayos y mareas en archipiélagos.",
+    habitats: "Mar, Archipiélago",
+    regiones: "Kaosu, Enrui Chūseki-chi",
+    tamano: "11.5 m", peso: "2.900 kg",
+    nucleo: "Amarillo sólido", mp: 450, stm: 1150,
+    stats: {str: 1360, dex: 1450, int: 1480, car: 1260, res: 1370},
+    drops: "Núcleo A, Escamas, Zafiro",
+    materiales: "Núcleo A, Escamas"
+},
+
+"Dragón de marea": {
+    nombre: "Dragón de marea",
+    rango: "A", nivel: 68, limite: 1700, xp: 1360,
+    descripcion: "Dragón pelágico de aletas membranosas que genera remolinos.",
+    habitats: "Mar, Archipiélago",
+    regiones: "Enrui Chūseki-chi, Kaosu",
+    tamano: "24.0 m", peso: "26.800 kg",
+    nucleo: "Amarillo claro", mp: 475, stm: 1420,
+    stats: {str: 1640, dex: 1620, int: 1630, car: 1380, res: 1630},
+    drops: "Núcleo A, Escamas, Zafiro, Esencias concentradas",
+    materiales: "Núcleo A, Escamas"
+},
+"Kraken adulto": {
+    nombre: "Kraken adulto",
+    rango: "A", nivel: 66, limite: 1650, xp: 1320,
+    descripcion: "Terror oceánico capaz de hundir galeones con sus tentáculos.",
+    habitats: "Mar, Archipiélago",
+    regiones: "Kaosu, Enrui Chūseki-chi",
+    tamano: "28.0 m", peso: "68.000 kg",
+    nucleo: "Amarillo oscuro", mp: 425, stm: 1480,
+    stats: {str: 1645, dex: 1440, int: 1450, car: 1160, res: 1630},
+    drops: "Núcleo A, Tendones, Vesículas",
+    materiales: "Núcleo A, Tendones, Vesículas"
+},
+
+"Leviatán joven": {
+    nombre: "Leviatán joven",
+    rango: "A", nivel: 68, limite: 1700, xp: 1360,
+    descripcion: "Serpiente marina colosal de embestida oceánica.",
+    habitats: "Mar, Archipiélago",
+    regiones: "Enrui Chūseki-chi, Kaosu",
+    tamano: "42.0 m", peso: "110.000 kg",
+    nucleo: "Amarillo sólido", mp: 450, stm: 1520,
+    stats: {str: 1695, dex: 1560, int: 1580, car: 1340, res: 1670},
+    drops: "Núcleo A, Escamas endurecidas, Zafiro",
+    materiales: "Núcleo A, Escamas endurecidas"
+},
+
+"Leviatán ancestral": {
+    nombre: "Leviatán ancestral",
+    rango: "S", nivel: 79, limite: 1975, xp: 2765,
+    descripcion: "Serpiente marina de escala continental y mareas destructivas.",
+    habitats: "Mar, Archipiélago",
+    regiones: "Enrui Chūseki-chi, Kaosu",
+    tamano: "85.0 m", peso: "420.000 kg",
+    nucleo: "Azul sólido", mp: 550, stm: 2440,
+    stats: {str: 1970, dex: 1770, int: 1850, car: 1590, res: 1950},
+    drops: "Núcleo S, Escamas endurecidas, Diamante (baja)",
+    materiales: "Núcleo S, Escamas endurecidas"
+},
+"Lobo de escarcha cachorro": {
+    nombre: "Lobo de escarcha cachorro",
+    rango: "D", nivel: 11, limite: 275, xp: 22,
+    descripcion: "Cría de cánido adaptada a ventiscas y nieve profunda.",
+    habitats: "Nieve, Tundra",
+    regiones: "Akai Yuki",
+    tamano: "1.3 m", peso: "58 kg",
+    nucleo: "Negro", mp: 100, stm: 115,
+    stats: {str: 204, dex: 236, int: 148, car: 118, res: 194},
+    drops: "Pieles normales, Colmillos",
+    materiales: "Pieles normales, Colmillos"
+},
+
+"Pingüino de hielo": {
+    nombre: "Pingüino de hielo",
+    rango: "D", nivel: 12, limite: 300, xp: 24,
+    descripcion: "Ave polar territorial que defiende colonias costeras en grupo.",
+    habitats: "Nieve, Costa",
+    regiones: "Akai Yuki",
+    tamano: "1.5 m", peso: "80 kg",
+    nucleo: "Negro", mp: 100, stm: 125,
+    stats: {str: 198, dex: 232, int: 106, car: 94, res: 218},
+    drops: "Plumas, Grasa",
+    materiales: "Plumas, Grasa"
+},
+
+"Limo de escarcha": {
+    nombre: "Limo de escarcha",
+    rango: "D", nivel: 15, limite: 375, xp: 30,
+    descripcion: "Masa fría de cristalización lenta que entumece al contacto.",
+    habitats: "Nieve, Tundra",
+    regiones: "Akai Yuki",
+    tamano: "1.3 m", peso: "105 kg",
+    nucleo: "Negro sólido", mp: 150, stm: 130,
+    stats: {str: 214, dex: 162, int: 258, car: 44, res: 332},
+    drops: "Cuarzo",
+    materiales: "Ninguno"
+},
+"Iceberg animada": {
+    nombre: "Iceberg animada",
+    rango: "D", nivel: 20, limite: 500, xp: 40,
+    descripcion: "Bloque glaciar con núcleo de resistencia en mares polares.",
+    habitats: "Nieve, Glaciar",
+    regiones: "Akai Yuki",
+    tamano: "6.0 m", peso: "9.500 kg",
+    nucleo: "Negro oscuro", mp: 125, stm: 220,
+    stats: {str: 458, dex: 146, int: 232, car: 48, res: 496},
+    drops: "Cuarzo",
+    materiales: "Ninguno"
+},
+
+"Sabueso de escarcha": {
+    nombre: "Sabueso de escarcha",
+    rango: "C", nivel: 37, limite: 925, xp: 185,
+    descripcion: "Cánido de aliento gélido que congela el terreno al avanzar.",
+    habitats: "Nieve, Tundra",
+    regiones: "Akai Yuki",
+    tamano: "2.3 m", peso: "195 kg",
+    nucleo: "Naranja sólido", mp: 250, stm: 460,
+    stats: {str: 808, dex: 858, int: 698, car: 498, res: 768},
+    drops: "Núcleo C, Pieles de bestia, Colmillos",
+    materiales: "Núcleo C, Pieles de bestia, Colmillos"
+},
+
+"Oso de hielo gigante": {
+    nombre: "Oso de hielo gigante",
+    rango: "B", nivel: 46, limite: 1150, xp: 506,
+    descripcion: "Úrsido polar sísmico de zarpazos demoledores en banquisas.",
+    habitats: "Nieve, Tundra",
+    regiones: "Akai Yuki",
+    tamano: "3.8 m", peso: "1.380 kg",
+    nucleo: "Rojo", mp: 300, stm: 850,
+    stats: {str: 1130, dex: 860, int: 670, car: 580, res: 1110},
+    drops: "Núcleo B, Pieles de bestia, Garras",
+    materiales: "Núcleo B, Pieles de bestia, Garras"
+},
+"Lobo colmillo de acero": {
+    nombre: "Lobo colmillo de acero",
+    rango: "C", nivel: 31, limite: 775, xp: 155,
+    descripcion: "Cánido de dentadura mineralizada capaz de romper escudos ligeros.",
+    habitats: "Bosque, Tundra",
+    regiones: "Akai Yuki",
+    tamano: "2.3 m", peso: "175 kg",
+    nucleo: "Naranja", mp: 200, stm: 440,
+    stats: {str: 722, dex: 742, int: 408, car: 408, res: 682},
+    drops: "Núcleo C, Colmillos, Pieles de bestia",
+    materiales: "Núcleo C, Colmillos, Pieles de bestia"
+},
+
+"Espectro de tundra": {
+    nombre: "Espectro de tundra",
+    rango: "B", nivel: 47, limite: 1175, xp: 517,
+    descripcion: "Entidad gélida intangible que congela armas al contacto.",
+    habitats: "Tundra, Glaciar",
+    regiones: "Akai Yuki",
+    tamano: "2.5 m", peso: "15 kg (etéreo)",
+    nucleo: "Rojo sólido", mp: 350, stm: 620,
+    stats: {str: 790, dex: 1080, int: 1110, car: 670, res: 990},
+    drops: "Núcleo B, Esencias concentradas",
+    materiales: "Núcleo B"
+},
+
+"Tigre de escarcha": {
+    nombre: "Tigre de escarcha",
+    rango: "B", nivel: 48, limite: 1200, xp: 528,
+    descripcion: "Felino blanco criogénico de salto silencioso y colmillos largos.",
+    habitats: "Tundra, Montaña",
+    regiones: "Akai Yuki",
+    tamano: "3.1 m", peso: "390 kg",
+    nucleo: "Rojo", mp: 300, stm: 830,
+    stats: {str: 1100, dex: 1180, int: 820, car: 690, res: 1040},
+    drops: "Núcleo B, Pieles de bestia, Colmillos",
+    materiales: "Núcleo B, Pieles de bestia, Colmillos"
+},
+
+"Hidra de escarcha menor": {
+    nombre: "Hidra de escarcha menor",
+    rango: "B", nivel: 54, limite: 1350, xp: 594,
+    descripcion: "Bestia multicéfala gélida con alientos de escarcha cruzados.",
+    habitats: "Tundra, Glaciar",
+    regiones: "Akai Yuki",
+    tamano: "9.5 m", peso: "3.400 kg",
+    nucleo: "Rojo sólido", mp: 350, stm: 900,
+    stats: {str: 1325, dex: 1110, int: 1220, car: 730, res: 1330},
+    drops: "Núcleo B, Escamas endurecidas, Vesículas",
+    materiales: "Núcleo B, Escamas endurecidas, Vesículas"
+},
+"Gigante de escarcha": {
+    nombre: "Gigante de escarcha",
+    rango: "A", nivel: 61, limite: 1525, xp: 1220,
+    descripcion: "Titán glaciar de mazas de hielo y resistencia extrema.",
+    habitats: "Glaciar, Tundra",
+    regiones: "Akai Yuki",
+    tamano: "7.5 m", peso: "8.900 kg",
+    nucleo: "Amarillo", mp: 400, stm: 1390,
+    stats: {str: 1510, dex: 1150, int: 1180, car: 940, res: 1490},
+    drops: "Núcleo A, Mithril (baja), Huesos de bestia",
+    materiales: "Núcleo A, Huesos de bestia"
+},
+
+"Mamut de escarcha real": {
+    nombre: "Mamut de escarcha real",
+    rango: "A", nivel: 64, limite: 1600, xp: 1280,
+    descripcion: "Proboscídeo polar de colmillos de marfil mineralizado y carga sísmica.",
+    habitats: "Tundra, Glaciar",
+    regiones: "Akai Yuki",
+    tamano: "7.2 m", peso: "16.500 kg",
+    nucleo: "Amarillo", mp: 400, stm: 1480,
+    stats: {str: 1595, dex: 1120, int: 1180, car: 1050, res: 1590},
+    drops: "Núcleo A, Colmillos, Pieles de bestia, Huesos de bestia",
+    materiales: "Núcleo A, Colmillos, Pieles de bestia, Huesos de bestia"
+},
+
+"Monarca de escarcha menor": {
+    nombre: "Monarca de escarcha menor",
+    rango: "S", nivel: 78, limite: 1950, xp: 2730,
+    descripcion: "Soberano glaciar que impone inviernos perpetuos en cordilleras.",
+    habitats: "Glaciar, Tundra",
+    regiones: "Akai Yuki",
+    tamano: "8.5 m", peso: "14.500 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2090,
+    stats: {str: 1830, dex: 1800, int: 1930, car: 1770, res: 1860},
+    drops: "Núcleo S, Mithril, Zafiro",
+    materiales: "Núcleo S"
+},
+
+"Behemot de escarcha sísmica": {
+    nombre: "Behemot de escarcha sísmica",
+    rango: "S", nivel: 80, limite: 2000, xp: 2800,
+    descripcion: "Cuadrúpedo polar de lomo glaciar que abre grietas en la tundra.",
+    habitats: "Glaciar, Tundra",
+    regiones: "Akai Yuki",
+    tamano: "16.0 m", peso: "165.000 kg",
+    nucleo: "Azul sólido", mp: 550, stm: 2520,
+    stats: {str: 1995, dex: 1540, int: 1710, car: 1380, res: 1998},
+    drops: "Núcleo S, Escamas endurecidas, Mithril, Zafiro",
+    materiales: "Núcleo S, Escamas endurecidas, Colmillos"
+},
+"Goblin guerrero": {
+    nombre: "Goblin guerrero",
+    rango: "C", nivel: 23, limite: 575, xp: 115,
+    descripcion: "Combatiente con escudo y formaciones rudimentarias.",
+    habitats: "Aldea Goblin",
+    regiones: "Ryū no Kase",
+    tamano: "1.35 m", peso: "62 kg",
+    nucleo: "Naranja", mp: 200, stm: 320,
+    stats: {str: 488, dex: 458, int: 298, car: 242, res: 502},
+    drops: "Núcleo C, Hierro, Cuero",
+    materiales: "Núcleo C, Cuero"
+},
+
+"Rey goblin": {
+    nombre: "Rey goblin",
+    rango: "B", nivel: 50, limite: 1250, xp: 550,
+    descripcion: "Caudillo táctico que dirige oleadas y trampas coordinadas.",
+    habitats: "Aldea Goblin, Selva",
+    regiones: "Ryū no Kase",
+    tamano: "1.65 m", peso: "105 kg",
+    nucleo: "Rojo sólido", mp: 350, stm: 810,
+    stats: {str: 1080, dex: 1090, int: 1070, car: 1050, res: 1070},
+    drops: "Núcleo B, Oro, Plata",
+    materiales: "Núcleo B"
+},
+};
+// Crear las vistas que todavía no existen
+habitatsBestiario.forEach(([nombre, slug]) => {
+
+    const idVista = "vista-" + slug;
+
+    if (!document.getElementById(idVista)) {
+
+        const vista = document.createElement("section");
+
+        vista.id = idVista;
+        vista.className = "vista";
+
+        vista.innerHTML = `
+            <button class="boton-volver"
+                onclick="mostrarSeccion('bestiario')">
+                ← Volver al Bestiario
+            </button>
+
+            <div class="titulo-raza">
+                <h2>${nombre.toUpperCase()}</h2>
+                <p>Criaturas registradas en este hábitat</p>
+                <span class="etiqueta">REGISTRO DEL BESTIARIO</span>
+            </div>
+
+            <div class="catalogo">
+                <p>Las criaturas de este hábitat se incorporarán al registro.</p>
+            </div>
+        `;
+
+        document.body.appendChild(vista);
+    }
+});
+
+
+// GENERAR AUTOMÁTICAMENTE LAS CRIATURAS DE CADA HÁBITAT
+
+habitatsBestiario.forEach(([nombreHabitat, slug]) => {
+
+    const vista = document.getElementById("vista-" + slug);
+
+    if (!vista) return;
+
+    const catalogo = vista.querySelector(".catalogo");
+
+    if (!catalogo) return;
+
+    const criaturasHabitat = Object.values(fichasCriaturas).filter(criatura => {
+
+        if (!criatura.habitats) return false;
+
+        return criatura.habitats
+            .split(",")
+            .map(h => h.trim().toLowerCase())
+            .includes(nombreHabitat.toLowerCase());
+
+    });
+
+    if (criaturasHabitat.length === 0) {
+        catalogo.innerHTML = `
+            <p>No hay criaturas registradas en este hábitat.</p>
+        `;
+        return;
+    }
+
+    catalogo.innerHTML = criaturasHabitat.map(criatura => `
+        <button class="tarjeta-raza"
+            onclick="abrirFichaCriatura('${criatura.nombre}')">
+
+            <h3>${criatura.nombre}</h3>
+
+            <p>Rango ${criatura.rango || "Pendiente"}</p>
+
+            <span>CONSULTAR FICHA →</span>
+
+        </button>
+    `).join("");
+
+});
+
+
+// CREAR VENTANA DE CRIATURAS
+
+function crearVentanaCriatura() {
+    if (document.getElementById("ventana-criatura")) return;
+
+    const estilos = document.createElement("style");
+
+    estilos.textContent = `
+        #ventana-criatura {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        #ventana-criatura.activa {
+            display: flex;
+        }
+
+        .contenido-criatura {
+            background: #191d24;
+            border: 2px solid #8b754b;
+            border-radius: 12px;
+            padding: 25px;
+            width: 100%;
+            max-width: 700px;
+            max-height: 85vh;
+            overflow-y: auto;
+            color: #e5dfd2;
+        }
+
+        .contenido-criatura h2 {
+            color: #d5b875;
+            margin-top: 0;
+        }
+
+        .cerrar-criatura {
+            float: right;
+            background: #65583e;
+            color: white;
+            border: none;
+            padding: 8px 13px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .dato-criatura {
+            margin: 12px 0;
+            padding: 10px;
+            background: #222832;
+            border-radius: 6px;
+        }
+    `;
+
+    document.head.appendChild(estilos);
+
+    const ventana = document.createElement("div");
+
+    ventana.id = "ventana-criatura";
+
+    ventana.innerHTML = `
+        <div class="contenido-criatura">
+            <button class="cerrar-criatura"
+                onclick="cerrarFichaCriatura()">
+                CERRAR ✕
+            </button>
+
+            <div id="datos-criatura"></div>
+        </div>
+    `;
+
+    document.body.appendChild(ventana);
+}
+
+
+function abrirFichaCriatura(nombre) {
+    const criatura = fichasCriaturas[nombre];
+
+    if (!criatura) {
+        console.warn("Ficha todavía no registrada:", nombre);
+        return;
+    }
+
+    crearVentanaCriatura();
+
+    const stats = criatura.stats || {};
+
+    document.getElementById("datos-criatura").innerHTML = `
+        <h2>${criatura.nombre || nombre}</h2>
+
+        <div class="dato-criatura">
+            <strong>Rango:</strong> ${criatura.rango || "Pendiente"}
+            <br>
+            <strong>Nivel:</strong> ${criatura.nivel ?? "Pendiente"}
+            <br>
+            <strong>Experiencia:</strong> ${criatura.xp ?? "Pendiente"} XP
+            <br>
+            <strong>Límite:</strong> ${criatura.limite ?? "Pendiente"}
+        </div>
+
+        <div class="dato-criatura">
+            <strong>Descripción</strong>
+            <p>${criatura.descripcion || "Sin descripción."}</p>
+        </div>
+
+        <div class="dato-criatura">
+            <strong>Hábitats:</strong>
+            <p>${criatura.habitats || "Pendiente"}</p>
+        </div>
+
+        <div class="dato-criatura">
+            <strong>Regiones de aparición:</strong>
+            <p>${criatura.regiones || "Pendiente"}</p>
+        </div>
+
+        <div class="dato-criatura">
+            <strong>Características físicas</strong>
+            <p>
+                <strong>Tamaño:</strong> ${criatura.tamano || "Pendiente"}
+                <br>
+                <strong>Peso:</strong> ${criatura.peso || "Pendiente"}
+            </p>
+        </div>
+
+        <div class="dato-criatura">
+            <strong>Núcleo de maná</strong>
+            <p>
+                <strong>Tipo:</strong> ${criatura.nucleo || "Pendiente"}
+                <br>
+                <strong>MP:</strong> ${criatura.mp ?? "Pendiente"}
+            </p>
+        </div>
+
+        <div class="dato-criatura">
+            <strong>Estadísticas</strong>
+            <p>
+                <strong>STM:</strong> ${criatura.stm ?? "Pendiente"}
+                <br>
+                <strong>STR:</strong> ${stats.str ?? "Pendiente"}
+                <br>
+                <strong>DEX:</strong> ${stats.dex ?? "Pendiente"}
+                <br>
+                <strong>INT:</strong> ${stats.int ?? "Pendiente"}
+                <br>
+                <strong>CAR:</strong> ${stats.car ?? "Pendiente"}
+                <br>
+                <strong>RES:</strong> ${stats.res ?? "Pendiente"}
+            </p>
+        </div>
+
+        <div class="dato-criatura">
+            <strong>Drops</strong>
+            <p>${criatura.drops || "Pendiente"}</p>
+        </div>
+
+        <div class="dato-criatura">
+            <strong>Materiales extraíbles</strong>
+            <p>${criatura.materiales || "Pendiente"}</p>
+        </div>
+    `;
+
+    document.getElementById("ventana-criatura")
+        .classList.add("activa");
+}
+
+
+function cerrarFichaCriatura() {
+    document.getElementById("ventana-criatura")
+        ?.classList.remove("activa");
+}
+// Conectar las tarjetas del catálogo
+document.querySelectorAll(
+    "#vista-bestiario .tarjeta-raza"
+).forEach(tarjeta => {
+
+    const titulo = tarjeta.querySelector("h3");
+
+    if (!titulo) return;
+
+    const nombre = titulo.textContent
+        .replace(/^\d+\.\s*/, "")
+        .trim()
+        .toLowerCase();
+
+    const habitat = habitatsBestiario.find(
+        ([nombreHabitat]) =>
+            nombreHabitat.toLowerCase() === nombre
+    );
+
+    if (habitat) {
+        tarjeta.onclick = () => mostrarSeccion(habitat[1]);
+    }
+});
 </script>
 
 </body>
