@@ -668,6 +668,109 @@ h1{font-size:28px;letter-spacing:3px}
     font-size: 12px;
     letter-spacing: 0.5px;
 }
+/* =================================
+   CABECERA DE FICHA DE CRIATURA
+================================= */
+
+.cabecera-criatura {
+    padding: 25px 20px;
+    margin-bottom: 25px;
+    text-align: center;
+    background: linear-gradient(145deg, #242933, #151920);
+    border: 1px solid #75613c;
+    border-radius: 10px;
+}
+
+.cabecera-superior,
+.cabecera-inferior {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sello-criatura {
+    color: #a99a78;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.nivel-criatura,
+.experiencia-criatura,
+.limite-criatura {
+    color: #d5b875;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.cabecera-criatura h2 {
+    color: #eee2c5;
+    font-size: 27px;
+    margin: 20px 0 12px;
+    letter-spacing: 1px;
+}
+
+.decoracion-criatura {
+    width: 65%;
+    height: 1px;
+    margin: 0 auto 15px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d5b875,
+        transparent
+    );
+}
+
+.cabecera-inferior .rango-criatura {
+    margin: 0;
+}
+/* =================================
+   DESCRIPCIÓN DEL BESTIARIO
+================================= */
+
+.descripcion-criatura {
+    background: linear-gradient(135deg, #202630, #171b22);
+    border: 1px solid #494333;
+    border-left: 4px solid #b99a58;
+    border-radius: 8px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.titulo-descripcion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    color: #d5b875;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.titulo-descripcion span {
+    color: #8e7545;
+}
+
+.descripcion-criatura p {
+    color: #d1d0ca;
+    font-size: 14px;
+    line-height: 1.9;
+    text-align: justify;
+    margin: 0;
+}
+
+.firma-descripcion {
+    color: #81775f;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-align: right;
+    margin-top: 18px;
+}
 </style>
 </head>
 
@@ -10430,26 +10533,52 @@ function abrirFichaCriatura(nombre) {
     const stats = criatura.stats || {};
 
     document.getElementById("datos-criatura").innerHTML = `
-        <h2>${criatura.nombre || nombre}</h2>
+      <div class="cabecera-criatura">
 
-<div class="rango-criatura rango-${(criatura.rango || "D").toLowerCase()}">
-    RANGO ${criatura.rango || "PENDIENTE"}
+    <div class="cabecera-superior">
+        <span class="sello-criatura">REGISTRO DEL BESTIARIO</span>
+
+        <span class="nivel-criatura">
+            NIVEL ${criatura.nivel ?? "?"}
+        </span>
+    </div>
+
+    <h2>${criatura.nombre || nombre}</h2>
+
+    <div class="decoracion-criatura"></div>
+
+    <div class="cabecera-inferior">
+
+        <div class="rango-criatura rango-${(criatura.rango || "D").toLowerCase()}">
+            RANGO ${criatura.rango || "PENDIENTE"}
+        </div>
+
+        <span class="experiencia-criatura">
+            ${criatura.xp ?? "?"} XP
+        </span>
+
+        <span class="limite-criatura">
+            LÍMITE ${criatura.limite ?? "?"}
+        </span>
+
+    </div>
+
 </div>
+        <div class="descripcion-criatura">
 
-        <div class="dato-criatura">
-            <strong>Rango:</strong> ${criatura.rango || "Pendiente"}
-            <br>
-            <strong>Nivel:</strong> ${criatura.nivel ?? "Pendiente"}
-            <br>
-            <strong>Experiencia:</strong> ${criatura.xp ?? "Pendiente"} XP
-            <br>
-            <strong>Límite:</strong> ${criatura.limite ?? "Pendiente"}
-        </div>
+    <div class="titulo-descripcion">
+        <span>✦</span>
+        DESCRIPCIÓN
+        <span>✦</span>
+    </div>
 
-        <div class="dato-criatura">
-            <strong>Descripción</strong>
-            <p>${criatura.descripcion || "Sin descripción."}</p>
-        </div>
+    <p>${criatura.descripcion || "Sin descripción registrada."}</p>
+
+    <div class="firma-descripcion">
+        REGISTRO DEL BESTIARIO REAL
+    </div>
+
+</div>
 
       <div class="dato-criatura">
     <strong>Hábitats</strong>
@@ -10475,24 +10604,33 @@ function abrirFichaCriatura(nombre) {
     </div>
 </div>
 
-        <div class="dato-criatura">
-            <strong>Características físicas</strong>
-            <p>
-                <strong>Tamaño:</strong> ${criatura.tamano || "Pendiente"}
-                <br>
-                <strong>Peso:</strong> ${criatura.peso || "Pendiente"}
-            </p>
-        </div>
+       <div class="dato-criatura">
+    <strong>Características físicas</strong>
 
-        <div class="dato-criatura">
-            <strong>Núcleo de maná</strong>
-            <p>
-                <strong>Tipo:</strong> ${criatura.nucleo || "Pendiente"}
-                <br>
-                <strong>MP:</strong> ${criatura.mp ?? "Pendiente"}
-            </p>
-        </div>
+    <div class="etiquetas-criatura">
+        <span class="etiqueta-criatura">
+            TAMAÑO · ${criatura.tamano || "Pendiente"}
+        </span>
 
+        <span class="etiqueta-criatura">
+            PESO · ${criatura.peso || "Pendiente"}
+        </span>
+    </div>
+</div>
+
+<div class="dato-criatura">
+    <strong>Núcleo de maná</strong>
+
+    <div class="etiquetas-criatura">
+        <span class="etiqueta-criatura">
+            TIPO · ${criatura.nucleo || "Pendiente"}
+        </span>
+
+        <span class="etiqueta-criatura">
+            ENERGÍA · ${criatura.mp ?? "Pendiente"} MP
+        </span>
+    </div>
+</div>
     <div class="dato-criatura">
     <strong>Estadísticas de combate</strong>
 
@@ -10524,14 +10662,28 @@ function abrirFichaCriatura(nombre) {
     `).join("")}
 </div>
         <div class="dato-criatura">
-            <strong>Drops</strong>
-            <p>${criatura.drops || "Pendiente"}</p>
-        </div>
+    <strong>Drops</strong>
 
-        <div class="dato-criatura">
-            <strong>Materiales extraíbles</strong>
-            <p>${criatura.materiales || "Pendiente"}</p>
-        </div>
+    <div class="etiquetas-criatura">
+        ${(criatura.drops || "Pendiente").split(",").map(drop => `
+            <span class="etiqueta-criatura">
+                ${drop.trim()}
+            </span>
+        `).join("")}
+    </div>
+</div>
+
+<div class="dato-criatura">
+    <strong>Materiales extraíbles</strong>
+
+    <div class="etiquetas-criatura">
+        ${(criatura.materiales || "Pendiente").split(",").map(material => `
+            <span class="etiqueta-criatura">
+                ${material.trim()}
+            </span>
+        `).join("")}
+    </div>
+</div>
     `;
 
     document.getElementById("ventana-criatura")
