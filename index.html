@@ -323,6 +323,351 @@ h1{font-size:28px;letter-spacing:3px}
     color: #d6b36a;
 }
 
+/* =================================
+   DISEÑO DEL BESTIARIO POR RANGOS
+================================= */
+
+#catalogo-por-rangos {
+    margin-top: 45px;
+    padding: 25px;
+    background: #151920;
+    border: 1px solid #51452f;
+    border-radius: 12px;
+}
+
+#catalogo-por-rangos > .titulo-raza {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.grupo-rango {
+    margin: 35px 0;
+    padding: 20px;
+    background: #1b2028;
+    border: 1px solid #39332a;
+    border-radius: 10px;
+}
+
+.grupo-rango > h2 {
+    color: #d5b875;
+    font-size: 25px;
+    letter-spacing: 4px;
+    text-align: center;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #75613c;
+}
+
+.grupo-rango .catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+}
+
+.grupo-rango .tarjeta-raza {
+    background: linear-gradient(145deg, #252b35, #171b22);
+    border: 1px solid #51452f;
+    border-radius: 8px;
+    padding: 18px;
+    color: #e5dfd2;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.25s ease;
+}
+
+.grupo-rango .tarjeta-raza:hover {
+    border-color: #d5b875;
+    background: #303541;
+    transform: translateY(-3px);
+}
+
+.grupo-rango .tarjeta-raza h3 {
+    color: #d5b875;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.grupo-rango .tarjeta-raza p {
+    color: #aaa18f;
+}
+
+.grupo-rango .tarjeta-raza span {
+    display: block;
+    margin-top: 15px;
+    color: #c4a96d;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* CONTADOR DEL BESTIARIO */
+
+.contador-bestias {
+    max-width: 420px;
+    margin: 25px auto 40px;
+    padding: 22px;
+    text-align: center;
+    background: linear-gradient(145deg, #252b35, #171b22);
+    border: 1px solid #8b754b;
+    border-radius: 10px;
+}
+
+.contador-bestias span {
+    display: block;
+    color: #c4a96d;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.contador-bestias strong {
+    display: block;
+    color: #e3c783;
+    font-size: 48px;
+    margin: 8px 0;
+}
+
+.contador-bestias small {
+    color: #aaa18f;
+}
+
+/* ESTADÍSTICAS DE RANGOS */
+
+.estadisticas-rangos {
+    margin: 25px auto 40px;
+    padding: 25px;
+    max-width: 750px;
+    background: #1b2028;
+    border: 1px solid #51452f;
+    border-radius: 10px;
+}
+
+.estadisticas-rangos h2 {
+    color: #d5b875;
+    text-align: center;
+    letter-spacing: 2px;
+    margin-top: 0;
+}
+
+.estadisticas-rangos > p {
+    color: #aaa18f;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.barras-rangos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.barra-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    color: #e5dfd2;
+    font-size: 13px;
+}
+
+.barra-info strong {
+    color: #d5b875;
+}
+
+.barra-info span {
+    color: #aaa18f;
+}
+
+.barra-fondo {
+    height: 10px;
+    background: #101319;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.barra-progreso {
+    height: 100%;
+    background: linear-gradient(90deg, #75613c, #d5b875);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+/* BUSCADOR GLOBAL DEL BESTIARIO */
+
+.buscador-bestias {
+    margin: 35px auto;
+    padding: 25px;
+    max-width: 750px;
+    background: #1b2028;
+    border: 1px solid #51452f;
+    border-radius: 10px;
+}
+
+.buscador-bestias h2 {
+    text-align: center;
+    color: #d5b875;
+    letter-spacing: 2px;
+}
+
+.buscador-bestias > p {
+    text-align: center;
+    color: #aaa18f;
+}
+
+#buscar-bestia {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    margin: 15px 0;
+    background: #101319;
+    border: 1px solid #75613c;
+    border-radius: 7px;
+    color: #e5dfd2;
+    font-size: 15px;
+    outline: none;
+}
+
+#buscar-bestia:focus {
+    border-color: #d5b875;
+}
+
+#resultados-bestias {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#resultados-bestias > p {
+    color: #aaa18f;
+    text-align: center;
+}
+
+.resultado-bestia {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px;
+    background: #252b35;
+    border: 1px solid #51452f;
+    border-radius: 7px;
+    text-align: left;
+    cursor: pointer;
+    color: #e5dfd2;
+}
+
+.resultado-bestia:hover {
+    background: #303541;
+    border-color: #d5b875;
+}
+
+.resultado-bestia strong {
+    color: #d5b875;
+    font-size: 15px;
+}
+
+.resultado-bestia span {
+    color: #aaa18f;
+    font-size: 12px;
+}
+/* =================================
+   INDICADORES VISUALES DE RANGO
+================================= */
+
+.rango-criatura {
+    display: inline-block;
+    margin: 10px 0 18px;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    border: 1px solid;
+}
+
+.rango-d {
+    color: #b8b8b8;
+    background: #353535;
+    border-color: #777;
+}
+
+.rango-c {
+    color: #75c98b;
+    background: #193b28;
+    border-color: #397d50;
+}
+
+.rango-b {
+    color: #72baff;
+    background: #19334b;
+    border-color: #3975a5;
+}
+
+.rango-a {
+    color: #c18aff;
+    background: #352047;
+    border-color: #8051a8;
+}
+
+.rango-s {
+    color: #f1cc73;
+    background: #49391b;
+    border-color: #b89443;
+}
+/* =================================
+   BARRAS DE ESTADÍSTICAS
+================================= */
+
+.estadistica-criatura {
+    margin-top: 17px;
+}
+
+.estadistica-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 7px;
+    color: #e5dfd2;
+    font-size: 13px;
+}
+
+.estadistica-info span {
+    color: #d5b875;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.estadistica-fondo {
+    width: 100%;
+    height: 9px;
+    background: #101319;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.estadistica-progreso {
+    height: 100%;
+    background: linear-gradient(90deg, #75613c, #d5b875);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+/* =================================
+   ETIQUETAS DE HÁBITATS Y REGIONES
+================================= */
+
+.etiquetas-criatura {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.etiqueta-criatura {
+    display: inline-block;
+    padding: 7px 13px;
+    background: #29251c;
+    border: 1px solid #75613c;
+    border-radius: 6px;
+    color: #d5b875;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
 </style>
 </head>
 
@@ -9160,6 +9505,758 @@ habitats: "Aldea Orca, Montaña",
     drops: "Núcleo B, Oro, Plata",
     materiales: "Núcleo B"
 },
+"Cóboldo carroñero": {
+    nombre: "Cóboldo carroñero",
+    rango: "D", nivel: 4, limite: 100, xp: 8,
+    descripcion: "Recolector subterráneo que reutiliza chatarra y herramientas rotas.",
+    habitats: "Cueva",
+    regiones: "Kaosu, Akai Yuki",
+    tamano: "1.2 m", peso: "42 kg",
+    nucleo: "Negro", mp: 100, stm: 60,
+    stats: {str:68, dex:74, int:52, car:28, res:62},
+    drops: "Hierro (baja), Cuero, Grasa",
+    materiales: "Cuero, Grasa"
+},
+
+"Búho de maná menor": {
+    nombre: "Búho de maná menor",
+    rango: "D", nivel: 8, limite: 200, xp: 16,
+    descripcion: "Ave silenciosa sensible a corrientes de maná en bosques antiguos.",
+    habitats: "Bosque, Costa",
+    regiones: "Ryū no Kase, Enrui Chūseki-chi",
+    tamano: "1.5 m", peso: "18 kg",
+    nucleo: "Negro oscuro", mp: 125, stm: 75,
+    stats: {str:104, dex:178, int:176, car:86, res:116},
+    drops: "Plumas, Tendones",
+    materiales: "Plumas, Tendones"
+},
+
+"Muñeco de trapo viviente": {
+    nombre: "Muñeco de trapo viviente",
+    rango: "D", nivel: 11, limite: 275, xp: 22,
+    descripcion: "Autómata de tela cosida animado por nigromancia leve.",
+    habitats: "Cementerio",
+    regiones: "Kurai Mori",
+    tamano: "1.4 m", peso: "38 kg",
+    nucleo: "Negro", mp: 100, stm: 105,
+    stats: {str:164, dex:184, int:154, car:58, res:218},
+    drops: "Lana, Tendones",
+    materiales: "Tendones"
+},
+
+"Ojo malvado": {
+    nombre: "Ojo malvado",
+    rango: "D", nivel: 13, limite: 325, xp: 26,
+    descripcion: "Aberración flotante que proyecta pulsos ópticos menores.",
+    habitats: "Abismo, Ceniza",
+    regiones: "Ma no Tairiku, Seichi",
+    tamano: "1.4 m", peso: "55 kg",
+    nucleo: "Negro claro", mp: 175, stm: 95,
+    stats: {str:118, dex:226, int:302, car:88, res:196},
+    drops: "Glándulas, Cuarzo",
+    materiales: "Glándulas"
+},
+
+"Slime ácido": {
+    nombre: "Slime ácido",
+    rango: "D", nivel: 15, limite: 375, xp: 30,
+    descripcion: "Variante de Slime con pH corrosivo y alta viscosidad.",
+    habitats: "Bosque Oscuro, Pantano",
+    regiones: "Kurai Mori",
+    tamano: "1.2 m", peso: "95 kg",
+    nucleo: "Negro oscuro", mp: 125, stm: 140,
+    stats: {str:226, dex:156, int:212, car:42, res:348},
+    drops: "Vesículas",
+    materiales: "Vesículas"
+},
+
+"Sanguijuela": {
+    nombre: "Sanguijuela",
+    rango: "D", nivel: 16, limite: 400, xp: 32,
+    descripcion: "Parásito acuático de drenaje lento en aguas estancadas.",
+    habitats: "Pantano",
+    regiones: "Kurai Mori",
+    tamano: "2.6 m", peso: "90 kg",
+    nucleo: "Negro", mp: 100, stm: 155,
+    stats: {str:248, dex:286, int:158, car:42, res:318},
+    drops: "Vesículas",
+    materiales: "Vesículas"
+},
+"Escarabajo acorazado de cueva": {
+    nombre: "Escarabajo acorazado de cueva",
+    rango: "D", nivel: 17, limite: 425, xp: 34,
+    descripcion: "Coleóptero mineralizado de quitina densa en galerías.",
+    habitats: "Cueva",
+    regiones: "Akai Yuki, Kaosu",
+    tamano: "2.1 m", peso: "230 kg",
+    nucleo: "Negro", mp: 100, stm: 195,
+    stats: {str:376, dex:214, int:128, car:44, res:414},
+    drops: "Caparazones, Hierro",
+    materiales: "Caparazones"
+},
+
+"Espíritu guardián": {
+    nombre: "Espíritu guardián",
+    rango: "D", nivel: 20, limite: 500, xp: 40,
+    descripcion: "Entidad vinculada a tumbas y santuarios antiguos.",
+    habitats: "Cementerio, Ruinas",
+    regiones: "Seichi, Chūō Tairiku",
+    tamano: "2.0 m", peso: "20 kg (etéreo)",
+    nucleo: "Negro claro", mp: 175, stm: 155,
+    stats: {str:348, dex:404, int:438, car:284, res:418},
+    drops: "Hierbas raras (baja)",
+    materiales: "Ninguno"
+},
+
+"Oso lechuza": {
+    nombre: "Oso lechuza",
+    rango: "C", nivel: 32, limite: 800, xp: 160,
+    descripcion: "Bestia híbrida de zarpas, pico cortante y temperamento impredecible.",
+    habitats: "Bosque",
+    regiones: "Ryū no Kase",
+    tamano: "2.7 m", peso: "540 kg",
+    nucleo: "Naranja", mp: 200, stm: 480,
+    stats: {str:762, dex:638, int:446, car:356, res:732},
+    drops: "Núcleo C, Plumas, Garras, Pieles de bestia",
+    materiales: "Núcleo C, Plumas, Garras, Pieles de bestia"
+},
+
+"Mono furioso": {
+    nombre: "Mono furioso",
+    rango: "C", nivel: 34, limite: 850, xp: 170,
+    descripcion: "Primate ágil de combate cuerpo a cuerpo y lanzamientos.",
+    habitats: "Bosque Oscuro, Selva",
+    regiones: "Kurai Mori, Ryū no Kase",
+    tamano: "1.8 m", peso: "115 kg",
+    nucleo: "Naranja", mp: 200, stm: 490,
+    stats: {str:792, dex:812, int:488, car:428, res:718},
+    drops: "Núcleo C, Pieles de bestia, Garras",
+    materiales: "Núcleo C, Pieles de bestia, Garras"
+},
+
+"Bestia de maná de bosque": {
+    nombre: "Bestia de maná de bosque",
+    rango: "C", nivel: 34, limite: 850, xp: 170,
+    descripcion: "Criatura saturada de éter silvestre que protege manantiales.",
+    habitats: "Bosque, Ruinas",
+    regiones: "Ryū no Kase, Seichi",
+    tamano: "2.3 m", peso: "240 kg",
+    nucleo: "Naranja claro", mp: 275, stm: 370,
+    stats: {str:678, dex:738, int:788, car:498, res:708},
+    drops: "Núcleo C, Hierbas raras, Tendones",
+    materiales: "Núcleo C, Tendones"
+},
+
+"Murciélago vampiro": {
+    nombre: "Murciélago vampiro",
+    rango: "C", nivel: 39, limite: 975, xp: 195,
+    descripcion: "Quiróptero de enjambre con colmillos huecos y vuelo errático.",
+    habitats: "Cueva",
+    regiones: "Kurai Mori, Kaosu",
+    tamano: "3.0 m", peso: "98 kg",
+    nucleo: "Naranja oscuro", mp: 225, stm: 530,
+    stats: {str:818, dex:972, int:678, car:418, res:818},
+    drops: "Núcleo C, Colmillos, Glándulas",
+    materiales: "Núcleo C, Colmillos, Glándulas"
+},
+"Halcón de tormenta": {
+    nombre: "Halcón de tormenta",
+    rango: "C", nivel: 36, limite: 900, xp: 180,
+    descripcion: "Rapaz de picada supersónica que aprovecha frentes eléctricos.",
+    habitats: "Acantilado, Costa",
+    regiones: "Enrui Chūseki-chi, Kaosu",
+    tamano: "3.1 m (envergadura)", peso: "46 kg",
+    nucleo: "Naranja oscuro", mp: 225, stm: 440,
+    stats: {str:660, dex:895, int:620, car:320, res:660},
+    drops: "Núcleo C, Plumas, Garras",
+    materiales: "Núcleo C, Plumas, Garras"
+},
+
+"Vampiro guerrero": {
+    nombre: "Vampiro guerrero",
+    rango: "B", nivel: 46, limite: 1150, xp: 506,
+    descripcion: "Depredador nocturno con técnica de esgrima y drenaje vital.",
+    habitats: "Mazmorra, Cueva",
+    regiones: "Kurai Mori, Kaosu",
+    tamano: "1.9 m", peso: "95 kg",
+    nucleo: "Rojo oscuro", mp: 325, stm: 750,
+    stats: {str:1040, dex:1100, int:910, car:900, res:980},
+    drops: "Núcleo B, Colmillos",
+    materiales: "Núcleo B, Colmillos"
+},
+
+"Gólem de hierro": {
+    nombre: "Gólem de hierro",
+    rango: "B", nivel: 48, limite: 1200, xp: 528,
+    descripcion: "Constructo metálico de placas remachadas y resistencia extrema.",
+    habitats: "Mazmorra, Ruinas",
+    regiones: "Akai Yuki, Chūō Tairiku",
+    tamano: "3.5 m", peso: "4.900 kg",
+    nucleo: "Rojo", mp: 300, stm: 940,
+    stats: {str:1180, dex:680, int:650, car:450, res:1190},
+    drops: "Núcleo B, Lingote de hierro, Níquel",
+    materiales: "Núcleo B"
+},
+
+"Bestia desplazadora": {
+    nombre: "Bestia desplazadora",
+    rango: "B", nivel: 48, limite: 1200, xp: 528,
+    descripcion: "Felino tentacular con proyección ilusoria de posición.",
+    habitats: "Bosque Oscuro, Selva",
+    regiones: "Kurai Mori, Ryū no Kase",
+    tamano: "3.0 m", peso: "340 kg",
+    nucleo: "Rojo oscuro", mp: 325, stm: 780,
+    stats: {str:1040, dex:1180, int:970, car:640, res:1040},
+    drops: "Núcleo B, Pieles de bestia, Tendones",
+    materiales: "Núcleo B, Pieles de bestia, Tendones"
+},
+
+"Demonio menor": {
+    nombre: "Demonio menor",
+    rango: "B", nivel: 49, limite: 1225, xp: 539,
+    descripcion: "Combatiente infernal de cuernos gruesos y piromancia táctica.",
+    habitats: "Volcán, Caldera",
+    regiones: "Ma no Tairiku",
+    tamano: "2.4 m", peso: "310 kg",
+    nucleo: "Rojo oscuro", mp: 325, stm: 790,
+    stats: {str:1120, dex:1080, int:1020, car:790, res:1120},
+    drops: "Núcleo B, Cuernos de bestia, Azufre",
+    materiales: "Núcleo B, Cuernos de bestia"
+},
+
+"Caballero de sangre": {
+    nombre: "Caballero de sangre",
+    rango: "B", nivel: 49, limite: 1225, xp: 539,
+    descripcion: "Duelista de cortes drenantes que se vigoriza en combates largos.",
+    habitats: "Mazmorra, Ruinas",
+    regiones: "Kurai Mori, Seichi",
+    tamano: "2.0 m", peso: "185 kg",
+    nucleo: "Rojo oscuro", mp: 325, stm: 810,
+    stats: {str:1140, dex:1170, int:990, car:810, res:1080},
+    drops: "Núcleo B, Plata, Glándulas",
+    materiales: "Núcleo B, Glándulas"
+},
+"Asesino sombra": {
+    nombre: "Asesino sombra",
+    rango: "B", nivel: 51, limite: 1275, xp: 561,
+    descripcion: "Ejecutor de sigilo extremo con hojas envenenadas.",
+    habitats: "Mazmorra, Pantano",
+    regiones: "Kurai Mori",
+    tamano: "1.8 m", peso: "78 kg",
+    nucleo: "Rojo oscuro", mp: 325, stm: 810,
+    stats: {str: 1140, dex: 1270, int: 1050, car: 740, res: 1040},
+    drops: "Núcleo B, Obsidiana, Acónito",
+    materiales: "Núcleo B"
+},
+
+"Grifo joven": {
+    nombre: "Grifo joven",
+    rango: "B", nivel: 51, limite: 1275, xp: 561,
+    descripcion: "Depredador aéreo de picada veloz y garras de acero.",
+    habitats: "Ruinas, Playa",
+    regiones: "Chūō Tairiku, Enrui Chūseki-chi",
+    tamano: "4.4 m", peso: "680 kg",
+    nucleo: "Rojo oscuro", mp: 325, stm: 860,
+    stats: {str: 1180, dex: 1260, int: 920, car: 860, res: 1130},
+    drops: "Núcleo B, Plumas, Garras",
+    materiales: "Núcleo B, Plumas, Garras"
+},
+
+"Quimera menor": {
+    nombre: "Quimera menor",
+    rango: "B", nivel: 52, limite: 1300, xp: 572,
+    descripcion: "Híbrido elemental de tres cabezas con ataques combinados.",
+    habitats: "Ruinas",
+    regiones: "Chūō Tairiku, Taiyō no Kuni",
+    tamano: "4.8 m", peso: "1.220 kg",
+    nucleo: "Rojo sólido", mp: 350, stm: 810,
+    stats: {str: 1210, dex: 1170, int: 1140, car: 750, res: 1200},
+    drops: "Núcleo B, Pieles de bestia, Cuernos, Glándulas",
+    materiales: "Núcleo B, Pieles de bestia, Cuernos, Glándulas"
+},
+
+"Basilisco joven": {
+    nombre: "Basilisco joven",
+    rango: "B", nivel: 52, limite: 1300, xp: 572,
+    descripcion: "Reptil de mirada petrificante parcial en corredores húmedos.",
+    habitats: "Mazmorra, Pantano",
+    regiones: "Kurai Mori, Seichi",
+    tamano: "5.5 m", peso: "740 kg",
+    nucleo: "Rojo sólido", mp: 350, stm: 790,
+    stats: {str: 1170, dex: 1100, int: 1190, car: 680, res: 1240},
+    drops: "Núcleo B, Escamas endurecidas",
+    materiales: "Núcleo B, Escamas endurecidas"
+},
+
+"Elemental de aire": {
+    nombre: "Elemental de aire",
+    rango: "B", nivel: 52, limite: 1300, xp: 572,
+    descripcion: "Torbellino consciente que desvía proyectiles y derriba formaciones.",
+    habitats: "Volcán",
+    regiones: "Seichi, Shinseina Tochi",
+    tamano: "4.2 m", peso: "0 kg (eólico)",
+    nucleo: "Rojo claro", mp: 375, stm: 730,
+    stats: {str: 1080, dex: 1295, int: 1260, car: 730, res: 1100},
+    drops: "Núcleo B, Esencias concentradas",
+    materiales: "Núcleo B"
+},
+
+"Momia rey": {
+    nombre: "Momia rey",
+    rango: "B", nivel: 52, limite: 1300, xp: 572,
+    descripcion: "Gobernante no muerto con maldiciones de área y guardias.",
+    habitats: "Cementerio, Ruinas",
+    regiones: "Taiyō no Kuni, Kurai Mori",
+    tamano: "2.2 m", peso: "190 kg",
+    nucleo: "Rojo claro", mp: 375, stm: 760,
+    stats: {str: 1140, dex: 990, int: 1270, car: 1100, res: 1250},
+    drops: "Núcleo B, Oro",
+    materiales: "Núcleo B"
+},
+"Caballero de la muerte": {
+    nombre: "Caballero de la muerte",
+    rango: "B", nivel: 53, limite: 1325, xp: 583,
+    descripcion: "Espadachín necrótico de élite con aura de fatiga.",
+    habitats: "Mazmorra, Pantano",
+    regiones: "Kurai Mori",
+    tamano: "2.15 m", peso: "245 kg",
+    nucleo: "Rojo oscuro", mp: 325, stm: 880,
+    stats: {str: 1305, dex: 1190, int: 1130, car: 880, res: 1270},
+    drops: "Núcleo B, Plata, Obsidiana",
+    materiales: "Núcleo B, Huesos de bestia"
+},
+
+"Bruja del pantano": {
+    nombre: "Bruja del pantano",
+    rango: "B", nivel: 53, limite: 1325, xp: 583,
+    descripcion: "Lanzadora de hex, nieblas tóxicas y maldiciones de desgaste.",
+    habitats: "Pantano",
+    regiones: "Kurai Mori",
+    tamano: "1.8 m", peso: "74 kg",
+    nucleo: "Rojo claro", mp: 375, stm: 700,
+    stats: {str: 960, dex: 1140, int: 1322, car: 1020, res: 1170},
+    drops: "Núcleo B, Mandrágora, Acónito",
+    materiales: "Núcleo B"
+},
+
+"Gólem de magma": {
+    nombre: "Gólem de magma",
+    rango: "B", nivel: 54, limite: 1350, xp: 594,
+    descripcion: "Constructo fundido de corteza basáltica y núcleo ígneo.",
+    habitats: "Volcán",
+    regiones: "Ma no Tairiku",
+    tamano: "4.2 m", peso: "7.400 kg",
+    nucleo: "Rojo sólido", mp: 350, stm: 930,
+    stats: {str: 1345, dex: 1010, int: 1200, car: 600, res: 1349},
+    drops: "Núcleo B, Obsidiana, Azufre",
+    materiales: "Núcleo B"
+},
+
+"Paladín corrupto": {
+    nombre: "Paladín corrupto",
+    rango: "B", nivel: 54, limite: 1350, xp: 594,
+    descripcion: "Guerrero caído con barreras y golpes de castigo profano.",
+    habitats: "Mazmorra, Ruinas",
+    regiones: "Chūō Tairiku, Kurai Mori",
+    tamano: "2.1 m", peso: "250 kg",
+    nucleo: "Rojo sólido", mp: 350, stm: 910,
+    stats: {str: 1320, dex: 1170, int: 1200, car: 1070, res: 1335},
+    drops: "Núcleo B, Plata, Oro",
+    materiales: "Núcleo B"
+},
+
+"Guerrero del abismo": {
+    nombre: "Guerrero del abismo",
+    rango: "B", nivel: 54, limite: 1350, xp: 594,
+    descripcion: "Soldado de armadura vacía sostenido por voluntad abisal.",
+    habitats: "Volcán, Abismo",
+    regiones: "Ma no Tairiku",
+    tamano: "2.3 m", peso: "380 kg",
+    nucleo: "Rojo oscuro", mp: 325, stm: 950,
+    stats: {str: 1340, dex: 1190, int: 1110, car: 740, res: 1330},
+    drops: "Núcleo B, Adamantina (baja), Hierro",
+    materiales: "Núcleo B"
+},
+
+"Centinela de ceniza": {
+    nombre: "Centinela de ceniza",
+    rango: "B", nivel: 53, limite: 1325, xp: 583,
+    descripcion: "Guardián volcánico que patrulla coladas y desfiladeros.",
+    habitats: "Volcán",
+    regiones: "Ma no Tairiku, Seichi",
+    tamano: "3.6 m", peso: "4.100 kg",
+    nucleo: "Rojo oscuro", mp: 325, stm: 910,
+    stats: {str: 1305, dex: 1100, int: 1120, car: 620, res: 1320},
+    drops: "Núcleo B, Obsidiana",
+    materiales: "Núcleo B"
+},
+"Quimera de ceniza": {
+    nombre: "Quimera de ceniza",
+    rango: "B", nivel: 53, limite: 1325, xp: 583,
+    descripcion: "Variante humeante que ciega y quema en zonas volcánicas.",
+    habitats: "Volcán",
+    regiones: "Ma no Tairiku, Seichi",
+    tamano: "4.9 m", peso: "1.290 kg",
+    nucleo: "Rojo sólido", mp: 350, stm: 800,
+    stats: {str: 1240, dex: 1230, int: 1230, car: 740, res: 1220},
+    drops: "Núcleo B, Obsidiana",
+    materiales: "Núcleo B, Cuernos de bestia"
+},
+"Ángel caído menor": {
+    nombre: "Ángel caído menor",
+    rango: "B", nivel: 53, limite: 1325, xp: 583,
+    descripcion: "Ser alado corrompido con lanzas de energía oscura.",
+    habitats: "Mazmorra, Volcán",
+    regiones: "Ma no Tairiku",
+    tamano: "2.5 m", peso: "130 kg",
+    nucleo: "Rojo claro", mp: 375, stm: 770,
+    stats: {str: 1190, dex: 1270, int: 1305, car: 1130, res: 1200},
+    drops: "Núcleo B, Plumas, Esencias concentradas",
+    materiales: "Núcleo B, Plumas"
+},
+"Esqueleto caballero de mazmorra": {
+    nombre: "Esqueleto caballero de mazmorra",
+    rango: "C", nivel: 38, limite: 950, xp: 190,
+    descripcion: "Guardia óseo disciplinado con armas de guardia antiguas.",
+    habitats: "Mazmorra",
+    regiones: "Chūō Tairiku",
+    tamano: "2.05 m", peso: "170 kg",
+    nucleo: "Naranja oscuro", mp: 225, stm: 560,
+    stats: {str: 908, dex: 788, int: 558, car: 328, res: 928},
+    drops: "Núcleo C, Huesos de bestia, Plata",
+    materiales: "Núcleo C, Huesos de bestia"
+},
+
+"Tortuga de magma": {
+    nombre: "Tortuga de magma",
+    rango: "C", nivel: 39, limite: 975, xp: 195,
+    descripcion: "Quelonío volcánico de caparazón incandescente y paso lento.",
+    habitats: "Volcán",
+    regiones: "Ma no Tairiku",
+    tamano: "3.8 m", peso: "1900 kg",
+    nucleo: "Naranja oscuro", mp: 225, stm: 520,
+    stats: {str: 888, dex: 568, int: 728, car: 318, res: 974},
+    drops: "Núcleo C, Caparazones, Obsidiana",
+    materiales: "Núcleo C, Caparazones"
+},
+
+"Espíritu del bosque": {
+    nombre: "Espíritu del bosque",
+    rango: "C", nivel: 38, limite: 950, xp: 190,
+    descripcion: "Guardián vegetal de corteza dura y aura regeneradora.",
+    habitats: "Bosque, Ruinas",
+    regiones: "Ryū no Kase, Seichi",
+    tamano: "3.1 m", peso: "640 kg",
+    nucleo: "Naranja claro", mp: 275, stm: 410,
+    stats: {str: 718, dex: 758, int: 898, car: 758, res: 898},
+    drops: "Núcleo C, Madera de calidad, Musgo luminoso",
+    materiales: "Núcleo C"
+},
+
+"Cazador fantasma": {
+    nombre: "Cazador fantasma",
+    rango: "C", nivel: 38, limite: 950, xp: 190,
+    descripcion: "Espectro rastreador que atraviesa muros y embosca rezagados.",
+    habitats: "Mazmorra, Ruinas",
+    regiones: "Kurai Mori, Seichi",
+    tamano: "2.0 m", peso: "10 kg (etéreo)",
+    nucleo: "Naranja sólido", mp: 250, stm: 430,
+    stats: {str: 728, dex: 942, int: 828, car: 438, res: 768},
+    drops: "Núcleo C, Esencias concentradas",
+    materiales: "Núcleo C"
+},
+"Mantícora abisal": {
+    nombre: "Mantícora abisal",
+    rango: "A", nivel: 60, limite: 1500, xp: 1200,
+    descripcion: "Bestia alada tóxica de aguijón caudal y rugido sísmico.",
+    habitats: "Volcán",
+    regiones: "Ma no Tairiku, Taiyō no Kuni",
+    tamano: "5.4 m", peso: "1350 kg",
+    nucleo: "Amarillo", mp: 400, stm: 1210,
+    stats: {str: 1380, dex: 1430, int: 1210, car: 910, res: 1320},
+    drops: "Núcleo A, Glándulas, Cuernos de bestia",
+    materiales: "Núcleo A, Glándulas, Cuernos de bestia"
+},
+
+"Grifo real": {
+    nombre: "Grifo real",
+    rango: "A", nivel: 61, limite: 1525, xp: 1220,
+    descripcion: "Cazador aéreo dominante de territorios montañosos y ruinas.",
+    habitats: "Pradera, Playa",
+    regiones: "Chūō Tairiku, Enrui Chūseki-chi",
+    tamano: "6.2 m", peso: "1480 kg",
+    nucleo: "Amarillo", mp: 400, stm: 1260,
+    stats: {str: 1420, dex: 1495, int: 1230, car: 1210, res: 1360},
+    drops: "Núcleo A, Plumas, Garras, Oro",
+    materiales: "Núcleo A, Plumas, Garras"
+},
+"Coloso de obsidiana viviente": {
+    nombre: "Coloso de obsidiana viviente",
+    rango: "S", nivel: 74, limite: 1850, xp: 2590,
+    descripcion: "Titán de vidrio volcánico con defensa casi absoluta.",
+    habitats: "Volcán",
+    regiones: "Ma no Tairiku",
+    tamano: "12.0 m", peso: "95000 kg",
+    nucleo: "Azul", mp: 500, stm: 2280,
+    stats: {str: 1830, dex: 1380, int: 1620, car: 1180, res: 1848},
+    drops: "Núcleo S, Obsidiana, Adamantina",
+    materiales: "Núcleo S"
+},
+
+"Caballero del apocalipsis": {
+    nombre: "Caballero del apocalipsis",
+    rango: "A", nivel: 68, limite: 1700, xp: 1360,
+    descripcion: "Jinete de calamidad con aura que corroe armas y moral.",
+    habitats: "Volcán",
+    regiones: "Ma no Tairiku",
+    tamano: "2.8 m", peso: "650 kg",
+    nucleo: "Amarillo sólido", mp: 450, stm: 1510,
+    stats: {str: 1680, dex: 1620, int: 1610, car: 1530, res: 1675},
+    drops: "Núcleo A, Adamantina (baja)",
+    materiales: "Núcleo A"
+},
+
+"Archiliche de ruinas": {
+    nombre: "Archiliche de ruinas",
+    rango: "A", nivel: 68, limite: 1700, xp: 1360,
+    descripcion: "Custodio arcano no muerto que preserva reliquias y conjuros.",
+    habitats: "Volcán, Pradera",
+    regiones: "Seichi, Chūō Tairiku",
+    tamano: "2.2 m", peso: "110 kg",
+    nucleo: "Amarillo claro", mp: 475, stm: 1210,
+    stats: {str: 1390, dex: 1510, int: 1698, car: 1540, res: 1620},
+    drops: "Núcleo A, Esencias concentradas, Amatista",
+    materiales: "Núcleo A"
+},
+"Dragón soberano de maná": {
+    nombre: "Dragón soberano de maná",
+    rango: "S", nivel: 76, limite: 1900, xp: 2660,
+    descripcion: "Dragón de dominio directo sobre el éter y campos de contención.",
+    habitats: "Volcán",
+    regiones: "Seichi",
+    tamano: "28.0 m", peso: "52000 kg",
+    nucleo: "Azul sólido", mp: 550, stm: 1980,
+    stats: {str: 1790, dex: 1750, int: 1895, car: 1680, res: 1800},
+    drops: "Núcleo S, Mithril, Esencias concentradas",
+    materiales: "Núcleo S, Escamas endurecidas"
+},
+
+"Señor del abismo": {
+    nombre: "Señor del abismo",
+    rango: "S", nivel: 77, limite: 1925, xp: 2695,
+    descripcion: "Soberano de fosas y corrupción que altera la gravedad local.",
+    habitats: "Volcán, Abismo",
+    regiones: "Ma no Tairiku",
+    tamano: "6.5 m", peso: "4200 kg",
+    nucleo: "Azul sólido", mp: 550, stm: 2140,
+    stats: {str: 1860, dex: 1760, int: 1880, car: 1750, res: 1840},
+    drops: "Núcleo S, Valirium (evento)",
+    materiales: "Núcleo S, Cuernos de bestia"
+},
+"Archidiablo de forja": {
+    nombre: "Archidiablo de forja",
+    rango: "S", nivel: 77, limite: 1925, xp: 2695,
+    descripcion: "Maestro infernal de armas y fuego divino en fraguas abisales.",
+    habitats: "Volcán",
+    regiones: "Ma no Tairiku",
+    tamano: "5.2 m", peso: "3100 kg",
+    nucleo: "Azul oscuro", mp: 525, stm: 2260,
+    stats: {str: 1900, dex: 1720, int: 1820, car: 1710, res: 1890},
+    drops: "Núcleo S, Adamantina, Rubí",
+    materiales: "Núcleo S, Cuernos de bestia"
+},
+
+"Fénix eterno": {
+    nombre: "Fénix eterno",
+    rango: "S", nivel: 78, limite: 1950, xp: 2730,
+    descripcion: "Ave primordial en ciclo ígneo continuo de renacimiento.",
+    habitats: "Volcán",
+    regiones: "Ma no Tairiku, Shinseina Tochi",
+    tamano: "14.0 m", peso: "1100 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2040,
+    stats: {str: 1790, dex: 1935, int: 1948, car: 1790, res: 1830},
+    drops: "Núcleo S, Plumas, Esencias concentradas",
+    materiales: "Núcleo S, Plumas"
+},
+
+"Titán de guerra": {
+    nombre: "Titán de guerra",
+    rango: "S", nivel: 79, limite: 1975, xp: 2765,
+    descripcion: "Coloso de asedio capaz de derribar murallas de un impacto.",
+    habitats: "Pradera, Montaña",
+    regiones: "Chūō Tairiku, Akai Yuki",
+    tamano: "15.0 m", peso: "130000 kg",
+    nucleo: "Azul oscuro", mp: 525, stm: 2560,
+    stats: {str: 1972, dex: 1640, int: 1750, car: 1620, res: 1970},
+    drops: "Núcleo S, Adamantina, Mithril",
+    materiales: "Núcleo S"
+},
+
+"Dragón ancestral de fuego": {
+    nombre: "Dragón ancestral de fuego",
+    rango: "S", nivel: 80, limite: 2000, xp: 2800,
+    descripcion: "Dragón de llamas primordiales que vitrifica campos enteros.",
+    habitats: "Volcán",
+    regiones: "Ma no Tairiku",
+    tamano: "34.0 m", peso: "88000 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2320,
+    stats: {str: 1980, dex: 1830, int: 1990, car: 1760, res: 1960},
+    drops: "Núcleo S, Escamas, Rubí, Diamante",
+    materiales: "Núcleo S, Escamas endurecidas"
+},
+
+"Dragón ancestral de hielo": {
+    nombre: "Dragón ancestral de hielo",
+    rango: "S", nivel: 80, limite: 2000, xp: 2800,
+    descripcion: "Dragón de glaciares eternos y aliento de cero absoluto.",
+    habitats: "Tundra",
+    regiones: "Akai Yuki",
+    tamano: "35.0 m", peso: "92000 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2340,
+    stats: {str: 1970, dex: 1850, int: 1985, car: 1750, res: 1975},
+    drops: "Núcleo S, Escamas, Zafiro, Diamante",
+    materiales: "Núcleo S, Escamas endurecidas"
+},
+"Dragón ancestral de tormenta": {
+    nombre: "Dragón ancestral de tormenta",
+    rango: "S", nivel: 80, limite: 2000, xp: 2800,
+    descripcion: "Soberano de huracanes y rayos celestes que parte cielos.",
+    habitats: "Mar, Playa",
+    regiones: "Kaosu, Enrui Chūseki-chi",
+    tamano: "36.0 m", peso: "81000 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2310,
+    stats: {str: 1940, dex: 1985, int: 1995, car: 1810, res: 1930},
+    drops: "Núcleo S, Escamas endurecidas, Zafiro, Esencias concentradas",
+    materiales: "Núcleo S, Escamas endurecidas"
+},
+
+"Dragón de obsidiana y abismo": {
+    nombre: "Dragón de obsidiana y abismo",
+    rango: "S", nivel: 81, limite: 2025, xp: 2835,
+    descripcion: "Dragón acorazado en vidrio volcánico negro con aliento gravitatorio.",
+    habitats: "Volcán",
+    regiones: "Ma no Tairiku",
+    tamano: "33.0 m", peso: "105000 kg",
+    nucleo: "Azul sólido", mp: 550, stm: 2420,
+    stats: {str: 2015, dex: 1780, int: 1960, car: 1740, res: 2020},
+    drops: "Núcleo S, Obsidiana, Adamantina, Diamante",
+    materiales: "Núcleo S, Escamas endurecidas"
+},
+
+"Dragón dorado de aurora": {
+    nombre: "Dragón dorado de aurora",
+    rango: "S", nivel: 82, limite: 2050, xp: 2870,
+    descripcion: "Dragón de escamas áureas y luz refractada que purga maldiciones.",
+    habitats: "Volcán",
+    regiones: "Seichi, Shinseina Tochi",
+    tamano: "37.0 m", peso: "96000 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2360,
+    stats: {str: 1990, dex: 1940, int: 2035, car: 2020, res: 2010},
+    drops: "Núcleo S, Oro, Diamante, Esencias concentradas",
+    materiales: "Núcleo S, Escamas endurecidas"
+},
+
+"Rey demonio": {
+    nombre: "Rey demonio",
+    rango: "S", nivel: 81, limite: 2025, xp: 2835,
+    descripcion: "Monarca infernal de dominios volcánicos y legiones.",
+    habitats: "Volcán",
+    regiones: "Ma no Tairiku",
+    tamano: "6.0 m", peso: "3800 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2380,
+    stats: {str: 2005, dex: 1900, int: 2015, car: 1950, res: 1970},
+    drops: "Núcleo S, Cuernos, Valirium (evento)",
+    materiales: "Núcleo S, Cuernos de bestia"
+},
+
+"Reina dragón": {
+    nombre: "Reina dragón",
+    rango: "S", nivel: 81, limite: 2025, xp: 2835,
+    descripcion: "Soberana dracónica de linajes antiguos y presencia imperial.",
+    habitats: "Volcán",
+    regiones: "Seichi, Shinseina Tochi",
+    tamano: "38.0 m", peso: "98000 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2350,
+    stats: {str: 1980, dex: 1920, int: 2020, car: 1990, res: 1965},
+    drops: "Núcleo S, Escamas, Diamante",
+    materiales: "Núcleo S, Escamas endurecidas"
+},
+"Dios caído": {
+    nombre: "Dios caído",
+    rango: "S", nivel: 82, limite: 2050, xp: 2870,
+    descripcion: "Deidad menor corrupta de poder residual devastador.",
+    habitats: "Volcán",
+    regiones: "Ma no Tairiku",
+    tamano: "7.5 m", peso: "5500 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2340,
+    stats: {str: 2000, dex: 1950, int: 2048, car: 1940, res: 2000},
+    drops: "Núcleo S, Componentes alquímicos raros",
+    materiales: "Núcleo S"
+},
+
+"Rey del inframundo": {
+    nombre: "Rey del inframundo",
+    rango: "S", nivel: 82, limite: 2050, xp: 2870,
+    descripcion: "Señor de dominios de ultratumba y cosecha espectral.",
+    habitats: "Volcán, Pantano",
+    regiones: "Ma no Tairiku, Kurai Mori",
+    tamano: "5.8 m", peso: "2900 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2400,
+    stats: {str: 2010, dex: 1920, int: 2040, car: 2015, res: 2005},
+    drops: "Núcleo S, Obsidiana",
+    materiales: "Núcleo S"
+},
+
+"Soberano de ceniza y éter": {
+    nombre: "Soberano de ceniza y éter",
+    rango: "S", nivel: 81, limite: 2025, xp: 2835,
+    descripcion: "Entidad de pulso arcano volcánico en ruinas malditas.",
+    habitats: "Volcán",
+    regiones: "Ma no Tairiku, Seichi",
+    tamano: "9.0 m", peso: "12000 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2330,
+    stats: {str: 1950, dex: 1930, int: 2022, car: 1810, res: 1970},
+    drops: "Núcleo S, Esencias concentradas, Valirium (evento)",
+    materiales: "Núcleo S"
+},
+
+"Serafín de ceniza": {
+    nombre: "Serafín de ceniza",
+    rango: "S", nivel: 82, limite: 2050, xp: 2870,
+    descripcion: "Ser alado de seis alas carbonizadas que emite ondas de choque.",
+    habitats: "Volcán",
+    regiones: "Ma no Tairiku, Shinseina Tochi",
+    tamano: "6.2 m", peso: "890 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2290,
+    stats: {str: 1930, dex: 2010, int: 2045, car: 2000, res: 1950},
+    drops: "Núcleo S, Plumas, Esencias concentradas",
+    materiales: "Núcleo S, Plumas"
+},
+
+"Dragón de adamantina y núcleo": {
+    nombre: "Dragón de adamantina y núcleo",
+    rango: "S", nivel: 82, limite: 2050, xp: 2870,
+    descripcion: "Dragón de placas ultradensas que resiste artillería y colapsos.",
+    habitats: "Volcán",
+    regiones: "Seichi, Ma no Tairiku",
+    tamano: "35.0 m", peso: "145000 kg",
+    nucleo: "Azul sólido", mp: 550, stm: 2580,
+    stats: {str: 2042, dex: 1710, int: 1940, car: 1650, res: 2048},
+    drops: "Núcleo S, Escamas endurecidas, Adamantina, Mithril",
+    materiales: "Núcleo S, Escamas endurecidas"
+},
+"Dragón de eclipse y vacío": {
+    nombre: "Dragón de eclipse y vacío",
+    rango: "S", nivel: 82, limite: 2050, xp: 2870,
+    descripcion: "Dragón crepuscular que distorsiona la luz y el flujo de maná.",
+    habitats: "Pantano",
+    regiones: "Kurai Mori, Shinseina Tochi",
+    tamano: "39.0 m", peso: "94000 kg",
+    nucleo: "Azul claro", mp: 575, stm: 2350,
+    stats: {str: 1975, dex: 2015, int: 2046, car: 1980, res: 1995},
+    drops: "Núcleo S, Escamas endurecidas, Amatista, Esencias concentradas",
+    materiales: "Núcleo S, Escamas endurecidas"
+},
 };
 // Crear las vistas que todavía no existen
 habitatsBestiario.forEach(([nombre, slug]) => {
@@ -9335,6 +10432,10 @@ function abrirFichaCriatura(nombre) {
     document.getElementById("datos-criatura").innerHTML = `
         <h2>${criatura.nombre || nombre}</h2>
 
+<div class="rango-criatura rango-${(criatura.rango || "D").toLowerCase()}">
+    RANGO ${criatura.rango || "PENDIENTE"}
+</div>
+
         <div class="dato-criatura">
             <strong>Rango:</strong> ${criatura.rango || "Pendiente"}
             <br>
@@ -9350,15 +10451,29 @@ function abrirFichaCriatura(nombre) {
             <p>${criatura.descripcion || "Sin descripción."}</p>
         </div>
 
-        <div class="dato-criatura">
-            <strong>Hábitats:</strong>
-            <p>${criatura.habitats || "Pendiente"}</p>
-        </div>
+      <div class="dato-criatura">
+    <strong>Hábitats</strong>
 
-        <div class="dato-criatura">
-            <strong>Regiones de aparición:</strong>
-            <p>${criatura.regiones || "Pendiente"}</p>
-        </div>
+    <div class="etiquetas-criatura">
+        ${(criatura.habitats || "Pendiente").split(",").map(habitat => `
+            <span class="etiqueta-criatura">
+                ${habitat.trim()}
+            </span>
+        `).join("")}
+    </div>
+</div>
+
+<div class="dato-criatura">
+    <strong>Regiones de aparición</strong>
+
+    <div class="etiquetas-criatura">
+        ${(criatura.regiones || "Pendiente").split(",").map(region => `
+            <span class="etiqueta-criatura">
+                ${region.trim()}
+            </span>
+        `).join("")}
+    </div>
+</div>
 
         <div class="dato-criatura">
             <strong>Características físicas</strong>
@@ -9378,23 +10493,36 @@ function abrirFichaCriatura(nombre) {
             </p>
         </div>
 
-        <div class="dato-criatura">
-            <strong>Estadísticas</strong>
-            <p>
-                <strong>STM:</strong> ${criatura.stm ?? "Pendiente"}
-                <br>
-                <strong>STR:</strong> ${stats.str ?? "Pendiente"}
-                <br>
-                <strong>DEX:</strong> ${stats.dex ?? "Pendiente"}
-                <br>
-                <strong>INT:</strong> ${stats.int ?? "Pendiente"}
-                <br>
-                <strong>CAR:</strong> ${stats.car ?? "Pendiente"}
-                <br>
-                <strong>RES:</strong> ${stats.res ?? "Pendiente"}
-            </p>
-        </div>
+    <div class="dato-criatura">
+    <strong>Estadísticas de combate</strong>
 
+    <div class="estadistica-criatura">
+        <div class="estadistica-info">
+            <span>STM</span>
+            <strong>${criatura.stm ?? "Pendiente"}</strong>
+        </div>
+        <div class="estadistica-fondo">
+            <div class="estadistica-progreso"
+                style="width: ${Math.min(Number(criatura.stm) || 0, 100)}%">
+            </div>
+        </div>
+    </div>
+
+    ${["str", "dex", "int", "car", "res"].map(clave => `
+        <div class="estadistica-criatura">
+            <div class="estadistica-info">
+                <span>${clave.toUpperCase()}</span>
+                <strong>${stats[clave] ?? "Pendiente"}</strong>
+            </div>
+
+            <div class="estadistica-fondo">
+                <div class="estadistica-progreso"
+                    style="width: ${Math.min(Number(stats[clave]) || 0, 100)}%">
+                </div>
+            </div>
+        </div>
+    `).join("")}
+</div>
         <div class="dato-criatura">
             <strong>Drops</strong>
             <p>${criatura.drops || "Pendiente"}</p>
@@ -9438,6 +10566,269 @@ document.querySelectorAll(
         tarjeta.onclick = () => mostrarSeccion(habitat[1]);
     }
 });
+
+// ======================================
+// BESTIARIO ORGANIZADO POR RANGOS
+// ======================================
+
+(function crearBestiarioPorRangos() {
+
+    const bestiario = document.getElementById("vista-bestiario");
+
+    if (!bestiario) return;
+
+    // Evitar crear el catálogo más de una vez
+    if (document.getElementById("catalogo-por-rangos")) return;
+
+    const catalogo = document.createElement("div");
+    catalogo.id = "catalogo-por-rangos";
+
+    
+catalogo.innerHTML = `
+    <div class="titulo-raza">
+        <h2>BESTIARIO POR RANGOS</h2>
+        <p>Clasificación de criaturas según su nivel de poder.</p>
+        <span class="etiqueta">REGISTRO DE CRIATURAS</span>
+    </div>
+
+    <div class="contador-bestias">
+        <span>TOTAL DE CRIATURAS REGISTRADAS</span>
+        <strong>${Object.keys(fichasCriaturas).length}</strong>
+        <small>Bestias catalogadas</small>
+    </div>
+`;
+
+
+// ======================================
+// ESTADÍSTICAS DE DISTRIBUCIÓN POR RANGO
+// ======================================
+
+const totalCriaturas = Object.keys(fichasCriaturas).length;
+
+const estadisticas = document.createElement("div");
+estadisticas.className = "estadisticas-rangos";
+
+estadisticas.innerHTML = `
+    <h2>DISTRIBUCIÓN DE CRIATURAS</h2>
+    <p>Distribución porcentual del bestiario</p>
+
+    <div class="barras-rangos">
+        ${["D", "C", "B", "A", "S"].map(rango => {
+
+            const cantidad = Object.values(fichasCriaturas)
+                .filter(criatura => criatura.rango === rango).length;
+
+            const porcentaje = totalCriaturas > 0
+                ? (cantidad / totalCriaturas * 100).toFixed(1)
+                : 0;
+
+            return `
+                <div class="barra-rango">
+                    <div class="barra-info">
+                        <strong>RANGO ${rango}</strong>
+                        <span>${cantidad} criaturas · ${porcentaje}%</span>
+                    </div>
+
+                    <div class="barra-fondo">
+                        <div class="barra-progreso"
+                            style="width: ${porcentaje}%">
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join("")}
+    </div>
+`;
+
+catalogo.appendChild(estadisticas);
+
+// ======================================
+// BUSCADOR GLOBAL DE CRIATURAS
+// ======================================
+
+const buscador = document.createElement("div");
+buscador.className = "buscador-bestias";
+
+buscador.innerHTML = `
+    <h2>BUSCAR CRIATURAS</h2>
+    <p>Encontrá cualquier criatura registrada en el bestiario.</p>
+
+    <input
+        type="text"
+        id="buscar-bestia"
+        placeholder="Escribí el nombre de una criatura..."
+        autocomplete="off"
+    >
+
+    <div class="filtros-bestias">
+
+        <select id="filtro-rango">
+            <option value="">Todos los rangos</option>
+            <option value="D">Rango D</option>
+            <option value="C">Rango C</option>
+            <option value="B">Rango B</option>
+            <option value="A">Rango A</option>
+            <option value="S">Rango S</option>
+        </select>
+
+        <select id="filtro-habitat">
+            <option value="">Todos los hábitats</option>
+            ${habitatsBestiario.map(([nombre]) =>
+                `<option value="${nombre}">${nombre}</option>`
+            ).join("")}
+        </select>
+
+        <input
+            type="text"
+            id="filtro-region"
+            placeholder="Filtrar por región..."
+            autocomplete="off"
+        >
+
+    </div>
+
+    <div id="resultados-bestias">
+        <p>Ingresá un nombre o seleccioná algún filtro.</p>
+    </div>
+`;
+catalogo.appendChild(buscador);
+
+const campoBusqueda = buscador.querySelector("#buscar-bestia");
+const resultados = buscador.querySelector("#resultados-bestias");
+const filtroRango = buscador.querySelector("#filtro-rango");
+const filtroHabitat = buscador.querySelector("#filtro-habitat");
+const filtroRegion = buscador.querySelector("#filtro-region");
+
+function actualizarBusquedaBestias() {
+
+    const busqueda = campoBusqueda.value.trim().toLowerCase();
+    const rangoSeleccionado = filtroRango.value;
+    const habitatSeleccionado = filtroHabitat.value.toLowerCase();
+    const regionBuscada = filtroRegion.value.trim().toLowerCase();
+
+    const encontrados = Object.values(fichasCriaturas).filter(criatura => {
+
+        const coincideNombre =
+            (criatura.nombre || "").toLowerCase().includes(busqueda);
+
+        const coincideRango =
+            !rangoSeleccionado || criatura.rango === rangoSeleccionado;
+
+        const habitats = (criatura.habitats || "")
+            .split(",")
+            .map(h => h.trim().toLowerCase());
+
+        const coincideHabitat =
+            !habitatSeleccionado || habitats.includes(habitatSeleccionado);
+
+        const coincideRegion =
+            !regionBuscada ||
+            (criatura.regiones || "").toLowerCase().includes(regionBuscada);
+
+        return coincideNombre &&
+               coincideRango &&
+               coincideHabitat &&
+               coincideRegion;
+    });
+
+    if (!busqueda && !rangoSeleccionado && !habitatSeleccionado && !regionBuscada) {
+        resultados.innerHTML = `
+            <p>Ingresá un nombre o seleccioná algún filtro.</p>
+        `;
+        return;
+    }
+
+    if (encontrados.length === 0) {
+        resultados.innerHTML = `
+            <p>No se encontraron criaturas con esos criterios.</p>
+        `;
+        return;
+    }
+
+    resultados.innerHTML = `
+        <p class="contador-resultados">
+            ${encontrados.length} criatura(s) encontrada(s)
+        </p>
+    `;
+
+    encontrados.forEach(criatura => {
+
+        const tarjeta = document.createElement("button");
+        tarjeta.className = "resultado-bestia";
+
+        const nombre = document.createElement("strong");
+        nombre.textContent = criatura.nombre;
+
+        const informacion = document.createElement("span");
+        informacion.textContent =
+            `Rango ${criatura.rango || "Pendiente"} · ${criatura.habitats || "Hábitat desconocido"}`;
+
+        tarjeta.append(nombre, informacion);
+
+        tarjeta.addEventListener("click", () => {
+            abrirFichaCriatura(criatura.nombre);
+        });
+
+        resultados.appendChild(tarjeta);
+    });
+}
+
+campoBusqueda.addEventListener("input", actualizarBusquedaBestias);
+filtroRango.addEventListener("change", actualizarBusquedaBestias);
+filtroHabitat.addEventListener("change", actualizarBusquedaBestias);
+filtroRegion.addEventListener("input", actualizarBusquedaBestias);
+
+    const ordenRangos = ["D", "C", "B", "A", "S"];
+
+    ordenRangos.forEach(rango => {
+
+        const criaturas = Object.values(fichasCriaturas)
+            .filter(criatura => criatura.rango === rango)
+            .sort((a, b) => a.nombre.localeCompare(b.nombre));
+
+        if (criaturas.length === 0) return;
+
+        const grupo = document.createElement("div");
+        grupo.className = "grupo-rango";
+
+        const titulo = document.createElement("h2");
+        titulo.textContent = `RANGO ${rango} — ${criaturas.length} CRIATURAS`;
+        grupo.appendChild(titulo);
+
+        const tarjetas = document.createElement("div");
+        tarjetas.className = "catalogo";
+
+        criaturas.forEach(criatura => {
+
+            const tarjeta = document.createElement("button");
+            tarjeta.className = "tarjeta-raza";
+
+            const nombre = document.createElement("h3");
+            nombre.textContent = criatura.nombre;
+
+            const nivel = document.createElement("p");
+            nivel.textContent = "Nivel " + (criatura.nivel ?? "Pendiente");
+
+            const consultar = document.createElement("span");
+            consultar.textContent = "CONSULTAR FICHA →";
+
+            tarjeta.append(nombre, nivel, consultar);
+
+            tarjeta.addEventListener("click", () => {
+                abrirFichaCriatura(criatura.nombre);
+            });
+
+            tarjetas.appendChild(tarjeta);
+        });
+
+        grupo.appendChild(tarjetas);
+        catalogo.appendChild(grupo);
+    });
+
+    bestiario.appendChild(catalogo);
+
+})();
+
 </script>
 
 </body>
